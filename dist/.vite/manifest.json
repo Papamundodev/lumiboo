@@ -3,6 +3,14 @@
     "file": "Bre0Y4Y4.woff2",
     "src": "resources/fonts/Barlow-Regular.woff2"
   },
+  "resources/fonts/Barlow-SemiBold.woff2": {
+    "file": "CR2VLHkM.woff2",
+    "src": "resources/fonts/Barlow-SemiBold.woff2"
+  },
+  "resources/fonts/Barlow-Thin.woff2": {
+    "file": "C_R5pQup.woff2",
+    "src": "resources/fonts/Barlow-Thin.woff2"
+  },
   "resources/fonts/CharisSIL-Bold.woff2": {
     "file": "C860p6Of.woff2",
     "src": "resources/fonts/CharisSIL-Bold.woff2"
@@ -15,6 +23,12 @@
     "file": "SLsxngDp.js",
     "name": "account",
     "src": "resources/scripts/account.js",
+    "isEntry": true
+  },
+  "resources/scripts/contact-form.js": {
+    "file": "Cpxs9TcQ.js",
+    "name": "contact-form",
+    "src": "resources/scripts/contact-form.js",
     "isEntry": true
   },
   "resources/scripts/main.js": {
@@ -30,18 +44,18 @@
     "isEntry": true
   },
   "resources/scripts/slider.js": {
-    "file": "BIbPo8Sg.js",
+    "file": "BW81QR6X.js",
     "name": "slider",
     "src": "resources/scripts/slider.js",
     "isEntry": true
   },
   "resources/styles/account.scss": {
-    "file": "BRPQ0DEg.css",
+    "file": "Cm4taKit.css",
     "src": "resources/styles/account.scss",
     "isEntry": true
   },
   "resources/styles/main.scss": {
-    "file": "C5llWUTW.css",
+    "file": "DPc7GLTX.css",
     "src": "resources/styles/main.scss",
     "isEntry": true
   }

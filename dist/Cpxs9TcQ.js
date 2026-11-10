@@ -1,0 +1,2 @@
+const t=document.getElementById("custom-contact-form");if(t){const c=t.dataset.siteKey||"",a=t.querySelector('input[name="cf_recaptcha_token"]');if(c&&a&&window.grecaptcha){let e=!1;t.addEventListener("submit",n=>{e||(n.preventDefault(),e=!0,window.grecaptcha.ready(()=>{window.grecaptcha.execute(c,{action:"contact"}).then(i=>{a.value=i,t.submit()}).catch(()=>{e=!1})}))})}}
+//# sourceMappingURL=Cpxs9TcQ.js.map

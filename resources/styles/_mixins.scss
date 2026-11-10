@@ -26,6 +26,20 @@
     font-size: $font-size-sm;
   }
 }
+@mixin text-xl {
+  font-size: $font-size-xl;
+  @include text-base;
+}
+
+@mixin text-lg {
+  font-size: $font-size-lg;
+  @include text-base;
+}
+
+@mixin text-sm-md {
+  font-size: $font-size-sm-md;
+  @include text-base;
+}
 
 @mixin text-md {
   font-size: $font-size-md;
@@ -72,7 +86,7 @@
   }
 }
 
-@mixin bullet-list {
+@mixin bullet-list($color: $secondary-shade-color) {
   @include text-md;
   list-style: none;
   padding-left: 0;
@@ -88,7 +102,34 @@
     position: absolute;
     inset-inline-start: 0;
     font-weight: $font-weight-bold;
-    color: $secondary-shade-color;
+    color: $color;
+  }
+}
+
+@mixin bullet-list-custom($color: $secondary-shade-color) {
+  @include text-md;
+  list-style: none;
+  padding-left: 0;
+
+  li {
+    position: relative;
+    margin-block-end: $spacer-sm;
+    padding-inline-start: $spacer-xl; // controls marker-to-text spacing
+  }
+
+  .bullet-icon {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: $icon-xxs;
+    display: flex;
+    inline-size: $icon-xs;
+    block-size: $icon-xs;
+    color: $color;
+
+    svg {
+      inline-size: 100%;
+      block-size: 100%;
+    }
   }
 }
 
@@ -144,14 +185,16 @@
   font-size: $font-size-lg;
   font-weight: $font-weight-regular;
   @include heading-base;
-
-  @media (width <=$breakpoint-md) {
-    font-size: $font-size-md;
-  }
 }
 
 @mixin heading-md {
   font-size: $font-size-md;
+  font-weight: $font-weight-regular;
+  @include heading-base;
+}
+
+@mixin heading-sm {
+  font-size: $font-size-sm;
   font-weight: $font-weight-regular;
   @include heading-base;
 }
@@ -183,6 +226,14 @@
 
   p {
     margin-block-end: $spacer-lg;
+  }
+}
+
+@mixin border-squircle($radius: 250px) {
+  border-radius: $border-radius-lg;
+  @supports (corner-shape: squircle) {
+    border-radius: $radius;
+    corner-shape: squircle;
   }
 }
 
@@ -390,6 +441,25 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
+  }
+}
+
+@mixin svg-container($color: $primary-color) {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  > svg {
+    width: 100%;
+    height: 100%;
+    [fill]:not([fill="none"]) {
+      fill: $color;
+      transition: fill 0.3s ease-in-out;
+    }
+    [stroke]:not([stroke="none"]) {
+      stroke: $color;
+      transition: stroke 0.3s ease-in-out;
+    }
   }
 }
 
@@ -922,5 +992,20 @@
     &[open]::details-content {
       height: auto;
     }
+  }
+}
+
+@mixin input-default {
+  width: 100%;
+  border: 2px solid $primary-color;
+  color: $primary-color;
+  border-radius: $border-radius-pill;
+  appearance: none;
+  padding-inline: $spacer-md;
+  padding-block: $spacer-sm;
+  &:is(textarea) {
+    border-radius: $border-radius-rounded;
+    padding-block: $spacer-md;
+    resize: none;
   }
 }

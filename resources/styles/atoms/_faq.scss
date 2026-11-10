@@ -1,0 +1,26 @@
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/tokens" as *;
+@use "../design-tokens/fonts" as *;
+@use "../mixins" as *;
+
+.section-faq {
+  color: $default-color;
+
+  summary {
+    .dropdown-title {
+      font-weight: $font-weight-semibold;
+      @include text-md;
+    }
+  }
+
+  .dropdown-details {
+    .content-wysiwyg {
+      color: $default-color;
+      p {
+        @include text-sm;
+        color: $gray-color;
+        text-align: start;
+      }
+    }
+  }
+}

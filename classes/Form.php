@@ -32,6 +32,11 @@ class Form
         get_template_part('partials/form');
     }
 
+    public static function renderMessages(): void
+    {
+        get_template_part('partials/form-messages');
+    }
+
     /**
      * Load reCAPTCHA v3 + the contact-form Vite entry. Skipped on checkout /
      * order-received / account to avoid conflicts with payment gateways.
@@ -374,7 +379,7 @@ class Form
 
     private static function getFormAnchor(): string
     {
-        return '#section-form-title';
+        return '#section-contact-form';
     }
 
     /**

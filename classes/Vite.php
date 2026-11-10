@@ -104,6 +104,13 @@ class Vite
                 null
             );
         }
+        wp_enqueue_script(
+            $this->scriptHandle('dev'),
+            $this->hmrHost . '/resources/scripts/dev.js',
+            [],
+            null,
+            true
+        );
         wp_enqueue_style(
             $this->mainHandle(),
             $this->hmrHost . '/resources/styles/main.scss',
@@ -135,6 +142,7 @@ class Vite
     {
         $module_handles = [
             $this->handlePrefix . '-vite-client',
+            $this->scriptHandle('dev'),
         ];
         foreach (array_merge(array_keys($this->jsEntries), array_keys($this->lazyJsEntries)) as $name) {
             $module_handles[] = $this->scriptHandle($name);

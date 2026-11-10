@@ -1,27 +1,95 @@
 @use "../design-tokens/colors" as *;
 @use "../design-tokens/tokens" as *;
 @use "../utilities/spacer" as *;
+@use "../utilities/container" as *;
 @use "../mixins" as *;
 
-@mixin form-base {
-  form {
+.section-contact-form {
+  background-color: $secondary-color;
+  border-radius: $border-radius-lg $border-radius-lg 0 0;
+  @media (width >= $breakpoint-xl) {
+    border-radius: 0 $border-radius-lg $border-radius-lg 0;
+  }
+  .inner-container {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    input {
-      @include text-sm;
-      padding-inline-start: $spacer-md;
-      padding-block: $spacer-xs;
-      opacity: 1;
-      width: 100%;
-      color: $default-color;
-      border-radius: $border-radius-sm;
-      &::placeholder {
-        color: $default-color;
+    flex-direction: column-reverse;
+    justify-content: end;
+    @media (width >= $breakpoint-xl) {
+      border-radius: $border-radius-lg $border-radius-lg;
+      flex-direction: row;
+      gap: $spacer-xxl;
+    }
+    @media (width >= $breakpoint-xxl) {
+      margin-block-start: calc($spacer-big * 1.5);
+      height: 650px;
+      max-width: 1350px;
+      margin-inline-start: auto;
+      &:has(.form-messages) {
+        height: 100%;
       }
-      &:focus {
-        outline: 1.5px solid $secondary-color;
+    }
+    @media (width >= $breakpoint-xxxl) {
+      max-width: 90vw;
+    }
+    @media (width >= $breakpoint-big) {
+      max-width: 1400px;
+    }
+  }
+
+  .section-content {
+    display: flex;
+    flex-direction: column;
+    gap: $spacer-xl;
+    padding-block: $spacer-xxl;
+    padding-inline: $spacer-xl;
+    max-width: 600px;
+    margin-inline: auto;
+    h2 {
+      text-align: start;
+      @include heading-xxl;
+      &:after {
+        display: none;
+      }
+    }
+    @media (width >= $breakpoint-xl) {
+      padding-inline-start: $spacer-xxl;
+    }
+    @media (width >= $breakpoint-xxl) {
+    }
+  }
+
+  .section-img {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: end;
+    padding: $spacer-xl;
+    @media (width >= $breakpoint-sm) {
+      padding-block-start: $spacer-xxl;
+    }
+    @media (width >= $breakpoint-xl) {
+      padding: 0;
+    }
+    .img-container {
+      width: 100%;
+      overflow: hidden;
+      max-width: 450px;
+      max-height: 500px;
+      margin-inline: auto;
+      @media (width >= $breakpoint-xl) {
+        max-height: 100%;
+        max-width: 450px;
+      }
+      @media (width >= $breakpoint-xxl) {
+        max-height: 700px;
+        max-width: 500px;
+      }
+      @include border-squircle(250px);
+      & > img {
+        width: 100%;
+        aspect-ratio: 1/1.5;
+        object-fit: cover;
+        object-position: bottom;
       }
     }
   }

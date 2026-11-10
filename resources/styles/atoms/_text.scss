@@ -78,6 +78,9 @@ a {
 
 section {
   margin-block-end: $spacer-big;
+  &#section-contact-form {
+    margin-block-end: $spacer-xxl;
+  }
 }
 
 .content-wysiwyg {

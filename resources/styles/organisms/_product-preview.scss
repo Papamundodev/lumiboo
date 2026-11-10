@@ -1,0 +1,208 @@
+@use "../mixins" as *;
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/tokens" as *;
+@use "../design-tokens/fonts" as *;
+@use "../utilities/spacer" as *;
+@use "../utilities/container" as *;
+
+.products-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $spacer-xl;
+  max-width: 500px;
+  margin-inline: auto;
+  @media (width >= $breakpoint-xl) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 48%));
+    gap: $spacer-lg;
+    max-width: none;
+    margin-inline: none;
+  }
+  .product-preview {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    place-items: start center;
+    counter-increment: methode;
+    padding: $spacer-xl 30px;
+    margin-block-end: $spacer-xxl;
+    @include text-md;
+    @include border-squircle(150px);
+    &:nth-child(3n + 1) {
+      background-color: $tertiary-shade-color;
+    }
+    &:nth-child(3n + 2) {
+      background-color: $secondary-shade-color;
+    }
+    &:nth-child(3n + 3) {
+      background-color: $tertiary-shade-color;
+    }
+    @media (width <= $breakpoint-xxl) {
+      gap: $spacer-xl;
+    }
+    .product-preview-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: $spacer-lg;
+
+      .product-title {
+        @include heading-xl;
+        max-width: 10ch;
+        color: $primary-color;
+        text-align: center;
+        text-transform: uppercase;
+        text-wrap: balance;
+      }
+    }
+    .product-preview-price {
+      .product-price-container {
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+        justify-content: end;
+        gap: $spacer-sm;
+        margin-block-end: $spacer-lg;
+        .product-price-prefix,
+        .product-price-suffix {
+          color: $primary-color;
+        }
+        .woocommerce-Price-amount {
+          @include heading-bg;
+          display: block;
+          text-box: trim-both cap alphabetic;
+          color: $primary-color;
+        }
+        .woocommerce-Price-currencySymbol {
+          @include text-xl;
+          color: $primary-color;
+        }
+        .product-price-prefix {
+          text-transform: uppercase;
+        }
+        .product-price-suffix {
+          align-self: start;
+        }
+      }
+      .product-badge-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1.5px solid $primary-color;
+        padding: $spacer-xs $spacer-sm;
+        border-radius: $border-radius-md;
+        width: fit-content;
+        .product-badge {
+          @include heading-sm;
+          color: $primary-color;
+          text-transform: uppercase;
+          font-weight: $font-weight-bold;
+        }
+      }
+    }
+    .product-preview-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: $spacer-lg;
+      width: 100%;
+      @media (width >= $breakpoint-xxl) {
+        height: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        .product-preview-footer-content {
+          height: 100%;
+        }
+      }
+      .product-preview-footer-content {
+        min-width: 55%;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        justify-content: end;
+        gap: $spacer-lg;
+        .product-preview-items-list {
+          @include bullet-list-custom($primary-color);
+          li {
+            margin-block-end: $spacer-xl;
+          }
+          .product-preview-item-title {
+            @include text-sm-md;
+          }
+        }
+        .button-wrapper {
+          justify-content: start;
+        }
+      }
+
+      .product-preview-footer-image {
+        height: 100%;
+        @media (width >= $breakpoint-xxl) {
+          max-width: 200px;
+        }
+        img {
+          height: 100%;
+          width: 100%;
+          object-fit: cover;
+          object-position: center;
+        }
+      }
+      .product-preview-footer-options {
+        align-self: flex-end;
+        background-color: $secondary-color;
+        padding: $spacer-xl;
+        @include border-squircle(250px);
+        min-width: 27ch;
+        display: flex;
+        flex-direction: column;
+        gap: $spacer-lg;
+        @media (width >= $breakpoint-xxl) {
+          margin-block-end: calc($spacer-xl * -1);
+        }
+        h3 {
+          @include text-md;
+          text-transform: uppercase;
+          color: $primary-color;
+          text-align: center;
+          font-weight: $font-weight-semibold;
+          max-width: 15ch;
+          text-wrap: balance;
+          margin-inline: auto;
+        }
+        .product-preview-footer-options-price {
+          display: flex;
+          flex-direction: column;
+          align-items: start;
+          justify-content: start;
+          color: $primary-color;
+          padding-inline: $spacer-xl;
+          & > div {
+            display: flex;
+            flex-direction: row;
+            align-items: end;
+            gap: $spacer-sm;
+          }
+          .product-preview-footer-options-price-value {
+            @include heading-xxl;
+          }
+          .product-preview-footer-options-price-suffix {
+            @include text-md;
+          }
+          .product-preview-footer-options-price-prefix {
+            text-transform: uppercase;
+            @include text-md;
+          }
+        }
+
+        .product-preview-footer-options-items {
+          @include bullet-list-custom($primary-color);
+        }
+      }
+    }
+  }
+}

@@ -38,7 +38,7 @@ $section_menu_footer_copyright = "footer-copyright";
 $menu_items_footer_copyright = \Theme_base\Base::wp_get_menu_array($section_menu_footer_copyright);
 ?>
 
-<?php if (!is_home() && !is_search() && !is_cart() && !is_checkout() && !is_category() && !is_single()) : ?>
+<?php if (!is_home() && !is_front_page() && !is_search() && !is_cart() && !is_checkout() && !is_category() && !is_single()) : ?>
     <section aria-labelledby="section-recent-posts-title" class="section-recent-posts">
         <div class="container">
             <?php
@@ -116,18 +116,47 @@ $menu_items_footer_copyright = \Theme_base\Base::wp_get_menu_array($section_menu
     $form_image_url = is_array($form_image) ? ($form_image['url'] ?? '') : '';
     $form_image_alt = is_array($form_image) ? ($form_image['alt'] ?? '') : '';
 ?>
-    <section aria-labelledby="section-form-title" class="section-contact-form">
-        <?php if (is_string($form_title) && $form_title !== '') : ?>
-            <h2 id="section-form-title" class="section-title"><?= esc_html($form_title); ?></h2>
-        <?php endif; ?>
-        <div class="section-content-img">
-            <?php if ($form_image_url !== '') : ?>
-                <div class="img-container">
-                    <img src="<?= esc_url($form_image_url); ?>" alt="<?= esc_attr($form_image_alt); ?>">
-                </div>
-            <?php endif; ?>
-            <?php Form::render(); ?>
+    <section id="section-contact-form" aria-labelledby="section-form-title" class="section-contact-form container-right">
+        <div class="inner-container">
+            <div class="section-content">
+                <?php Form::renderMessages(); ?>
+                <?php if (is_string($form_title) && $form_title !== '') : ?>
+                    <h2 id="section-form-title" class="section-title"><?= strip_tags($form_title, '<strong>'); ?></h2>
+                <?php endif; ?>
+                <?php Form::render(); ?>
+            </div>
+            <div class="section-img">
+                <?php if ($form_image_url !== '') : ?>
+                    <div class="img-container">
+                        <img src="<?= esc_url($form_image_url); ?>" alt="<?= esc_attr($form_image_alt); ?>">
+                    </div>
+                <?php endif; ?>
+            </div>
         </div>
+    </section>
+<?php endif; ?>
+
+<?php $section_event_gallery = get_field('section_event_gallery', $object) ?: null;
+if (!empty($section_event_gallery)) :
+?>
+    <section class="section-event-gallery container">
+        <div class="section-event-gallery-header">
+            <h2 class="section-title"><?= strip_tags($section_event_gallery['title'], '<strong>'); ?></h2>
+        </div>
+        <?php if (!empty($section_event_gallery['gallery_links'])) : ?>
+            <div class="section-event-gallery-content">
+                <?php foreach ($section_event_gallery['gallery_links'] as $image) : ?>
+                    <div class="img-container-wrapper">
+                        <div class="img-container">
+                            <img src="<?= $image['image']['url'] ?>" alt="<?= $image['image']['alt'] ?>">
+                        </div>
+
+                        <div class="img-title"><?= $image['link']['title'] ?></div>
+                        <a href="<?= $image['link']['url'] ?>" target="<?= $image['link']['target'] ?>"></a>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
     </section>
 <?php endif; ?>
 

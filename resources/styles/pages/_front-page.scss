@@ -33,11 +33,7 @@
         overflow: hidden;
         max-width: 350px;
         max-height: 500px;
-        border-radius: $border-radius-lg;
-        @supports (corner-shape: squircle) {
-          border-radius: 250px;
-          corner-shape: squircle;
-        }
+        @include border-squircle(250px);
         & > img {
           width: clamp(100%, 30%, 600px);
           aspect-ratio: 1/1.5;

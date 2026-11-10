@@ -1,5 +1,6 @@
 /* ------- IMG  ------- */
-$icon-xs: 8px;
+$icon-xxs: 8px;
+$icon-xs: 16px;
 $icon-sm: 22px;
 $icon-md: 28px;
 $icon-lg: 42px;
@@ -13,6 +14,7 @@ $full: 100%;
 $img-default: $icon-md;
 
 $img-sizes: (
+  "icon-xxs": $icon-xxs,
   "icon-xs": $icon-xs,
   "icon-sm": $icon-sm,
   "icon-md": $icon-md,

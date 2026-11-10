@@ -1,0 +1,222 @@
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/tokens" as *;
+@use "../design-tokens/fonts" as *;
+@use "../utilities/container" as *;
+@use "../utilities/spacer" as *;
+@use "../atoms/text" as *;
+@use "../mixins" as *;
+
+input[type="radio"] {
+  outline: none;
+  border: none;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacer-xl;
+  accent-color: $primary-color;
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacer-xl;
+  }
+  .client-type {
+    display: flex;
+    flex-direction: row;
+    gap: $spacer-xxl;
+  }
+
+  label span {
+    color: $primary-color;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  textarea {
+    @include input-default;
+  }
+}
+
+.form-group {
+  height: fit-content;
+  width: 100%;
+
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+.form-group.dropdown {
+  position: relative;
+  height: fit-content;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: $spacer-sm;
+  label {
+    position: relative;
+    width: 100%;
+    display: block; // override the flex + gap from _form.scss
+    span {
+      @include text-default;
+    }
+  }
+
+  select {
+    @include input-default;
+    &:hover {
+      cursor: pointer;
+    }
+  }
+
+  select {
+    option {
+      background-color: $default-color;
+      color: $contrast-color;
+      &:hover {
+        background-color: $background-color;
+        color: $default-color;
+      }
+    }
+
+    optgroup {
+      background-color: $default-color;
+      color: $contrast-color;
+    }
+  }
+
+  @supports (appearance: base-select) {
+    select {
+      &::picker-icon {
+        content: "";
+        display: none;
+      }
+
+      &,
+      &::picker(select) {
+        appearance: base-select;
+      }
+
+      &::picker(select) {
+        background-color: $default-color;
+        border: 2px solid $default-color;
+        border-radius: $border-radius-sharp;
+        color: $contrast-color;
+        cursor: pointer;
+      }
+
+      option {
+        background-color: $default-color;
+        color: $contrast-color;
+        padding: $spacer-xs $spacer-sm;
+
+        &:hover {
+          background-color: $background-color;
+          color: $default-color;
+        }
+
+        &:where(:hover, :focus) {
+          background-color: $background-color;
+          color: $default-color;
+        }
+
+        &:checked {
+          background-color: $primary-color;
+          color: $default-color;
+        }
+      }
+    }
+  }
+
+  .svg-container {
+    pointer-events: none;
+    position: absolute;
+    inset-inline-end: 1.5em;
+    top: 50%;
+    translate: 0 -50%;
+    @include svg-container($color: $primary-color);
+  }
+}
+
+.form-messages {
+  display: flex;
+  flex-direction: column;
+  gap: $spacer-sm;
+}
+
+.form-message-content {
+  display: flex;
+  flex-direction: column;
+  gap: $spacer-xs;
+}
+
+.form-error {
+  background: color-mix(in srgb, $error-color 10%, transparent);
+  padding: 1rem;
+  border: 1px solid $error-color;
+  border-radius: $border-radius-sharp;
+  color: $error-color;
+  display: flex;
+  align-items: center;
+  gap: $spacer-sm;
+
+  p {
+    @include text-default;
+    padding-inline-start: $spacer-md;
+    color: $error-color;
+  }
+
+  &::before {
+    content: "!";
+    font-family: text-font;
+    display: block;
+    width: fit-content;
+    min-width: $icon-md;
+    min-height: $icon-md;
+    color: $contrast-color;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: $error-color;
+    border-radius: $border-radius-sharp;
+  }
+}
+
+.form-success {
+  background: color-mix(in srgb, $success-color 10%, transparent);
+  padding: 1rem;
+  border: 1px solid $success-color;
+  border-radius: $border-radius-sharp;
+  color: $success-color;
+  display: flex;
+  align-items: center;
+  gap: $spacer-sm;
+
+  p {
+    @include text-default;
+    padding-inline-start: $spacer-md;
+    color: $success-color;
+  }
+
+  &::before {
+    content: "✓";
+    font-family: text-font;
+    display: block;
+    width: fit-content;
+    min-width: $icon-md;
+    min-height: $icon-md;
+    color: $contrast-color;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: $success-color;
+    border-radius: $border-radius-sharp;
+  }
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: color-mix(in srgb, $primary-color 70%, $background-color 40%);
+}

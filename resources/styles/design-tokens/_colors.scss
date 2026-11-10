@@ -11,6 +11,7 @@
   --primary-tint-color: #d04b7b;
   --primary-shade-color: #7d203f;
   --primary-shade-2-color: #7d203f;
+  --error-color: var(--primary-color);
 
   --secondary-color: #ffebc8;
   --secondary-tint-color: #fff9f6;
@@ -21,6 +22,8 @@
   --tertiary-color: #cf9ac5;
   --tertiary-tint-color: #e9dde9;
   --tertiary-shade-color: #e9dde9;
+
+  --success-color: #059500;
 
   --button-primary-background-color: var(--primary-color);
   --button-primary-text-color: var(--white-color);
@@ -79,6 +82,9 @@ $secondary-shade-color: var(--secondary-shade-color);
 $tertiary-color: var(--tertiary-color);
 $tertiary-tint-color: var(--tertiary-tint-color);
 $tertiary-shade-color: var(--tertiary-shade-color);
+
+$success-color: var(--success-color);
+$error-color: var(--error-color);
 
 $button-quaternary-text-color: var(--button-quaternary-text-color);
 $button-quaternary-border-color: var(--button-quaternary-border-color);

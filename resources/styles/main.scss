@@ -3,22 +3,25 @@
 @use "design-tokens/fonts" as *;
 @use "atoms/img" as *;
 @use "atoms/scroll-top" as *;
+@use "atoms/form-inputs" as *;
 @use "atoms/burger" as *;
 @use "atoms/button" as *;
 @use "atoms/text" as *;
 @use "atoms/nav-item" as *;
 @use "atoms/post-preview" as *;
+@use "atoms/faq" as *;
 @use "atoms/dropdown" as *;
 @use "molecules/navmenu" as *;
 @use "molecules/pagination" as *;
 @use "molecules/breadcrumbs" as *;
 @use "molecules/author-preview" as *;
 @use "organisms/header" as *;
-@use "organisms/hero" as *;
 @use "organisms/aside" as *;
 @use "organisms/popover" as *;
+@use "organisms/footer" as *;
 @use "organisms/form" as *;
 @use "organisms/reviews" as *;
+@use "organisms/product-preview" as *;
 @use "utilities/container" as *;
 @use "utilities/spacer" as *;
 @use "utilities/animations" as *;
@@ -42,7 +45,7 @@ body {
 }
 
 .content-wysiwyg {
-  section {
+  section:not(#section-contact-form) {
     margin-block: 0 $spacer-xxl;
   }
 

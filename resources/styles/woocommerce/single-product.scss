@@ -1,7 +1,19 @@
+/* ----- ANIMATIONS ----- */
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/tokens" as *;
+@use "../design-tokens/fonts" as *;
+@use "../mixins" as *;
+@use "../utilities/spacer" as *;
+@use "../utilities/container" as *;
+
 #main-single-product {
   .yith-wcbk-form-section-dates-wrapper.yith-wcbk-form-section-wrapper {
     display: flex;
     flex-direction: column-reverse;
+  }
+
+  .yith-wapo-container {
+    background-color: $background-color;
   }
 
   .yith-wcbk-form-section.yith-wcbk-form-section-duration.yith-wcbk-form-section-duration--type-customer.yith-wcbk-form-section-duration--no-field {
@@ -20,5 +32,74 @@
   }
   .yith-wcbk-booking-form label.yith-wcbk-booking-form__label {
     margin-block: 0;
+  }
+
+  #yith-wapo-addon-1 {
+    .yith-wapo-addon-label {
+      position: initial;
+    }
+    .brackets {
+      display: none;
+    }
+    .options {
+      max-width: fit-content;
+      .yith-wapo-option.selection-single {
+        position: relative;
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        flex-direction: column;
+        border: 1px solid $primary-color;
+        width: fit-content;
+        min-width: 130px;
+        border-radius: $border-radius-md;
+        padding-inline: $spacer-xs;
+        padding-block: $spacer-md $spacer-lg;
+        margin-block-end: $spacer-xl;
+        label.yith-wapo-addon-label {
+          @include heading-md;
+          text-transform: uppercase;
+        }
+        .option-price {
+          position: absolute;
+          bottom: calc($spacer-sm * -1);
+          left: 50%;
+          transform: translateX(-50%);
+          background-color: $white-color;
+          padding: 0 $spacer-sm;
+          border-radius: $border-radius-pill;
+          .woocommerce-Price-amount {
+            @include text-sm;
+            color: $default-color;
+            font-weight: $font-weight-bold;
+          }
+          .sign,
+          .woocommerce-Price-currencySymbol {
+            font-weight: $font-weight-regular;
+          }
+        }
+        .radiobutton {
+          display: none;
+        }
+        &.selected {
+          background-color: $primary-color;
+          .yith-wapo-addon-label,
+          .description {
+            color: $white-color;
+          }
+        }
+      }
+    }
+  }
+}
+
+.yith-wapo-addon-type-radio .yith-wapo-option {
+  position: relative;
+  cursor: pointer;
+  .yith-wapo-addon-label::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
   }
 }

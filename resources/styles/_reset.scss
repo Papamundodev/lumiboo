@@ -126,8 +126,3 @@ picture {
   background: $gray-color;
   cursor: pointer;
 }
-
-input::placeholder,
-textarea::placeholder {
-  color: color-mix(in srgb, $default-color 100%, transparent 30%);
-}

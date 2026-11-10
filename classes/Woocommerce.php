@@ -286,8 +286,51 @@ class Woocommerce
 
     public function renderBookingProductAcfBlocks(): void
     {
-        add_action('yith_wcbk_booking_form_message', [self::class, 'renderBookingIntro'], 20);
+        remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_price', 10);
+        add_action('woocommerce_single_product_summary', [self::class, 'renderBookingIntro'], 6);
         add_action('yith_wapo_after_addons', [self::class, 'renderOptionsDescription']);
+        add_action('yith_wcbk_booking_form_content', [self::class, 'renderQuoteButton'], 20);
+        add_filter('yith_wcbk_printer_print_field_args', [self::class, 'addDatePlaceholder']);
+        add_filter('yith_wapo_option_1_0_price_html', [self::class, 'renderBasePriceBadge']);
+    }
+
+    public static function renderBasePriceBadge(): string
+    {
+        global $product;
+
+        if (! $product instanceof \WC_Product) {
+            return '';
+        }
+
+        return '<small class="option-price">' . wc_price((float) $product->get_price()) . '</small>';
+    }
+
+    public static function addDatePlaceholder(array $args): array
+    {
+        $id    = (string) ($args['id'] ?? '');
+        $class = (string) ($args['class'] ?? '');
+
+        if (str_ends_with($id, '--formatted') && str_contains($class, 'yith-wcbk-booking-start-date')) {
+            $args['custom_attributes'] = 'readonly placeholder="' . esc_attr__('Calendrier', 'theme_base') . '"';
+        }
+
+        return $args;
+    }
+
+    public static function renderQuoteButton($product): void
+    {
+        if (! function_exists('get_field') || ! $product instanceof \WC_Product) {
+            return;
+        }
+
+        $button_devis = get_field('button_devis', $product->get_id()) ?? [];
+        ?>
+        <?php if (!empty($button_devis['url'])) : ?>
+            <div class="button-background-primary lumiboo-quote-btn">
+                <a href="<?= esc_url($button_devis['url']); ?>" class="btn" <?= !empty($button_devis['target']) ? 'target="' . esc_attr($button_devis['target']) . '"' : ''; ?>><?= esc_html($button_devis['title']); ?></a>
+            </div>
+        <?php endif; ?>
+        <?php
     }
 
     public static function renderBookingIntro(): void
@@ -319,5 +362,24 @@ class Woocommerce
         }
 
         echo '<div class="lumiboo-options-desc">' . wp_kses_post($desc) . '</div>';
+    }
+
+    public static function getVisibleProductsQuery(int $limit = 10): \WP_Query
+    {
+        return new \WP_Query([
+            'post_type'      => 'product',
+            'post_status'    => 'publish',
+            'posts_per_page' => $limit,
+            'orderby'        => ['menu_order' => 'ASC', 'title' => 'ASC'],
+            'post__not_in'   => array_filter([(int) get_option('yith_wapo_sold_individually_product_id')]),
+            'tax_query'      => [
+                [
+                    'taxonomy' => 'product_visibility',
+                    'field'    => 'name',
+                    'terms'    => ['exclude-from-catalog'],
+                    'operator' => 'NOT IN',
+                ],
+            ],
+        ]);
     }
 }

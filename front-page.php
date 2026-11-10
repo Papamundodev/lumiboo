@@ -13,6 +13,7 @@ $theme_template_name = basename(__FILE__, ".php");
     $badge_swiss = get_field('badge_swiss', "option");
     ?>
     <?php if (!empty($section_hero)) : ?>
+
         <section class="section-hero" aria-labelledby="section-hero-title">
             <div class="container section-hero-container">
                 <div class="section-hero-content">
@@ -165,8 +166,18 @@ $theme_template_name = basename(__FILE__, ".php");
     <?php endif; ?>
 
     <?php
+    $section_products = get_field('section_products', $object->ID) ?? [];
+    ?>
+    <?php if (!empty($section_products)) : ?>
+        <?php get_template_part('partials/woocommerce/products/products', null, [
+            'products'    => \Theme_base\Woocommerce::getVisibleProductsQuery()->posts,
+            'title'       => $section_products['title'] ?? '',
+            'description' => $section_products['text'] ?? '',
+        ]); ?>
+    <?php endif; ?>
+
+    <?php
     $section_step_enum = get_field('section_step_enum', $object->ID) ?? [];
-    $separator_title = get_field('separator_title', "option") ?? [];
     ?>
     <?php if (!empty($section_step_enum)) : ?>
         <section class="section-step-enum" aria-labelledby="section-step-enum-title">
