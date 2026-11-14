@@ -141,6 +141,28 @@ class Base
         });
     }
 
+    /**
+     * ACF returns a group as an array of keys even when every sub field is empty,
+     * so `!empty($group)` is always true: walk the values instead.
+     */
+    public static function has_content($value, array $ignored_keys = ['order']): bool
+    {
+        if (!is_array($value)) {
+            return !empty($value);
+        }
+
+        foreach ($value as $key => $item) {
+            if (in_array($key, $ignored_keys, true)) {
+                continue;
+            }
+            if (self::has_content($item, $ignored_keys)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public static function inline_svg(string $filename): string
     {
         $filename = ltrim($filename, '/');

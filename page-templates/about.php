@@ -56,45 +56,7 @@ $content = get_the_content();
         </section>
     <?php endif; ?>
 
-    <?php
-    $section_left_right = get_field('section_left_right', $object->ID) ?: [];
-    if (!empty($section_left_right)) : ?>
-        <section class="section-left-right" aria-labelledby="section-left-right-title">
-            <?php if (!empty($section_left_right['title'])) : ?>
-                <div class="section-header">
-                    <h2 id="section-left-right-title" class="section-title"><?= strip_tags($section_left_right['title'], '<strong>'); ?></h2>
-                    <?php if (!empty($section_left_right['description'])) : ?>
-                        <div class="content-wysiwyg">
-                            <?= wpautop($section_left_right['description']); ?>
-                        </div>
-                    <?php endif; ?>
-                </div>
-            <?php endif; ?>
-            <?php $index = 0;
-            foreach ($section_left_right['items'] as $item) : ?>
-                <div class="section-left-right-container <?= $index % 2 === 0 ? 'container-left' : 'container-right'; ?>">
-                    <div class="inner-container">
-                        <div class="section-left-right-content">
-                            <?php if (!empty($item['title'])) : ?>
-                                <h3><?= strip_tags($item['title'], '<strong>'); ?></h3>
-                            <?php endif; ?>
-                            <?php if (!empty($item['wysiwyg'])) : ?>
-                                <div class="content-wysiwyg">
-                                    <?= wpautop($item['wysiwyg']); ?>
-                                </div>
-                            <?php endif; ?>
-                        </div>
-                        <div class="img-container">
-                            <?php if (!empty($item['image'])) : ?>
-                                <img src="<?= $item['image']['url']; ?>" alt="<?= $item['image']['alt']; ?>">
-                            <?php endif; ?>
-                        </div>
-                    </div>
-                </div>
-            <?php $index++;
-            endforeach; ?>
-        </section>
-    <?php endif; ?>
+    <?php get_template_part('partials/section/left-right', null, ['section_left_right' => get_field('section_left_right', $object->ID) ?: []]); ?>
 
     <?php
     $section_authors = get_field('section_authors', $object->ID) ?: [];

@@ -1,0 +1,191 @@
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/fonts" as *;
+@use "../design-tokens/tokens" as *;
+@use "../utilities/spacer" as *;
+@use "../utilities/container" as *;
+@use "../mixins" as *;
+
+.woocommerce-cart #main-page {
+  background-color: $secondary-color;
+  padding-block: $spacer-xxl;
+
+  > div {
+    @include container;
+  }
+
+  .page-title {
+    @include heading-xxl;
+    color: $primary-color;
+    text-transform: uppercase;
+    margin-block-end: $spacer-xl;
+  }
+
+  .woocommerce {
+    display: flex;
+    flex-direction: column;
+    gap: $spacer-xxl;
+
+    @media (width >= $breakpoint-xl) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+      column-gap: $spacer-big;
+      align-items: start;
+
+      > .woocommerce-notices-wrapper {
+        grid-column: 1 / -1;
+      }
+    }
+
+    form.woocommerce-cart-form {
+      display: block;
+    }
+
+    table.shop_table {
+      margin: 0;
+      border: 0;
+      border-radius: $border-radius-rounded;
+      background-color: $white-color;
+      border-collapse: separate;
+      overflow: hidden;
+
+      th,
+      td {
+        @include text-sm;
+        border: 0;
+        padding: $spacer-md $spacer-lg;
+        color: $default-color;
+        vertical-align: middle;
+      }
+
+      thead th {
+        font-weight: $font-weight-bold;
+        color: $primary-color;
+        text-transform: uppercase;
+      }
+
+      .product-name a {
+        font-weight: $font-weight-semibold;
+      }
+
+      a.remove {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: $icon-md;
+        block-size: $icon-md;
+        border-radius: $border-radius-circle;
+        color: $primary-color;
+
+        &:hover {
+          background-color: $tertiary-shade-color;
+          color: $primary-color;
+        }
+
+        svg {
+          inline-size: $icon-xs;
+          block-size: $icon-xs;
+        }
+      }
+
+      td.actions {
+        padding-block: $spacer-lg;
+
+        .coupon {
+          display: flex;
+          flex-wrap: wrap;
+          gap: $spacer-sm;
+
+          .input-text {
+            @include text-sm;
+            width: auto;
+            min-width: 200px;
+            min-height: 42px;
+            padding: $spacer-sm $spacer-md;
+            border: 2px solid $tertiary-shade-color;
+            border-radius: $border-radius-md;
+          }
+        }
+      }
+    }
+
+    .cart-collaterals {
+      width: 100%;
+
+      .cart_totals {
+        float: none;
+        width: 100%;
+        padding: $spacer-xxl $spacer-xl;
+        border-radius: $border-radius-lg;
+        background-color: $secondary-shade-color;
+
+        h2 {
+          @include heading-xl;
+          color: $primary-color;
+          text-transform: uppercase;
+          text-align: center;
+          margin-block-end: $spacer-xl;
+        }
+
+        .order-total th,
+        .order-total td {
+          @include text-default;
+          font-weight: $font-weight-bold;
+          color: $primary-color;
+          text-transform: uppercase;
+        }
+      }
+
+      .wc-proceed-to-checkout {
+        display: flex;
+        justify-content: center;
+        padding-block-end: 0;
+
+        a.checkout-button {
+          width: fit-content;
+          margin: 0;
+        }
+      }
+    }
+
+    a.button,
+    button.button {
+      width: fit-content;
+      border: 0;
+      border-radius: $border-radius-pill;
+      background-color: $button-primary-background-color;
+      color: $button-primary-text-color;
+      padding: $spacer-md $spacer-xl;
+      text-transform: uppercase;
+      @include text-button;
+      @include button-shadow;
+
+      &:hover {
+        background-color: $background-hover-primary-color;
+        color: $button-primary-hover-text-color;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+
+    .cart-empty,
+    .woocommerce-info {
+      @include text-default;
+      border-top-color: $primary-color;
+      border-radius: $border-radius-md;
+      background-color: $white-color;
+      color: $default-color;
+
+      &::before {
+        color: $primary-color;
+      }
+    }
+
+    .return-to-shop {
+      display: flex;
+      justify-content: center;
+    }
+  }
+}

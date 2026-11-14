@@ -1,0 +1,137 @@
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/fonts" as *;
+@use "../design-tokens/tokens" as *;
+@use "../utilities/spacer" as *;
+@use "../utilities/container" as *;
+@use "../mixins" as *;
+
+.woocommerce-account {
+  .account-orders {
+    gap: $spacer-xxl;
+
+    .account-orders-title {
+      @include heading-xl;
+      color: $primary-color;
+      text-transform: uppercase;
+    }
+
+    .account-section-title {
+      @include heading-md;
+      font-weight: $font-weight-bold;
+      text-transform: uppercase;
+      color: $default-color;
+    }
+
+    .account-order-title {
+      @include text-sm;
+      color: $gray-color;
+      text-transform: uppercase;
+    }
+
+    .account-order-invoice {
+      @include text-sm;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      width: fit-content;
+    }
+
+    .account-empty {
+      @include text-default;
+      color: $default-color;
+    }
+  }
+
+  .account-card {
+    display: flex;
+    flex-direction: column;
+    gap: $spacer-lg;
+    padding: $spacer-xl;
+    background-color: $secondary-color;
+    color: $default-color;
+    @include border-squircle(80px, $border-radius-square);
+
+    @media (width >= $breakpoint-md) {
+      padding: $spacer-xxl;
+    }
+
+    &.account-card--past {
+      background-color: $tertiary-shade-color;
+    }
+
+    .account-card-title {
+      @include heading-md;
+      font-weight: $font-weight-bold;
+      text-transform: uppercase;
+      color: $primary-color;
+    }
+
+    .account-card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: $spacer-xs;
+      margin: 0;
+
+      .account-card-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spacer-xs;
+      }
+
+      dt {
+        @include text-sm;
+        font-weight: $font-weight-bold;
+
+        &::after {
+          content: " :";
+        }
+      }
+
+      dd {
+        @include text-sm;
+        margin: 0;
+      }
+    }
+
+    .account-progress-steps {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: $spacer-md $spacer-sm;
+
+      @media (width >= $breakpoint-md) {
+        grid-auto-flow: column;
+        grid-template-columns: none;
+      }
+    }
+
+    .account-progress-step {
+      gap: $spacer-sm;
+    }
+
+    .account-progress-bar {
+      height: 10px;
+      border-radius: $border-radius-pill;
+      background-color: $white-color;
+      opacity: 1;
+    }
+
+    .account-progress-step.is-done .account-progress-bar {
+      background-color: $primary-color;
+    }
+
+    .account-progress-label {
+      @include text-xs;
+      font-weight: $font-weight-semibold;
+    }
+
+    .account-card-note {
+      @include text-xs;
+      color: $primary-color;
+    }
+
+    .account-card-link {
+      @include text-sm;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}

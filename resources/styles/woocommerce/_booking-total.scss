@@ -1,0 +1,64 @@
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/fonts" as *;
+@use "../design-tokens/tokens" as *;
+@use "../utilities/spacer" as *;
+@use "../mixins" as *;
+
+#main-single-product .lumiboo-booking-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacer-md $spacer-xl;
+  margin-block-start: $spacer-xl;
+  padding: $spacer-md $spacer-md $spacer-md $spacer-xl;
+  border-radius: $border-radius-pill;
+  background-color: $white-color;
+
+  .lumiboo-booking-total__price {
+    display: flex;
+    align-items: baseline;
+    gap: $spacer-sm;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+  }
+
+  .lumiboo-booking-total__label {
+    @include text-sm;
+    color: $default-color;
+  }
+
+  .lumiboo-booking-total__amount {
+    @include heading-md;
+    font-weight: $font-weight-bold;
+    color: $primary-color;
+  }
+
+  button.single_add_to_cart_button {
+    border: 0;
+    border-radius: $border-radius-pill;
+    background-color: $button-primary-background-color;
+    color: $button-primary-text-color;
+    padding: $spacer-md $spacer-xl;
+    text-transform: uppercase;
+    cursor: pointer;
+    @include text-button;
+    @include button-shadow;
+    transition:
+      background-color 0.3s ease-in-out,
+      color 0.3s ease-in-out,
+      opacity 0.3s ease-in-out;
+
+    &:hover:not(:disabled) {
+      background-color: $background-hover-primary-color;
+      color: $button-primary-hover-text-color;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+  }
+}

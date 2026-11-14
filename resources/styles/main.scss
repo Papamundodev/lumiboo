@@ -33,9 +33,16 @@
 @use "pages/product-category" as *;
 @use "pages/legal" as *;
 @use "pages/single" as *;
+@use "pages/landing" as *;
+@use "pages/builder" as *;
 @use "atoms/read-more" as *;
 @use "woocommerce/single-product" as *;
 @use "woocommerce/products" as *;
+@use "woocommerce/checkout" as *;
+@use "woocommerce/order-received" as *;
+@use "woocommerce/cart" as *;
+@use "woocommerce/booking-total" as *;
+@use "woocommerce/product-page" as *;
 @use "reset" as *;
 @use "mixins" as *;
 

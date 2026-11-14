@@ -16,7 +16,7 @@ $section_menu_footer_copyright = "footer-copyright";
 $menu_items_footer_copyright = \Theme_base\Base::wp_get_menu_array($section_menu_footer_copyright) ?? [];
 ?>
 
-<?php if (!is_home() && !is_front_page() && !is_search() && !is_cart() && !is_checkout() && !is_category() && !is_tag() && !is_author() && !is_post_type_archive('faq') && !(is_tax() && !(function_exists('is_product_taxonomy') && is_product_taxonomy())) && !is_single()) : ?>
+<?php if (!is_home() && !is_front_page() && !is_search() && !is_cart() && !is_checkout() && !is_category() && !is_tag() && !is_author() && !is_post_type_archive('faq') && !is_page_template('page-templates/landing-page.php') && !(is_tax() && !(function_exists('is_product_taxonomy') && is_product_taxonomy())) && !is_single()) : ?>
     <section aria-labelledby="section-recent-posts-title" class="section-recent-posts">
         <div class="container">
             <?php
@@ -112,6 +112,8 @@ do_action('theme_faq_render');
         </div>
     </section>
 <?php endif; ?>
+
+<?php do_action('theme_after_contact_form'); ?>
 
 <?php $section_event_gallery = get_field('section_event_gallery', $object) ?: null;
 if (!empty($section_event_gallery)) :

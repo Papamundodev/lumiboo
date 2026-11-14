@@ -1,0 +1,211 @@
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/fonts" as *;
+@use "../design-tokens/tokens" as *;
+@use "../utilities/spacer" as *;
+@use "../utilities/container" as *;
+@use "../mixins" as *;
+
+.woocommerce-account .section-personalisation {
+  gap: $spacer-xxl;
+
+  .section-header {
+    margin-block-end: 0;
+  }
+}
+
+.woocommerce-account .section-personalisation-booking {
+  background-color: $tertiary-shade-color;
+  color: $primary-color;
+  padding: $spacer-xl;
+  @include border-squircle(100px, $border-radius-square);
+
+  @media (width >= $breakpoint-md) {
+    padding: $spacer-xxl;
+  }
+
+  .perso-booking-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: $spacer-sm $spacer-xl;
+  }
+
+  .perso-booking-title {
+    @include heading-lg;
+    text-transform: uppercase;
+    color: $primary-color;
+  }
+
+  .perso-booking-date {
+    @include text-bold;
+    color: $default-color;
+  }
+
+  .account-perso-intro {
+    @include text-default;
+    color: $default-color;
+  }
+
+  .perso-field-title {
+    @include heading-md;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    color: $primary-color;
+    padding: 0;
+    margin-block-end: $spacer-sm;
+  }
+
+  .perso-formats-link {
+    @include text-xs;
+    width: fit-content;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .account-template {
+    position: relative;
+    cursor: pointer;
+    gap: $spacer-xs;
+
+    input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .img-container {
+      display: block;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: 3px solid transparent;
+      border-radius: $border-radius-rounded;
+      background-color: $white-color;
+      transition: border-color 0.3s ease-in-out;
+
+      img {
+        inline-size: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .account-template-label {
+      @include text-sm;
+      font-weight: $font-weight-semibold;
+      text-align: center;
+    }
+
+    &:hover .img-container {
+      border-color: $tertiary-color;
+    }
+
+    &:has(input:checked) {
+      .img-container {
+        border-color: $primary-color;
+      }
+
+      .account-template-label {
+        color: $primary-color;
+        font-weight: $font-weight-bold;
+      }
+    }
+
+    &:has(input:focus-visible) .img-container {
+      outline: 2px solid $focus-within-color;
+      outline-offset: $spacer-xs;
+    }
+  }
+
+  .perso-upload-label {
+    .button-container,
+    .button-background-secondary {
+      display: inline-block;
+    }
+
+    .button-background-secondary .btn {
+      display: inline-block;
+      padding: $spacer-sm $spacer-lg;
+      color: $button-secondary-text-color;
+      @include text-button;
+    }
+
+    &:focus-within .button-background-secondary {
+      outline: 2px solid $focus-within-color;
+      outline-offset: $spacer-xs;
+    }
+  }
+
+  .perso-upload-name {
+    @include text-sm;
+    color: $default-color;
+  }
+
+  .perso-upload-current {
+    overflow: hidden;
+    border-radius: $border-radius-rounded;
+    background-color: $white-color;
+  }
+
+  .perso-text input[type="text"] {
+    @include input-default;
+    @include text-default;
+    max-width: 420px;
+    background-color: $white-color;
+  }
+
+  .perso-without {
+    @include text-sm;
+    color: $default-color;
+    cursor: pointer;
+    flex-direction: row;
+
+    input[type="checkbox"] {
+      accent-color: $primary-color;
+      inline-size: 18px;
+      block-size: 18px;
+    }
+  }
+
+  .perso-preview,
+  .perso-option-example {
+    overflow: hidden;
+    @include border-squircle(80px, $border-radius-square);
+
+    img {
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+  }
+
+  .perso-option {
+    background-color: $secondary-color;
+    padding: $spacer-xl;
+    gap: $spacer-xxl;
+    @include border-squircle(100px, $border-radius-square);
+
+    @media (width >= $breakpoint-md) {
+      padding: $spacer-xxl;
+    }
+
+    .perso-option-title {
+      @include heading-xl;
+      text-transform: uppercase;
+      text-align: center;
+      color: $primary-color;
+    }
+  }
+
+  .perso-actions {
+    margin-block-start: $spacer-md;
+  }
+
+  .perso-help-link {
+    @include text-sm;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &.is-locked .account-unit {
+    opacity: 0.6;
+  }
+}

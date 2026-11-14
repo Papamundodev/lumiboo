@@ -1,0 +1,269 @@
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/fonts" as *;
+@use "../design-tokens/tokens" as *;
+@use "../utilities/spacer" as *;
+@use "../utilities/container" as *;
+@use "../mixins" as *;
+
+@mixin pill-button($background: $button-primary-background-color, $color: $button-primary-text-color) {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacer-sm;
+  width: fit-content;
+  border: 0;
+  border-radius: $border-radius-pill;
+  background-color: $background;
+  color: $color;
+  padding: $spacer-md $spacer-xl;
+  text-transform: uppercase;
+  text-decoration: none;
+  @include text-button;
+  @include button-shadow;
+  transition:
+    background-color 0.3s ease-in-out,
+    color 0.3s ease-in-out;
+}
+
+.woocommerce-order-received #main-page .woocommerce {
+  .woocommerce-order {
+    display: flex;
+    flex-direction: column;
+    gap: $spacer-xl;
+  }
+
+  .woocommerce-thankyou-order-received {
+    @include text-md;
+    display: flex;
+    align-items: center;
+    gap: $spacer-md;
+    margin: 0;
+    padding: $spacer-lg $spacer-xl;
+    border-radius: $border-radius-rounded;
+    background-color: $primary-color;
+    color: $contrast-color;
+    font-weight: $font-weight-semibold;
+
+    &::before {
+      content: "✓";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      inline-size: $icon-md;
+      block-size: $icon-md;
+      border-radius: $border-radius-circle;
+      background-color: $contrast-color;
+      color: $primary-color;
+      font-weight: $font-weight-bold;
+    }
+  }
+
+  ul.woocommerce-order-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: $spacer-lg;
+    margin: 0;
+    padding: $spacer-xl;
+    border-radius: $border-radius-rounded;
+    background-color: $white-color;
+    list-style: none;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    li {
+      @include text-xs;
+      float: none;
+      margin: 0;
+      padding: 0 0 0 $spacer-md;
+      border: 0;
+      border-inline-start: 3px solid $primary-color;
+      color: $gray-color;
+      text-transform: uppercase;
+      line-height: 1.4;
+
+      strong {
+        @include text-md;
+        display: block;
+        margin-block-start: $spacer-xs;
+        color: $primary-color;
+        font-weight: $font-weight-bold;
+        text-transform: none;
+        word-break: break-word;
+      }
+    }
+  }
+
+  .lumiboo-account-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacer-md;
+    margin: 0;
+    padding: $spacer-xxl;
+    background-color: $primary-color;
+    color: $contrast-color;
+    @include border-squircle(100px, $border-radius-lg);
+
+    .lumiboo-account-card__title {
+      @include heading-xl;
+      color: $contrast-color;
+      text-transform: uppercase;
+    }
+
+    .lumiboo-account-card__body p {
+      @include text-md;
+      color: $contrast-color;
+    }
+
+    .lumiboo-account-card__actions {
+      margin: 0;
+
+      .btn {
+        @include pill-button($contrast-color, $primary-color);
+
+        &:hover {
+          background-color: $secondary-color;
+          color: $primary-color;
+        }
+      }
+    }
+  }
+
+  .woocommerce-order-details,
+  .woocommerce-customer-details {
+    display: flex;
+    flex-direction: column;
+    gap: $spacer-md;
+    margin: 0;
+
+    > h2 {
+      @include heading-lg;
+      color: $primary-color;
+      text-transform: uppercase;
+      margin-block-start: $spacer-lg;
+
+      &::after {
+        content: "";
+        display: block;
+        width: 50px;
+        height: 3px;
+        margin-block-start: $spacer-sm;
+        background-color: $primary-color;
+      }
+    }
+  }
+
+  table.shop_table {
+    margin: 0;
+
+    thead th {
+      color: $primary-color;
+      text-transform: uppercase;
+      border-block-end: 2px solid $tertiary-shade-color;
+    }
+
+    .product-name a,
+    .booking-id a {
+      font-weight: $font-weight-bold;
+      color: $primary-color;
+    }
+
+    .product-quantity {
+      color: $gray-color;
+    }
+
+    .wc-item-meta {
+      @include text-xs;
+      margin-block-start: $spacer-xs;
+      padding: 0;
+      list-style: none;
+
+      strong {
+        color: $primary-color;
+      }
+
+      p {
+        display: inline;
+        margin: 0;
+      }
+    }
+
+    tfoot tr:last-child th,
+    tfoot tr:last-child td {
+      padding-block-end: $spacer-lg;
+    }
+
+    tfoot tr:nth-last-child(2) th,
+    tfoot tr:nth-last-child(2) td {
+      @include text-default;
+      color: $primary-color;
+      font-weight: $font-weight-bold;
+      text-transform: uppercase;
+    }
+
+    td.booking-status {
+      color: $primary-color;
+      font-weight: $font-weight-semibold;
+    }
+
+    .yith-wcbk-booking-actions a,
+    a.button {
+      @include pill-button;
+      padding: $spacer-xs $spacer-lg;
+      @include text-sm;
+      font-weight: $font-weight-semibold;
+
+      &:hover {
+        background-color: $background-hover-primary-color;
+        color: $button-primary-hover-text-color;
+      }
+    }
+
+    td.booking-actions {
+      text-align: end;
+    }
+  }
+
+  .woocommerce-customer-details address {
+    @include text-default;
+    margin: 0;
+    padding: $spacer-lg $spacer-xl;
+    border: 0;
+    border-inline-start: 4px solid $primary-color;
+    border-radius: $border-radius-rounded;
+    background-color: $white-color;
+    color: $default-color;
+    font-style: normal;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .button-wrapper {
+    justify-content: center;
+    margin-block: $spacer-xl 0;
+
+    .btn {
+      @include pill-button;
+
+      svg {
+        inline-size: $icon-xs;
+        block-size: $icon-xs;
+
+        path {
+          fill: currentColor;
+          stroke: currentColor;
+        }
+      }
+
+      &:hover {
+        background-color: $background-hover-primary-color;
+        color: $button-primary-hover-text-color;
+      }
+    }
+  }
+}

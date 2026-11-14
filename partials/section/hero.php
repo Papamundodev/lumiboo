@@ -1,0 +1,60 @@
+<?php
+$section_hero = $args['section_hero'] ?? [];
+$badge_swiss = get_field('badge_swiss', 'option');
+?>
+
+<?php if (!empty($section_hero)) : ?>
+    <section class="section-intro" aria-labelledby="section-intro-title">
+        <div class="container section-intro-container">
+            <div class="section-intro-content">
+                <?php if (!empty($section_hero['title'])) : ?>
+                    <h1 id="section-intro-title"><?= strip_tags($section_hero['title'], '<strong>'); ?></h1>
+                <?php endif; ?>
+                <div class="section-intro-actions">
+                    <?php if (!empty($section_hero['button']['url'])) : ?>
+                        <div class="button-background-primary">
+                            <a href="<?= $section_hero['button']['url']; ?>" class="btn" <?= !empty($section_hero['button']['target']) ? 'target="' . $section_hero['button']['target'] . '"' : ''; ?>><?= $section_hero['button']['title']; ?></a>
+                        </div>
+                    <?php endif; ?>
+                    <?php if (is_active_sidebar('trustindex')) : ?>
+                        <div id="trustindex">
+                            <?php dynamic_sidebar('trustindex'); ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
+                <?php if (!empty($section_hero['items'])) : ?>
+                    <div>
+                        <ul class="bullet-list">
+                            <?php foreach ($section_hero['items'] as $item) : ?>
+                                <li><?= $item['text']; ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
+            </div>
+            <div class="section-intro-image-container">
+                <div class="section-img animation-moving">
+                    <div class="flying-img-container-primary">
+                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                    </div>
+                    <div class="flying-img-container-secondary">
+                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                    </div>
+                    <div class="flying-img-container-tertiary">
+                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                    </div>
+                </div>
+                <?php if (!empty($section_hero['image']['url'])) : ?>
+                    <div class="section-intro-image">
+                        <img src="<?= $section_hero['image']['url']; ?>" fetchpriority="high" alt="<?= $section_hero['image']['alt']; ?>">
+                        <?php if (!empty($badge_swiss)) : ?>
+                            <div class="badge-swiss" aria-label="<?= $badge_swiss['title']; ?>">
+                                <img src="<?= $badge_swiss['img']['url']; ?>" alt="<?= $badge_swiss['img']['alt']; ?>">
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </section>
+<?php endif; ?>

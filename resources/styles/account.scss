@@ -3,6 +3,11 @@
 
 @use "utilities/spacer" as *;
 @use "utilities/container" as *;
+@use "account/hero" as *;
+@use "account/navigation" as *;
+@use "account/dashboard" as *;
+@use "account/forms" as *;
+@use "account/personalisation" as *;
 
 .woocommerce-account .woocommerce-MyAccount-navigation,
 .woocommerce-account .woocommerce-MyAccount-content {

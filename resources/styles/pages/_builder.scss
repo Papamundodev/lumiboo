@@ -1,0 +1,124 @@
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/fonts" as *;
+@use "../design-tokens/tokens" as *;
+@use "../utilities/spacer" as *;
+@use "../utilities/container" as *;
+@use "../mixins" as *;
+
+.builder {
+  display: flex;
+  flex-direction: column;
+
+  .builder-section {
+    min-width: 0;
+  }
+}
+
+.section-product-accordion {
+  .product-accordion {
+    padding: $spacer-xl;
+    background-color: $white-color;
+    @include border-squircle(100px, $border-radius-lg);
+
+    @media (width >= $breakpoint-md) {
+      padding: $spacer-xxl;
+    }
+  }
+
+  .product-accordion-item {
+    .dropdown-title {
+      @include text-default;
+      font-weight: $font-weight-bold;
+      color: $default-color;
+      text-transform: uppercase;
+    }
+
+    &[open] .dropdown-title {
+      color: $primary-color;
+    }
+  }
+
+  .product-accordion-content {
+    display: grid;
+    gap: $spacer-xl;
+    padding-block-end: $spacer-xl;
+
+    &.has-image {
+      @media (width >= $breakpoint-md) {
+        grid-template-columns: 220px minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    .img-container {
+      overflow: hidden;
+      border-radius: $border-radius-rounded;
+
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+
+    .content-wysiwyg {
+      color: $default-color;
+      text-align: start;
+
+      p {
+        @include text-sm;
+        padding-block-end: 0;
+      }
+    }
+  }
+
+  .button-wrapper {
+    margin-block: $spacer-xl 0;
+  }
+}
+
+.section-product-gallery {
+  padding-block: $spacer-big;
+  overflow: hidden;
+
+  .product-gallery {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacer-lg;
+    padding-inline: $spacer-lg;
+
+    .img-container {
+      flex: 0 1 240px;
+      overflow: hidden;
+      border-radius: $border-radius-pill;
+      height: 320px;
+
+      &:nth-child(odd) {
+        height: 400px;
+      }
+
+      &:nth-child(3) {
+        height: 460px;
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      @media (width < $breakpoint-md) {
+        &:nth-child(n + 4) {
+          display: none;
+        }
+      }
+    }
+
+    .section-img {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-end: 10%;
+    }
+  }
+}

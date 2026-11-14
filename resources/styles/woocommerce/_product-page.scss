@@ -1,0 +1,264 @@
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/fonts" as *;
+@use "../design-tokens/tokens" as *;
+@use "../utilities/spacer" as *;
+@use "../utilities/container" as *;
+@use "../mixins" as *;
+
+#main-single-product {
+  .lumiboo-gamme-studio .hero-container {
+    background-color: $secondary-color;
+  }
+
+  .section-product-reassurance {
+    background-color: $white-color;
+    padding-block: $spacer-xl;
+    margin-block-end: 0;
+
+    .reassurance-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: $spacer-lg $spacer-big;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .reassurance-link {
+      display: inline-flex;
+      align-items: center;
+      gap: $spacer-sm;
+      padding: $spacer-xs $spacer-lg;
+      border: 1.5px solid $primary-color;
+      border-radius: $border-radius-pill;
+      color: $primary-color;
+      text-transform: uppercase;
+      @include text-xs;
+      font-weight: $font-weight-semibold;
+      transition:
+        background-color 0.3s ease-in-out,
+        color 0.3s ease-in-out;
+
+      .svg-container {
+        @include svg-container($primary-color);
+        width: $icon-xs;
+        height: $icon-xs;
+      }
+
+      &:hover {
+        background-color: $primary-color;
+        color: $contrast-color;
+
+        .svg-container svg {
+          [fill]:not([fill="none"]) {
+            fill: $contrast-color;
+          }
+          [stroke]:not([stroke="none"]) {
+            stroke: $contrast-color;
+          }
+        }
+      }
+    }
+  }
+
+  .section-product-features {
+    padding-block: $spacer-big;
+
+    .product-features {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: $spacer-xxl;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      @media (width >= $breakpoint-md) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .product-feature {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: $spacer-md;
+      text-align: center;
+
+      .product-feature-title {
+        @include text-default;
+        font-weight: $font-weight-bold;
+        color: $primary-color;
+        text-transform: uppercase;
+      }
+
+      .content-wysiwyg {
+        max-width: 32ch;
+        color: $default-color;
+
+        p {
+          @include text-sm;
+        }
+      }
+    }
+  }
+
+  .section-product-how {
+    .product-how {
+      display: flex;
+      flex-direction: column;
+
+      @media (width >= $breakpoint-lg) {
+        display: grid;
+        grid-template-columns: 40% minmax(0, 1fr);
+        align-items: stretch;
+      }
+    }
+
+    .product-how-image {
+      min-height: 320px;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      @media (width >= $breakpoint-lg) {
+        border-radius: 0 $border-radius-lg $border-radius-lg 0;
+        overflow: hidden;
+      }
+    }
+
+    .product-how-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacer-xl;
+      padding: $spacer-xxl $spacer-xl;
+      background-color: $tertiary-shade-color;
+
+      @media (width >= $breakpoint-lg) {
+        padding: $spacer-big;
+        margin-block: $spacer-xxl;
+        border-radius: 0 $border-radius-lg $border-radius-lg 0;
+      }
+
+      .section-title {
+        text-align: start;
+
+        &::after {
+          margin-inline: 0;
+        }
+      }
+
+      .content-wysiwyg {
+        color: $default-color;
+        text-align: start;
+      }
+    }
+
+    .product-how-steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: $spacer-xl $spacer-xxl;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: product-step;
+    }
+
+    .product-how-step {
+      display: flex;
+      align-items: center;
+      gap: $spacer-md;
+      counter-increment: product-step;
+
+      .svg-container {
+        @include svg-container($primary-color);
+        flex: 0 0 auto;
+        width: $icon-lg;
+        height: $icon-lg;
+      }
+
+      .product-how-step-text {
+        @include text-md;
+        font-weight: $font-weight-semibold;
+        color: $primary-color;
+
+        &::before {
+          content: counter(product-step) ". ";
+        }
+      }
+    }
+  }
+
+  .section-product-events {
+    padding-block: $spacer-big;
+
+    .product-events {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: $spacer-xl $spacer-xxl;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .product-event-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: $spacer-md;
+      color: $primary-color;
+      text-decoration: none;
+    }
+
+    .product-event-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 110px;
+      height: 110px;
+      padding: 28px;
+      border-radius: $border-radius-circle;
+      background-color: $tertiary-shade-color;
+      transition: background-color 0.3s ease-in-out;
+
+      svg {
+        width: 100%;
+        height: 100%;
+
+        [fill]:not([fill="none"]) {
+          fill: $primary-color;
+          transition: fill 0.3s ease-in-out;
+        }
+        [stroke]:not([stroke="none"]) {
+          stroke: $primary-color;
+          transition: stroke 0.3s ease-in-out;
+        }
+      }
+    }
+
+    .product-event-text {
+      @include text-sm;
+      font-weight: $font-weight-bold;
+      text-transform: uppercase;
+    }
+
+    a.product-event-inner:hover .product-event-icon {
+      background-color: $primary-color;
+
+      svg {
+        [fill]:not([fill="none"]) {
+          fill: $contrast-color;
+        }
+        [stroke]:not([stroke="none"]) {
+          stroke: $contrast-color;
+        }
+      }
+    }
+  }
+}

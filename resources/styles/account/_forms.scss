@@ -1,0 +1,275 @@
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/fonts" as *;
+@use "../design-tokens/tokens" as *;
+@use "../utilities/spacer" as *;
+@use "../utilities/container" as *;
+@use "../mixins" as *;
+
+@mixin account-panel {
+  background-color: $tertiary-shade-color;
+  color: $primary-color;
+  padding: $spacer-xl;
+  @include border-squircle(100px, $border-radius-square);
+
+  @media (width >= $breakpoint-md) {
+    padding: $spacer-xxl;
+  }
+}
+
+.woocommerce-account .woocommerce {
+  > h2 {
+    @include heading-xl;
+    color: $primary-color;
+    text-transform: uppercase;
+    text-align: center;
+    margin-block-end: $spacer-xl;
+  }
+
+  .woocommerce-MyAccount-content > p {
+    @include text-default;
+    margin-block-end: $spacer-lg;
+  }
+
+  .woocommerce-MyAccount-content form.woocommerce-EditAccountForm,
+  .woocommerce-MyAccount-content .woocommerce-address-fields__field-wrapper,
+  form.woocommerce-form-login,
+  form.woocommerce-ResetPassword {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $spacer-lg $spacer-xl;
+
+    @media (width >= $breakpoint-md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    > * {
+      grid-column: 1 / -1;
+    }
+
+    > .form-row-first,
+    > .form-row-last {
+      grid-column: auto;
+    }
+
+    > .clear {
+      display: none;
+    }
+  }
+
+  .woocommerce-MyAccount-content form.woocommerce-EditAccountForm,
+  .woocommerce-MyAccount-content > form,
+  form.woocommerce-form-login,
+  form.woocommerce-ResetPassword {
+    @include account-panel;
+    max-width: 900px;
+    margin-inline: auto;
+  }
+
+  form .form-row {
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 0;
+
+    label {
+      @include text-sm;
+      display: block;
+      font-weight: $font-weight-semibold;
+      color: $primary-color;
+      margin-block-end: $spacer-xs;
+      line-height: 1.4;
+    }
+
+    .input-text,
+    select {
+      @include input-default;
+      @include text-default;
+      background-color: $white-color;
+      padding-block: $spacer-sm;
+    }
+
+    em {
+      @include text-xs;
+      color: $gray-color;
+    }
+  }
+
+  .select2-container .select2-selection--single {
+    display: flex;
+    align-items: center;
+    height: auto;
+    min-height: 40px;
+    border: 2px solid $primary-color;
+    border-radius: $border-radius-pill;
+    background-color: $white-color;
+    padding-inline: $spacer-md;
+
+    .select2-selection__rendered {
+      @include text-default;
+      color: $primary-color;
+      padding: 0;
+      line-height: 1.4;
+    }
+
+    .select2-selection__arrow {
+      height: 100%;
+      inset-inline-end: $spacer-md;
+    }
+  }
+
+  fieldset {
+    display: grid;
+    gap: $spacer-lg;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    legend {
+      @include heading-md;
+      font-weight: $font-weight-bold;
+      text-transform: uppercase;
+      color: $primary-color;
+      margin-block-end: $spacer-lg;
+      padding: 0;
+    }
+  }
+
+  .woocommerce-form-login__rememberme {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacer-xs;
+    margin-inline-end: $spacer-xl;
+  }
+
+  .lost_password a,
+  .woocommerce-Address .edit {
+    @include text-sm;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  button.button {
+    width: fit-content;
+    border: 0;
+    border-radius: $border-radius-pill;
+    background-color: $button-primary-background-color;
+    color: $button-primary-text-color;
+    padding: $spacer-md $spacer-lg;
+    @include text-button;
+    @include button-shadow;
+    transition:
+      background-color 0.3s ease-in-out,
+      color 0.3s ease-in-out;
+
+    &:hover {
+      background-color: $background-hover-primary-color;
+      color: $button-primary-hover-text-color;
+    }
+  }
+
+  .woocommerce-Addresses.col2-set {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: $spacer-xl;
+
+    @media (width >= $breakpoint-md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    .col-1,
+    .col-2 {
+      float: none;
+      width: auto;
+      max-width: none;
+    }
+  }
+
+  .woocommerce-Address {
+    @include account-panel;
+    display: flex;
+    flex-direction: column;
+    gap: $spacer-md;
+
+    .woocommerce-Address-title {
+      display: flex;
+      flex-direction: column;
+      gap: $spacer-xs;
+
+      h2 {
+        @include heading-md;
+        font-weight: $font-weight-bold;
+        text-transform: uppercase;
+        float: none;
+      }
+
+      .edit {
+        float: none;
+      }
+    }
+
+    address {
+      @include text-default;
+      font-style: normal;
+      color: $default-color;
+    }
+  }
+
+  .woocommerce-MyAccount-content > form > h2 {
+    @include heading-lg;
+    text-transform: uppercase;
+    color: $primary-color;
+    margin-block-end: $spacer-xl;
+  }
+
+  .woocommerce-order-details,
+  .woocommerce-customer-details {
+    margin-block-start: $spacer-xxl;
+
+    > h2,
+    .woocommerce-column__title {
+      @include heading-lg;
+      text-transform: uppercase;
+      color: $primary-color;
+      margin-block-end: $spacer-lg;
+    }
+
+    table.shop_table {
+      border-color: $tertiary-shade-color;
+      border-radius: $border-radius-rounded;
+      background-color: $white-color;
+
+      th,
+      td {
+        @include text-sm;
+        border-color: $tertiary-shade-color;
+        padding: $spacer-sm $spacer-md;
+      }
+    }
+
+    address {
+      @include text-default;
+      border-color: $tertiary-shade-color;
+      border-radius: $border-radius-rounded;
+      background-color: $white-color;
+      padding: $spacer-lg;
+    }
+  }
+
+  .woocommerce-message,
+  .woocommerce-info,
+  .woocommerce-error {
+    border-top-color: $primary-color;
+    background-color: $white-color;
+    color: $default-color;
+    border-radius: $border-radius-md;
+
+    &::before {
+      color: $primary-color;
+    }
+  }
+}

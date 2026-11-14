@@ -1,0 +1,35 @@
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/fonts" as *;
+@use "../design-tokens/tokens" as *;
+@use "../utilities/spacer" as *;
+@use "../mixins" as *;
+
+.woocommerce-account .woocommerce-MyAccount-navigation {
+  ul {
+    gap: $spacer-sm;
+  }
+
+  li a {
+    display: inline-block;
+    padding: $spacer-xs $spacer-lg;
+    border-radius: $border-radius-pill;
+    background-color: $tertiary-shade-color;
+    color: $default-color;
+    text-transform: uppercase;
+    @include text-sm;
+    font-weight: $font-weight-semibold;
+    transition:
+      background-color 0.3s ease-in-out,
+      color 0.3s ease-in-out;
+
+    &:hover {
+      background-color: $primary-color;
+      color: $contrast-color;
+    }
+  }
+
+  li.is-active a {
+    background-color: $primary-color;
+    color: $contrast-color;
+  }
+}

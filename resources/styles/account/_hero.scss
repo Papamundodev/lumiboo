@@ -1,0 +1,53 @@
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/fonts" as *;
+@use "../design-tokens/tokens" as *;
+@use "../utilities/spacer" as *;
+@use "../utilities/container" as *;
+@use "../mixins" as *;
+
+.woocommerce-account {
+  #main-page {
+    padding-block-end: $spacer-xxl;
+
+    > .container > .page-title {
+      @include heading-xxl;
+      color: $primary-color;
+      text-transform: uppercase;
+      text-align: center;
+      margin-block: $spacer-xxl $spacer-xl;
+    }
+  }
+
+  .section-account-hero {
+    background-color: $tertiary-shade-color;
+    color: $primary-color;
+    padding: $spacer-xxl $spacer-xl;
+    margin-block-end: $spacer-xxl;
+    @include border-squircle(100px, $border-radius-square);
+
+    .chiffres-wrapper {
+      gap: $spacer-xl;
+
+      @media (width >= $breakpoint-lg) {
+        gap: $spacer-big;
+      }
+    }
+
+    .chiffre-account {
+      min-width: 200px;
+
+      .numbers {
+        @include heading-bg;
+        color: $primary-color;
+        line-height: 1;
+      }
+
+      .text {
+        @include heading-sm;
+        font-weight: $font-weight-bold;
+        text-transform: uppercase;
+        max-width: 22ch;
+      }
+    }
+  }
+}

@@ -10,7 +10,12 @@
 
 defined('ABSPATH') || exit;
 
+use Theme_base\Gamme;
+
 global $product;
+
+$gamme = Gamme::ofPost($product->get_id());
+$product_id = $product->get_id();
 
 /**
  * Hook: woocommerce_before_single_product.
@@ -24,7 +29,7 @@ if (post_password_required()) {
 	return;
 }
 ?>
-<div id="product-<?php the_ID(); ?>" <?php wc_product_class('', $product); ?>>
+<div id="product-<?php the_ID(); ?>" <?php wc_product_class($gamme ? 'lumiboo-gamme-' . $gamme : '', $product); ?>>
 
 	<?php // Hero (colored band): open the hero wrapper here, close it after .summary 
 	?>
@@ -62,41 +67,26 @@ if (post_password_required()) {
 			?>
 		</div>
 	</div>
-	<?php // Under hero: links + Google rating bar 
-	?>
+	<?php get_template_part('partials/product/reassurance', null, ['section_reassurance' => get_field('section_reassurance', $product_id) ?: []]); ?>
 
-	<?php // Section "Caractéristiques produit" (3 icons) 
-	?>
+	<?php get_template_part('partials/product/features', null, ['section_features' => get_field('section_features', $product_id) ?: []]); ?>
 
-	<?php // Section accordion (Impressions / Galerie en ligne / Accessoires / Livraison / Installation) + button 
-	?>
+	<?php get_template_part('partials/section/accordion', null, ['section_accordion' => get_field('section_accordion', $product_id) ?: []]); ?>
 
-	<?php // Section photo gallery (oval images) 
-	?>
+	<?php get_template_part('partials/section/gallery', null, ['section_gallery' => get_field('section_gallery', $product_id) ?: []]); ?>
 
-	<?php // Section "Comment ça marche ?" (image + 4 steps + button) 
-	?>
+	<?php get_template_part('partials/product/how', null, ['section_how' => get_field('section_how', $product_id) ?: []]); ?>
 
-	<?php // Section "Ils nous font confiance" (logos) 
-	?>
+	<?php do_action('theme_banner_render'); ?>
 
-	<?php // Section "Pour quel événement réserver" (5 icons) 
-	?>
+	<?php get_template_part('partials/product/events', null, ['section_events' => get_field('section_events', $product_id) ?: []]); ?>
 
-	<?php // Section "Ils ont choisi notre photobooth" (reviews) 
-	?>
-
-	<?php // Section FAQ 
-	?>
-
-	<?php // Section "Une question avant de réserver ?" (form + image) 
-	?>
+	<?php get_template_part('partials/section/reviews', null, ['section_reviews' => get_field('section_reviews', $product_id) ?: []]); ?>
 
 	<?php
+	remove_action('woocommerce_after_single_product_summary', 'woocommerce_output_related_products', 20);
 	/**
 	 * Hook: woocommerce_after_single_product_summary.
-	 *
-	 * @hooked woocommerce_output_related_products - 20
 	 */
 	do_action('woocommerce_after_single_product_summary');
 	?>
