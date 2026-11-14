@@ -11,7 +11,7 @@ namespace Theme_base;
  * booking input names (`acf_booking_{id}[...]`) so N booking blocks don't
  * collide on the shared `$_POST['acf']` key. `woocommerce_process_shop_order_meta`
  * then swaps each block's values into `$_POST['acf']` and hands them off to
- * `acf_save_post()`, which fires `acf/save_post` → `BookingAddonSync::sync()`.
+ * `acf_save_post()`, which fires `acf/save_post` → `BookingChangeLog`.
  */
 class OrderBookings
 {
@@ -31,7 +31,7 @@ class OrderBookings
     /**
      * Iterate every `acf_booking_{id}` block posted with the order and save
      * each one through ACF's normal save pipeline. This is what triggers the
-     * `acf/save_post` action that `BookingAddonSync::sync` listens on.
+     * `acf/save_post` action that `BookingChangeLog` listens on.
      */
     public static function saveBookings($order_id): void
     {
@@ -43,34 +43,45 @@ class OrderBookings
             return;
         }
 
-        $backup = $_POST['acf'] ?? null;
-        $handled = false;
+        $blocks = array_filter(
+            $_POST,
+            static fn ($values, $key) => is_array($values) && str_starts_with((string) $key, 'acf_booking_'),
+            ARRAY_FILTER_USE_BOTH
+        );
 
-        foreach ($_POST as $key => $values) {
-            if (! is_array($values) || ! str_starts_with((string) $key, 'acf_booking_')) {
-                continue;
-            }
-
-            $booking_id = (int) substr((string) $key, strlen('acf_booking_'));
-
-            if ($booking_id <= 0) {
-                continue;
-            }
-
-            // ACF's save pipeline reads `$_POST['acf']` — swap in this booking's slice.
-            $_POST['acf'] = $values;
-            acf_save_post('yith_booking_' . $booking_id);
-            $handled = true;
-        }
-
-        if (! $handled) {
+        if ($blocks === []) {
             return;
         }
 
-        if ($backup === null) {
-            unset($_POST['acf']);
-        } else {
-            $_POST['acf'] = $backup;
+        // Any mid-loop order save would let ACF consume the nonce the « Facture » field needs.
+        $backup       = $_POST['acf'] ?? null;
+        $nonce_backup = $_POST['_acf_nonce'] ?? null;
+        $_POST['_acf_nonce'] = false;
+
+        try {
+            foreach ($blocks as $key => $values) {
+                $booking_id = (int) substr((string) $key, strlen('acf_booking_'));
+
+                if ($booking_id <= 0) {
+                    continue;
+                }
+
+                // ACF's save pipeline reads `$_POST['acf']` — swap in this booking's slice.
+                $_POST['acf'] = $values;
+                acf_save_post('yith_booking_' . $booking_id);
+            }
+        } finally {
+            if ($backup === null) {
+                unset($_POST['acf']);
+            } else {
+                $_POST['acf'] = $backup;
+            }
+
+            if ($nonce_backup === null) {
+                unset($_POST['_acf_nonce']);
+            } else {
+                $_POST['_acf_nonce'] = $nonce_backup;
+            }
         }
     }
 
@@ -235,8 +246,7 @@ class OrderBookings
             return;
         }
 
-        $group_key        = 'group_lumiboo_booking_' . $family;
-        $locked_field_key = 'field_lumiboo_locked_by_admin_' . $family;
+        $group_key = 'group_lumiboo_booking_' . $family;
 
         $fields = (array) acf_get_fields($group_key);
 
@@ -245,28 +255,24 @@ class OrderBookings
             return;
         }
 
-        // Bubble the "Verrouillé par l'administration" toggle to the top.
-        usort($fields, static function ($a, $b) use ($locked_field_key) {
-            $a_locked = (string) ($a['key'] ?? '') === $locked_field_key;
-            $b_locked = (string) ($b['key'] ?? '') === $locked_field_key;
-            if ($a_locked === $b_locked) {
-                return 0;
-            }
-            return $a_locked ? -1 : 1;
+        // Lock toggles first: staff lock, then « Rouvrir pour le client ».
+        $top = ['lumiboo_locked_by_admin' => 0, 'lumiboo_reopened' => 1];
+
+        usort($fields, static function ($a, $b) use ($top) {
+            $a_rank = $top[(string) ($a['name'] ?? '')] ?? PHP_INT_MAX;
+            $b_rank = $top[(string) ($b['name'] ?? '')] ?? PHP_INT_MAX;
+
+            return $a_rank <=> $b_rank;
         });
 
         // Rewrite input names from `acf[...]` to `acf_booking_{id}[...]`.
         acf_prefix_fields($fields, 'acf_booking_' . $booking_id);
 
-        // ACF's JS needs the form data (post_id, screen) to init conditional
-        // logic and value loading. `acf-form` class scopes ACF's DOM lookups
-        // to this block even though there is no real <form>.
+        // `acf-form` class scopes ACF's DOM lookups to this block even though there is
+        // no real <form>. No acf_form_data() here: the order screen already prints it,
+        // and a second copy overrides `_acf_nonce` / `_acf_screen`, so ACF refuses to
+        // save the order's own fields (« Facture »).
         echo '<div class="acf-form lumiboo-booking-block__slot" data-lumiboo-booking="' . esc_attr((string) $booking_id) . '">';
-
-        acf_form_data([
-            'screen'  => 'acf_form',
-            'post_id' => 'yith_booking_' . $booking_id,
-        ]);
 
         echo '<div class="acf-fields">';
         acf_render_fields($fields, 'yith_booking_' . $booking_id, 'div', 'label');

@@ -14,13 +14,13 @@ $theme_template_name = basename(__FILE__, ".php");
     ?>
     <?php if (!empty($section_hero)) : ?>
 
-        <section class="section-hero" aria-labelledby="section-hero-title">
-            <div class="container section-hero-container">
-                <div class="section-hero-content">
+        <section class="section-intro" aria-labelledby="section-intro-title">
+            <div class="container section-intro-container">
+                <div class="section-intro-content">
                     <?php if (!empty($section_hero['title'])) : ?>
-                        <h1 id="section-hero-title"><?= strip_tags($section_hero['title'], '<strong>');  ?></h1>
+                        <h1 id="section-intro-title"><?= strip_tags($section_hero['title'], '<strong>');  ?></h1>
                     <?php endif; ?>
-                    <div class="section-hero-actions">
+                    <div class="section-intro-actions">
                         <?php if (!empty($section_hero['button']['url'])) : ?>
                             <div class="button-background-primary">
                                 <a href="<?= $section_hero['button']['url']; ?>" class="btn" <?= !empty($section_hero['button']['target']) ? 'target="' . $section_hero['button']['target'] . '"' : ''; ?>><?= $section_hero['button']['title']; ?></a>
@@ -42,7 +42,7 @@ $theme_template_name = basename(__FILE__, ".php");
                         </div>
                     <?php endif; ?>
                 </div>
-                <div class="section-hero-image-container">
+                <div class="section-intro-image-container">
                     <div class="section-img animation-moving">
                         <div class="flying-img-container-primary">
                             <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
@@ -55,7 +55,7 @@ $theme_template_name = basename(__FILE__, ".php");
                         </div>
                     </div>
                     <?php if (!empty($section_hero['image']['section-hero-image']) || !empty($section_hero['image']['url'])) : ?>
-                        <div class="section-hero-image">
+                        <div class="section-intro-image">
                             <img src="<?= $section_hero['image']['section-hero-image']['url'] ?? $section_hero['image']['url']; ?>" fetchpriority="high" alt="<?= $section_hero['image']['section-hero-image']['alt'] ?? $section_hero['image']['alt']; ?>">
                             <?php if (!empty($badge_swiss)) : ?>
                                 <div class="badge-swiss" aria-label="<?= $badge_swiss['title']; ?>">
@@ -169,7 +169,7 @@ $theme_template_name = basename(__FILE__, ".php");
     $section_products = get_field('section_products', $object->ID) ?? [];
     ?>
     <?php if (!empty($section_products)) : ?>
-        <?php get_template_part('partials/woocommerce/products/products', null, [
+        <?php get_template_part('partials/woocommerce/products/products-featured', null, [
             'products'    => \Theme_base\Woocommerce::getVisibleProductsQuery()->posts,
             'title'       => $section_products['title'] ?? '',
             'description' => $section_products['text'] ?? '',
@@ -264,5 +264,12 @@ $theme_template_name = basename(__FILE__, ".php");
             </div>
         </section>
     <?php endif; ?>
+
+    <?php get_template_part('partials/section/posts-slider', null, [
+        'posts' => get_posts(['post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 10]),
+        'title' => get_field('section_recent_post_title', 'option') ?: '',
+        'id' => 'section-recent-posts-slider',
+        'button' => true,
+    ]); ?>
 </main>
 <?php get_footer(); ?>

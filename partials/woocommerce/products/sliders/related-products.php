@@ -21,7 +21,7 @@ if (! is_array($related_products) || count($related_products) === 0) {
                     continue;
                 } ?>
                 <article class="product-preview reveal-item slide related">
-                    <?php get_template_part('partials/woocommerce/products/product-preview', null, ['product' => $p, 'post' => $product, 'related' => true]); ?>
+                    <?php get_template_part('partials/woocommerce/products/product-preview-featured', null, ['product' => $p, 'post' => $product, 'related' => true]); ?>
                 </article>
             <?php endforeach; ?>
         </div>

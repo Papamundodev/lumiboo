@@ -6,25 +6,59 @@ class Personalisation
 {
     public const TEXT_MAX = 50;
 
-    public const REQUESTS_MAX = 2000;
+    private const DEFAULT_MAX_MB = 10;
+
+    // Field => posted file input + allowed extensions (spec §10.3).
+    public const FILE_FIELDS = [
+        'logo'    => ['png'],
+        'welcome' => ['png'],
+        'rear'    => ['png'],
+    ];
 
     private static $uploadFailed = false;
 
+    /** @var array<string, string> field => "WxH" of uploaded files below the recommendation */
+    private static $lowRes = [];
+
     public static function register(): void
     {
-        add_action('woocommerce_view_order', [self::class, 'render'], 20, 1);
+        // Before the native order details (woocommerce_order_details_table, priority 10).
+        add_action('woocommerce_view_order', [self::class, 'render'], 5, 1);
         add_action('admin_post_lumiboo_save_personalisation', [self::class, 'handleSave']);
-        add_action('wp_enqueue_scripts', [self::class, 'enqueueForm'], 20);
+        add_filter('acf/load_field/name=lumiboo_template', [self::class, 'templateChoices']);
+    }
+
+    // Admin booking dropdown uses the Réglages list, so staff and customers see the same templates.
+    public static function templateChoices(array $field): array
+    {
+        // Leave the field definition untouched in the ACF field-group editor.
+        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+
+        if ($screen instanceof \WP_Screen && $screen->post_type === 'acf-field-group') {
+            return $field;
+        }
+
+        $choices = [];
+
+        foreach (self::templates() as $template) {
+            $choices[$template['key']] = $template['label'];
+        }
+
+        if ($choices !== []) {
+            $field['choices'] = $choices;
+        }
+
+        return $field;
     }
 
     public static function progressLabels(): array
     {
         return [
             'template' => Account::text('step_template', 'Choix du template'),
-            'logo'     => Account::text('step_logo', 'Logo'),
-            'text'     => Account::text('step_text', 'Texte'),
+            'logo'     => Account::text('step_logo', 'Ajout d’un logo'),
+            'text'     => Account::text('step_text', 'Texte personnalisé'),
             'welcome'  => Account::text('step_welcome', 'Écran d’accueil'),
-            'rear'     => Account::text('step_rear', 'Écran arrière'),
+            'rear'     => Account::text('step_rear', 'Plaque arrière'),
             'complete' => Account::text('step_complete', 'Personnalisation complétée'),
         ];
     }
@@ -38,6 +72,42 @@ class Personalisation
         $value = get_field('lumiboo_perso_' . $key, 'option');
 
         return is_string($value) && trim($value) !== '' ? trim($value) : $default;
+    }
+
+    // ACF link (url, title, target) or [] when empty.
+    public static function link(string $key): array
+    {
+        $value = function_exists('get_field') ? get_field('lumiboo_perso_' . $key, 'option') : null;
+
+        return is_array($value) && ! empty($value['url']) ? $value : [];
+    }
+
+    public static function image(string $key): int
+    {
+        return function_exists('get_field') ? (int) (get_field('lumiboo_perso_' . $key, 'option') ?: 0) : 0;
+    }
+
+    public static function maxMb(): int
+    {
+        $max = function_exists('get_field') ? (int) get_field('lumiboo_upload_max_mb', 'option') : 0;
+
+        return $max > 0 ? $max : self::DEFAULT_MAX_MB;
+    }
+
+    // ACF limit, capped by the server's upload_max_filesize / post_max_size.
+    public static function maxUploadBytes(): int
+    {
+        return min(self::maxMb() * MB_IN_BYTES, (int) wp_max_upload_size());
+    }
+
+    public static function uploadErrorMessage(): string
+    {
+        $size = (string) size_format(self::maxUploadBytes());
+        $tpl  = self::text('upload_error', 'Le fichier n’a pas pu être envoyé. Format PNG uniquement, %s maximum.');
+
+        return str_contains($tpl, '%s')
+            ? str_replace('%s', $size, $tpl)
+            : $tpl . ' (PNG, ' . $size . ' max.)';
     }
 
     public static function templates(): array
@@ -87,13 +157,7 @@ class Personalisation
 
     public static function templateKeys(): array
     {
-        $keys = [];
-
-        foreach (self::templates() as $template) {
-            $keys[] = $template['key'];
-        }
-
-        return $keys;
+        return array_column(self::templates(), 'key');
     }
 
     public static function viewOrderUrl(array $dossier): string
@@ -127,29 +191,6 @@ class Personalisation
             : $tpl . ' ' . $date;
     }
 
-    public static function unitTitle(int $index): string
-    {
-        $n   = (string) ($index + 1);
-        $tpl = self::text('unit_title', 'Lumiboo %s');
-
-        return str_contains($tpl, '%s')
-            ? str_replace('%s', $n, $tpl)
-            : $tpl . ' ' . $n;
-    }
-
-    public static function enqueueForm(): void
-    {
-        if (! function_exists('is_wc_endpoint_url') || ! is_wc_endpoint_url('view-order')) {
-            return;
-        }
-
-        $vite = Vite::instance();
-
-        if ($vite instanceof Vite) {
-            $vite->enqueueNamed('account');
-        }
-    }
-
     public static function render($order_id): void
     {
         $order_id = (string) $order_id;
@@ -177,6 +218,7 @@ class Personalisation
         ]);
     }
 
+    // Same markup as partials/form-messages.php (.form-messages › .form-success / .form-error).
     public static function renderNotice(): void
     {
         static $printed = false;
@@ -190,11 +232,11 @@ class Personalisation
             : '';
 
         $map = [
-            'saved'     => self::text('saved', 'Personnalisation enregistrée.'),
-            'partial'   => self::text('partial', 'Vos modifications sont enregistrées. Il reste des étapes à compléter.'),
-            'locked'    => self::text('locked_notice', 'Modifications fermées : contactez Lumiboo.'),
-            'forbidden'    => self::text('forbidden', 'Cette commande n’est pas accessible depuis votre compte.'),
-            'upload_error' => self::text('upload_error', 'Le fichier n’a pas pu être envoyé. Vérifiez le format et la taille.'),
+            'saved'        => ['success', self::text('saved', 'Personnalisation enregistrée.')],
+            'partial'      => ['success', self::text('partial', 'Vos modifications sont enregistrées. Il reste des étapes à compléter.')],
+            'locked'       => ['error', self::text('locked_notice', 'Modifications fermées : contactez Lumiboo.')],
+            'forbidden'    => ['error', self::text('forbidden', 'Cette commande n’est pas accessible depuis votre compte.')],
+            'upload_error' => ['error', self::uploadErrorMessage()],
         ];
 
         if (! isset($map[$flag])) {
@@ -203,11 +245,76 @@ class Personalisation
 
         $printed = true;
 
-        printf(
-            '<p class="account-notice account-notice--%s" role="status">%s</p>',
-            esc_attr($flag),
-            esc_html($map[$flag])
-        );
+        [$type, $message] = $map[$flag];
+        $low_res          = $type === 'success' ? self::lowResMessages() : [];
+        ?>
+        <div class="form-messages" role="<?= $type === 'success' ? 'status' : 'alert'; ?>">
+            <div class="form-<?= esc_attr($type); ?>">
+                <div class="form-message-content">
+                    <p><?= esc_html($message); ?></p>
+                    <?php foreach ($low_res as $line) : ?>
+                        <p><?= esc_html($line); ?></p>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </div>
+        <?php
+    }
+
+    /**
+     * Recommended size per file field: [width, height], or [shortest side] for the logo.
+     *
+     * @return array<string, int[]>
+     */
+    public static function recommendedSizes(): array
+    {
+        $get = static function (string $name) {
+            return function_exists('get_field') ? get_field($name, 'option') : null;
+        };
+
+        $pair = static function ($value, int $w, int $h): array {
+            $value = is_array($value) ? $value : [];
+
+            return [(int) ($value['width'] ?? 0) ?: $w, (int) ($value['height'] ?? 0) ?: $h];
+        };
+
+        return [
+            'logo'    => [(int) $get('lumiboo_min_logo_px') ?: 500],
+            'welcome' => $pair($get('lumiboo_min_welcome'), 1920, 2880),
+            'rear'    => $pair($get('lumiboo_min_rear'), 2400, 3840),
+        ];
+    }
+
+    /** @return string[] */
+    private static function lowResMessages(): array
+    {
+        $raw = isset($_GET['lumiboo_lowres']) ? sanitize_text_field(wp_unslash((string) $_GET['lumiboo_lowres'])) : '';
+
+        if ($raw === '') {
+            return [];
+        }
+
+        $labels      = self::progressLabels();
+        $recommended = self::recommendedSizes();
+        $tpl         = self::text('low_res', '%1$s : fichier enregistré, mais sa définition est faible (%2$s px). Nous recommandons %3$s px.');
+        $lines       = [];
+
+        foreach (explode(',', $raw) as $pair) {
+            [$field, $size] = array_pad(explode(':', $pair, 2), 2, '');
+
+            if (! isset($recommended[$field]) || ! preg_match('/^\d+x\d+$/', $size)) {
+                continue;
+            }
+
+            $lines[] = sprintf(
+                $tpl,
+                $labels[$field] ?? $field,
+                str_replace('x', ' × ', $size),
+                implode(' × ', $recommended[$field])
+            );
+        }
+
+        return $lines;
     }
 
     public static function handleSave(): void
@@ -238,6 +345,7 @@ class Personalisation
         }
 
         self::$uploadFailed = false;
+        self::$lowRes       = [];
 
         if (function_exists('update_field')) {
             self::writeBooking($dossier);
@@ -251,11 +359,47 @@ class Personalisation
         self::redirect(self::viewOrderUrl($fresh), $flag, (string) ($fresh['id'] ?? ''));
     }
 
+    private static function checkResolution(string $field, int $attachment_id): void
+    {
+        $meta = wp_get_attachment_metadata($attachment_id);
+        $w    = (int) ($meta['width'] ?? 0);
+        $h    = (int) ($meta['height'] ?? 0);
+
+        if ($w <= 0 || $h <= 0) {
+            return;
+        }
+
+        $min = self::recommendedSizes()[$field] ?? [];
+        $low = count($min) === 1
+            ? min($w, $h) < $min[0]
+            : ($w < ($min[0] ?? 0) || $h < ($min[1] ?? 0));
+
+        if ($low) {
+            self::$lowRes[$field] = $w . 'x' . $h;
+        }
+    }
+
+    // Removes the previous file only if this customer uploaded it for this booking.
+    private static function deleteCustomerFile(int $attachment_id, int $booking_id): void
+    {
+        $attachment = $attachment_id > 0 ? get_post($attachment_id) : null;
+
+        if (
+            $attachment instanceof \WP_Post
+            && $attachment->post_type === 'attachment'
+            && (int) $attachment->post_parent === $booking_id
+            && (int) $attachment->post_author === get_current_user_id()
+        ) {
+            wp_delete_attachment($attachment->ID, true);
+        }
+    }
+
     /**
-     * Persist one booking's personalisation fields under yith_booking_{id}.
+     * Persist one booking's personalisation under yith_booking_{id}.
      *
-     * welcome / rear are written only when gamme = studio AND has_studio_option.
-     * A missing file keeps the stored attachment. « Sans » clears it.
+     * Per field: « Je ne souhaite pas… » ticked → without (value cleared);
+     * else a value (new or kept file, non-empty text) → with; else not answered.
+     * welcome / rear only for Studio with the option.
      */
     private static function writeBooking(array $dossier): void
     {
@@ -269,47 +413,51 @@ class Personalisation
 
         $template = sanitize_key((string) (self::posted('template') ?? ''));
         if (! in_array($template, self::templateKeys(), true)) {
-            $template = '';
+            $template = (string) ($dossier['template'] ?? '');
         }
-
-        $text = sanitize_text_field((string) (self::posted('text') ?? ($dossier['text'] ?? '')));
-        $text = mb_substr($text, 0, self::TEXT_MAX, 'UTF-8');
-
-        $requests = sanitize_textarea_field((string) (self::posted('requests') ?? ($dossier['requests'] ?? '')));
-        $requests = mb_substr($requests, 0, self::REQUESTS_MAX, 'UTF-8');
-
         update_field('lumiboo_template', $template, $pid);
-        update_field(
-            'lumiboo_logo_mode',
-            self::sanitizeMode(self::posted('logo_mode'), (string) ($dossier['logo_mode'] ?? Progress::MODE_NOT_ANSWERED)),
-            $pid
-        );
-        update_field('lumiboo_logo', self::resolveFile('logo', self::posted('logo_mode'), $dossier['logo'] ?? 0, ['png']), $pid);
-        update_field(
-            'lumiboo_text_mode',
-            self::sanitizeMode(self::posted('text_mode'), (string) ($dossier['text_mode'] ?? Progress::MODE_NOT_ANSWERED)),
-            $pid
-        );
+
+        $text_without = self::posted('text_without') !== null;
+        $text         = $text_without ? '' : sanitize_text_field((string) (self::posted('text') ?? ''));
+        $text         = mb_substr($text, 0, self::TEXT_MAX, 'UTF-8');
+
         update_field('lumiboo_text', $text, $pid);
-        update_field('lumiboo_requests', $requests, $pid);
+        update_field('lumiboo_text_mode', self::mode($text_without, $text !== ''), $pid);
 
-        $is_studio_with_option = (string) ($dossier['gamme'] ?? '') === Gamme::STUDIO
-            && ! empty($dossier['has_studio_option']);
+        $fields = ['logo'];
 
-        if ($is_studio_with_option) {
-            update_field(
-                'lumiboo_welcome_mode',
-                self::sanitizeMode(self::posted('welcome_mode'), (string) ($dossier['welcome_mode'] ?? Progress::MODE_NOT_ANSWERED)),
-                $pid
-            );
-            update_field('lumiboo_welcome', self::resolveFile('welcome', self::posted('welcome_mode'), $dossier['welcome'] ?? 0, ['png']), $pid);
-            update_field(
-                'lumiboo_rear_mode',
-                self::sanitizeMode(self::posted('rear_mode'), (string) ($dossier['rear_mode'] ?? Progress::MODE_NOT_ANSWERED)),
-                $pid
-            );
-            update_field('lumiboo_rear', self::resolveFile('rear', self::posted('rear_mode'), $dossier['rear'] ?? 0, ['png', 'mp4']), $pid);
+        if ((string) ($dossier['gamme'] ?? '') === Gamme::STUDIO && ! empty($dossier['has_studio_option'])) {
+            $fields[] = 'welcome';
+            $fields[] = 'rear';
         }
+
+        foreach ($fields as $field) {
+            $existing = (int) ($dossier[$field] ?? 0);
+            $without  = self::posted($field . '_without') !== null;
+            $file_id  = $without
+                ? ''
+                : self::resolveFile($field, $existing, self::FILE_FIELDS[$field], $booking_id);
+
+            if ((int) $file_id > 0 && (int) $file_id !== $existing) {
+                self::checkResolution($field, (int) $file_id);
+            }
+
+            if ($existing > 0 && (int) $file_id !== $existing) {
+                self::deleteCustomerFile($existing, $booking_id);
+            }
+
+            update_field('lumiboo_' . $field, $file_id, $pid);
+            update_field('lumiboo_' . $field . '_mode', self::mode($without, (int) $file_id > 0), $pid);
+        }
+    }
+
+    private static function mode(bool $without, bool $has_value): string
+    {
+        if ($without) {
+            return Progress::MODE_WITHOUT;
+        }
+
+        return $has_value ? Progress::MODE_WITH : Progress::MODE_NOT_ANSWERED;
     }
 
     private static function posted(string $key)
@@ -323,18 +471,6 @@ class Personalisation
         return is_scalar($value) ? (string) $value : null;
     }
 
-    private static function sanitizeMode($posted, string $fallback): string
-    {
-        $mode = is_string($posted) ? sanitize_key($posted) : '';
-        $allowed = [
-            Progress::MODE_NOT_ANSWERED,
-            Progress::MODE_WITH,
-            Progress::MODE_WITHOUT,
-        ];
-
-        return in_array($mode, $allowed, true) ? $mode : $fallback;
-    }
-
     private static function keepFileId($value)
     {
         $id = (int) $value;
@@ -345,12 +481,8 @@ class Personalisation
     /**
      * @param string[] $exts
      */
-    private static function resolveFile(string $input, $postedMode, $existing, array $exts)
+    private static function resolveFile(string $input, $existing, array $exts, int $booking_id)
     {
-        if (self::sanitizeMode($postedMode, Progress::MODE_NOT_ANSWERED) === Progress::MODE_WITHOUT) {
-            return '';
-        }
-
         $file = $_FILES[$input] ?? null;
 
         if (! is_array($file) || (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
@@ -374,7 +506,7 @@ class Personalisation
         };
 
         add_filter('user_has_cap', $grant);
-        $id = media_handle_upload($input, 0, [], ['test_form' => false]);
+        $id = media_handle_upload($input, $booking_id, [], ['test_form' => false]);
         remove_filter('user_has_cap', $grant);
 
         if (is_wp_error($id) || (int) $id <= 0) {
@@ -391,23 +523,11 @@ class Personalisation
      */
     private static function fileAllowed(array $file, array $exts): bool
     {
-        $maxMb = function_exists('get_field') ? (int) get_field('lumiboo_upload_max_mb', 'option') : 5;
-        $maxMb = $maxMb > 0 ? $maxMb : 5;
-        $cap   = min($maxMb * MB_IN_BYTES, (int) wp_max_upload_size());
-
-        if ((int) ($file['size'] ?? 0) <= 0 || (int) $file['size'] > $cap) {
+        if ((int) ($file['size'] ?? 0) <= 0 || (int) $file['size'] > self::maxUploadBytes()) {
             return false;
         }
 
-        $mimes = [];
-
-        if (in_array('png', $exts, true)) {
-            $mimes['png'] = 'image/png';
-        }
-
-        if (in_array('mp4', $exts, true)) {
-            $mimes['mp4'] = 'video/mp4';
-        }
+        $mimes = array_intersect_key(['png' => 'image/png'], array_flip($exts));
 
         $checked = wp_check_filetype_and_ext((string) ($file['tmp_name'] ?? ''), (string) ($file['name'] ?? ''), $mimes);
         $ext     = is_string($checked['ext'] ?? null) ? $checked['ext'] : '';
@@ -419,6 +539,16 @@ class Personalisation
     {
         $target = $url !== '' ? $url : (string) wc_get_page_permalink('myaccount');
         $target = add_query_arg('lumiboo_saved', $flag, $target);
+
+        if (self::$lowRes !== []) {
+            $pairs = [];
+
+            foreach (self::$lowRes as $field => $size) {
+                $pairs[] = $field . ':' . $size;
+            }
+
+            $target = add_query_arg('lumiboo_lowres', implode(',', $pairs), $target);
+        }
 
         if ($booking_id !== '' && ctype_digit($booking_id)) {
             $target .= '#lumiboo-booking-' . $booking_id;

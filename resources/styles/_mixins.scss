@@ -21,10 +21,6 @@
 @mixin text-default {
   font-size: $font-size-default;
   @include text-base;
-
-  @media (width <=$breakpoint-xl) {
-    font-size: $font-size-sm;
-  }
 }
 @mixin text-xl {
   font-size: $font-size-xl;
@@ -229,8 +225,8 @@
   }
 }
 
-@mixin border-squircle($radius: 250px) {
-  border-radius: $border-radius-lg;
+@mixin border-squircle($radius: 250px, $border-radius: $border-radius-lg) {
+  border-radius: $border-radius;
   @supports (corner-shape: squircle) {
     border-radius: $radius;
     corner-shape: squircle;

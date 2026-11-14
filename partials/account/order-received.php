@@ -47,10 +47,15 @@ $heading   = $acf(
     'lumiboo_thankyou_heading',
     'Bonjour'
 );
-$body      = $acf(
-    'lumiboo_thankyou_body',
-    'Votre compte a été créé, consultez votre e-mail pour définir le mot de passe de votre compte.'
-);
+$body = ! empty($args['password_pending'])
+    ? $acf(
+        'lumiboo_thankyou_body',
+        'Votre compte a été créé, consultez votre e-mail pour définir le mot de passe de votre compte.'
+    )
+    : $acf(
+        'lumiboo_thankyou_body_existing',
+        'Votre réservation est disponible dans votre espace Lumiboo.'
+    );
 $cta_label = $acf(
     'lumiboo_thankyou_cta_label',
     'Accéder à mon compte'

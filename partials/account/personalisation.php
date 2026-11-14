@@ -1,10 +1,9 @@
 <?php
 
 /**
- * Personnalisation sous le détail de commande natif.
+ * « Personnalise ton Lumiboo ! » on the native order page, above the order details.
  *
- * Une section par réservation de cette commande, tri chronologique
- * (date de début). Chaque section a son propre formulaire.
+ * One block per booking of the order, by event date. Each block has its own form.
  *
  * @var array $args {
  *     @type array $bookings Dossiers per-booking de la commande courante.
@@ -31,15 +30,12 @@ usort($bookings, static function (array $a, array $b): int {
 });
 ?>
 
-<section class="account-perso">
+<section class="section-personalisation" aria-labelledby="section-personalisation-title">
+    <div class="section-header">
+        <h2 id="section-personalisation-title" class="section-title"><?= esc_html(Personalisation::text('title', 'Personnalise ton Lumiboo !')); ?></h2>
+    </div>
 
     <?php Personalisation::renderNotice(); ?>
-
-    <h2 class="account-perso-title"><?php echo esc_html(Personalisation::text('title', 'Personnalise ton Lumiboo')); ?></h2>
-
-    <p class="account-perso-intro">
-        <?php echo esc_html(Personalisation::text('intro', 'Une carte par Lumiboo commandé. Tout ce qui est valide est enregistré, même partiellement.')); ?>
-    </p>
 
     <?php foreach ($bookings as $dossier) : ?>
         <?php
@@ -49,5 +45,4 @@ usort($bookings, static function (array $a, array $b): int {
         ]);
         ?>
     <?php endforeach; ?>
-
 </section>

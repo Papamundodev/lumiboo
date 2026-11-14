@@ -32,15 +32,16 @@ class Deadline
         return self::now() >= $deadline;
     }
 
+    // Spec §9.2: « passée » from 00:00 (site time) the day after the event date.
     public static function isPast(array $dossier): bool
     {
-        $return = $dossier['return_date'] ?? null;
+        $event = $dossier['event_date'] ?? null;
 
-        if (! $return instanceof \DateTimeImmutable) {
+        if (! $event instanceof \DateTimeImmutable) {
             return false;
         }
 
-        return self::now()->format('Y-m-d') > $return->format('Y-m-d');
+        return self::now()->format('Y-m-d') > $event->setTimezone(wp_timezone())->format('Y-m-d');
     }
 
     private static function now(): \DateTimeImmutable

@@ -1,0 +1,38 @@
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/fonts" as *;
+@use "../utilities/spacer" as *;
+@use "../mixins" as *;
+
+.section-post-meta .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacer-md $spacer-xl;
+
+  .post-date {
+    @include text-bold;
+    color: $primary-color;
+  }
+}
+
+.section-author-card {
+  padding-block: 0 $spacer-xxl;
+
+  .section-left-right-container {
+    margin-block-end: 0;
+  }
+
+  .author-card-profession {
+    @include text-default;
+    color: $primary-color;
+    margin-block-end: $spacer-md;
+  }
+
+  .author-card-link {
+    @include text-bold;
+    color: $primary-color;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    margin-block-start: $spacer-md;
+  }
+}

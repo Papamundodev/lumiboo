@@ -14,23 +14,21 @@
   padding-inline: $spacer-xl;
   margin-block: $spacer-xxl;
   list-style: none;
+  @include text-sm-md;
 
   @media (width >=$breakpoint-md) {
     gap: $spacer-sm;
   }
 
   a {
-    color: $default-color;
+    color: $primary-color;
     text-decoration: none;
-    @include text-default;
+    transition: color 0.3s ease-in-out;
 
     &:hover {
-      color: $secondary-color;
+      color: $tertiary-color;
+      transition: color 0.3s ease-in-out;
     }
-  }
-
-  span {
-    @include text-bold;
   }
 
   svg {
@@ -46,36 +44,33 @@
   }
 
   .svg-container.separator-icon {
-    --svg-size: 0.8rem;
-    width: var(--svg-size);
-    height: var(--svg-size);
-    min-width: var(--svg-size);
+    width: $icon-sm;
+    height: $icon-sm;
     color: $default-color;
     align-self: center;
     @include text-default;
 
     path {
-      fill: $default-color;
-      stroke: $default-color;
+      fill: $primary-color;
+      stroke: $primary-color;
     }
   }
 }
 
-.svg-container.home-icon {
-  --svg-size: 19px;
-  width: var(--svg-size);
-  height: var(--svg-size);
-  min-width: var(--svg-size);
-  margin-block-end: 3px;
-
+.svg-container.icon {
   @media (width >=$breakpoint-md) {
     margin-inline-end: -5px;
   }
+  @include svg-container($color: $primary-color);
+  width: $icon-sm;
+  height: $icon-sm;
+  fill: $primary-color;
 
   &:has(+ a:hover) {
     svg {
       path {
-        fill: $secondary-color;
+        fill: $tertiary-color;
+        transition: fill 0.3s ease-in-out;
       }
     }
   }

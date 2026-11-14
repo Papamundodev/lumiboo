@@ -55,6 +55,7 @@ $group_by_order = static function (array $bookings): array {
 
             $groups[$order_id] = [
                 'number'   => $number !== '' ? $number : $order_id,
+                'invoice'  => Account::invoiceLink($dossier['order'] ?? null),
                 'bookings' => [],
             ];
         }
@@ -83,53 +84,60 @@ $buckets = [
 ];
 
 $has_any = $buckets['current'] !== [] || $buckets['past'] !== [];
+
+$order_title_tpl = Account::text('order_title', 'Commande #%s');
+
+$order_title = static function (string $number) use ($order_title_tpl): string {
+    return str_contains($order_title_tpl, '%s')
+        ? str_replace('%s', $number, $order_title_tpl)
+        : $order_title_tpl . ' ' . $number;
+};
+
+$lists = [
+    'current' => [
+        'title' => Account::text('section_current', 'Réservations en cours'),
+        'empty' => Account::text('empty_current', 'Aucune réservation à venir.'),
+    ],
+    'past'    => [
+        'title' => Account::text('section_past', 'Réservations passées'),
+        'empty' => Account::text('empty_past', 'Vos événements passés apparaîtront ici.'),
+    ],
+];
 ?>
 
 <div class="account">
 
-    <header class="account-header">
-        <h2 class="account-title"><?php echo esc_html(Account::text('dashboard_title', 'Mon espace Lumiboo')); ?></h2>
-    </header>
-
     <?php Personalisation::renderNotice(); ?>
 
     <section class="account-orders">
-        <h3 class="account-orders-title"><?php echo esc_html(Account::text('section_orders', 'Mes commandes')); ?></h3>
+        <h2 class="account-orders-title"><?php echo esc_html(Account::text('section_orders', 'Mes réservations')); ?></h2>
 
         <?php if (! $has_any) : ?>
             <p class="account-empty"><?php echo esc_html(Account::text('empty_all', 'Vous n’avez pas encore de réservation.')); ?></p>
-        <?php endif; ?>
+        <?php else : ?>
+            <?php foreach ($lists as $context => $list) : ?>
+                <div class="account-list account-list--<?php echo esc_attr($context); ?>">
+                    <h3 class="account-section-title"><?php echo esc_html($list['title']); ?></h3>
 
-        <?php if ($has_any) : ?>
-            <h4 class="account-section-title"><?php echo esc_html(Account::text('section_current', 'Réservations en cours')); ?></h4>
+                    <?php if ($buckets[$context] === []) : ?>
+                        <p class="account-empty"><?php echo esc_html($list['empty']); ?></p>
+                    <?php endif; ?>
 
-            <?php if ($buckets['current'] === []) : ?>
-                <p class="account-empty"><?php echo esc_html(Account::text('empty_current', 'Aucune réservation à venir.')); ?></p>
-            <?php else : ?>
-                <?php foreach ($buckets['current'] as $group) : ?>
-                    <h2 class="account-order-title"><?php echo esc_html($group['number']); ?></h2>
-                    <ul class="account-cards">
-                        <?php foreach ($group['bookings'] as $dossier) : ?>
-                            <?php get_template_part('partials/account/card', null, ['dossier' => $dossier, 'context' => 'current']); ?>
-                        <?php endforeach; ?>
-                    </ul>
-                <?php endforeach; ?>
-            <?php endif; ?>
-
-            <h4 class="account-section-title"><?php echo esc_html(Account::text('section_past', 'Réservations passées')); ?></h4>
-
-            <?php if ($buckets['past'] === []) : ?>
-                <p class="account-empty"><?php echo esc_html(Account::text('empty_past', 'Vos événements passés apparaîtront ici.')); ?></p>
-            <?php else : ?>
-                <?php foreach ($buckets['past'] as $group) : ?>
-                    <h2 class="account-order-title"><?php echo esc_html($group['number']); ?></h2>
-                    <ul class="account-cards">
-                        <?php foreach ($group['bookings'] as $dossier) : ?>
-                            <?php get_template_part('partials/account/card', null, ['dossier' => $dossier, 'context' => 'past']); ?>
-                        <?php endforeach; ?>
-                    </ul>
-                <?php endforeach; ?>
-            <?php endif; ?>
+                    <?php foreach ($buckets[$context] as $group) : ?>
+                        <div class="account-order">
+                            <h4 class="account-order-title"><?php echo esc_html($order_title($group['number'])); ?></h4>
+                            <?php if ($group['invoice'] !== []) : ?>
+                                <a class="account-order-invoice" href="<?php echo esc_url($group['invoice']['url']); ?>" <?php echo ! empty($group['invoice']['target']) ? 'target="' . esc_attr($group['invoice']['target']) . '" rel="noopener"' : ''; ?>><?php echo esc_html(Account::text('cta_invoice', 'Télécharger la facture')); ?></a>
+                            <?php endif; ?>
+                            <ul class="account-cards">
+                                <?php foreach ($group['bookings'] as $dossier) : ?>
+                                    <?php get_template_part('partials/account/card', null, ['dossier' => $dossier, 'context' => $context]); ?>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endforeach; ?>
         <?php endif; ?>
     </section>
 

@@ -1,5 +1,6 @@
 @use "../mixins" as *;
 @use "../design-tokens/colors" as *;
+@use "../design-tokens/tokens" as *;
 @use "../utilities/spacer" as *;
 /* ------- BUTTONS  ------- */
 
@@ -20,6 +21,31 @@
     $color: $secondary-color,
     $inset-color: $primary-color
   );
+}
+
+.button-tag {
+  width: fit-content;
+  background-color: $tertiary-shade-color;
+  border-radius: $border-radius-pill;
+  transition: background-color 0.3s ease-in-out;
+  a,
+  span {
+    display: inline-block;
+    padding-block: $spacer-xs;
+    padding-inline: $spacer-lg;
+    color: $default-color;
+    text-decoration: none;
+    text-transform: uppercase;
+    @include text-xs;
+    transition: color 0.3s ease-in-out;
+  }
+  &:has(a):hover,
+  &.active {
+    background-color: $primary-color;
+    a {
+      color: $contrast-color;
+    }
+  }
 }
 
 .button-wrapper {

@@ -1,4 +1,4 @@
-const SLIDER_NAMES = ["products", "carrousel-left"];
+const SLIDER_NAMES = ["products", "carrousel-left", "posts"];
 
 class SliderPrevNextDesktop {
   constructor(el, name) {

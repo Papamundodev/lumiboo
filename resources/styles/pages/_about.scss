@@ -1,0 +1,294 @@
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/fonts" as *;
+@use "../design-tokens/tokens" as *;
+@use "../atoms/text" as *;
+@use "../utilities/spacer" as *;
+@use "../utilities/container" as *;
+@use "../mixins" as *;
+
+.section-title-description {
+  background-color: $white-color;
+  padding-block: $spacer-xxl;
+  .section-title {
+    text-align: center;
+    margin-inline: auto;
+    margin-block-end: $spacer-xl;
+  }
+  .content-wysiwyg {
+    max-width: 120ch;
+    margin-inline: auto;
+    color: $default-color;
+  }
+}
+
+.section-chiffre {
+  .chiffres-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: $spacer-xl;
+    @media (width >= $breakpoint-md) {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (width >= $breakpoint-lg) {
+      grid-template-columns: repeat(4, 1fr);
+      gap: $spacer-lg;
+    }
+    @media (width >= $breakpoint-xl) {
+      gap: $spacer-xxl;
+    }
+  }
+  .chiffre {
+    background-color: $tertiary-shade-color;
+    color: $primary-color;
+    height: 185px;
+    justify-content: end;
+    margin-block-end: $spacer-xxl;
+    @media (width >= $breakpoint-lg) {
+      margin-block-end: 0;
+    }
+    @include border-squircle(250px);
+    .numbers {
+      @include heading-lg;
+      text-transform: uppercase;
+    }
+    .img-container {
+      margin-block-end: $spacer-md;
+      @include icon-container-xl(
+        $background-color: $primary-color,
+        $color: $contrast-color,
+        $hover-background-color: $secondary-color,
+        $hover-color: $primary-color
+      );
+    }
+    .content-wysiwyg {
+      text-align: center;
+      margin-block-end: $spacer-md;
+    }
+  }
+}
+
+.section-left-right {
+  .section-title {
+    text-align: center;
+    margin-inline: auto;
+  }
+  .section-left-right-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: $spacer-xxl;
+    margin-block-end: $spacer-big;
+  }
+  .inner-container {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: end;
+    gap: $spacer-xxl;
+    @media (width >= $breakpoint-xl) {
+      flex-direction: row;
+    }
+    @media (width >= $breakpoint-xxl) {
+      max-height: 280px;
+    }
+    @media (width >= $breakpoint-xxxl) {
+      max-width: 90vw;
+    }
+    @media (width >= $breakpoint-big) {
+      max-width: 1400px;
+    }
+  }
+
+  .container-left {
+    background-color: $secondary-color;
+    border-radius: $border-radius-lg 0 0 $border-radius-lg;
+    @media (width >= $breakpoint-md) {
+      .inner-container {
+        flex-direction: row;
+      }
+    }
+  }
+  .container-right {
+    background-color: $tertiary-shade-color;
+    border-radius: 0 $border-radius-lg $border-radius-lg 0;
+    @media (width >= $breakpoint-md) {
+      .inner-container {
+        flex-direction: row-reverse;
+        @media (width >= $breakpoint-xxl) {
+          margin-inline-start: auto;
+        }
+      }
+    }
+  }
+  .section-left-right-content {
+    @media (width >= $breakpoint-md) {
+      max-width: 40vw;
+    }
+    @media (width >= $breakpoint-xxl) {
+      max-width: 50vw;
+    }
+    h3 {
+      @include heading-xxl;
+      margin-block-end: $spacer-xl;
+    }
+    .content-wysiwyg {
+      color: $default-color;
+      text-align: start;
+    }
+  }
+  .img-container {
+    overflow: hidden;
+    border-radius: 140px;
+    width: 275px;
+    height: 470px;
+    align-self: center;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: bottom;
+    }
+  }
+}
+
+.section-authors {
+  padding-block: $spacer-xxl $spacer-big;
+  background-color: $secondary-shade-color;
+  .section-title {
+    margin-block-end: $spacer-xl;
+    &::after {
+      display: none;
+    }
+  }
+  .section-authors-container {
+    display: flex;
+    flex-direction: column;
+    gap: $spacer-xxl;
+    align-items: center;
+    @media (width >= $breakpoint-xl) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(300px, 1fr));
+      gap: $spacer-xl;
+    }
+  }
+  .section-authors-card {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    place-items: start center;
+    background-color: $secondary-color;
+    height: fit-content;
+    padding: $spacer-xl;
+    gap: $spacer-md;
+    padding-block-end: $spacer-xxl;
+    max-width: 350px;
+    @include border-squircle(100px);
+    overflow: hidden;
+    .img-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1;
+      @include border-squircle(100px);
+      overflow: hidden;
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+    & > h3 {
+      @include heading-xl;
+      color: $primary-color;
+      text-transform: uppercase;
+      font-weight: $font-weight-bold;
+    }
+    & > span {
+      @include text-default;
+      color: $primary-color;
+    }
+    .content-wysiwyg {
+      color: $default-color;
+    }
+  }
+}
+
+.section-location {
+  background-color: $tertiary-shade-color;
+  padding-block: $spacer-xxl;
+  & > .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .section-header {
+    margin-block-end: $spacer-xl;
+    .section-title {
+      &::after {
+        display: none;
+      }
+    }
+  }
+
+  .content-wysiwyg {
+    max-width: 120ch;
+    margin-inline: auto;
+    margin-block-end: $spacer-xl;
+  }
+  .items {
+    display: flex;
+    flex-direction: column;
+    gap: $spacer-xxl;
+    @media (width >= $breakpoint-md) {
+      flex-direction: row;
+    }
+    .item {
+      display: flex;
+      flex-direction: column;
+      gap: $spacer-sm;
+      align-items: center;
+      justify-content: start;
+      position: relative;
+      color: $primary-color;
+      transition: color 0.3s ease-in-out;
+      @media (width >= $breakpoint-md) {
+        flex-direction: row;
+        align-items: start;
+      }
+      .title {
+        @include text-sm-md;
+        font-weight: $font-weight-bold;
+      }
+      a {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+      .svg-container {
+        @include svg-container($color: $primary-color);
+        width: $icon-sm;
+        height: $icon-sm;
+      }
+      &:hover {
+        color: $tertiary-color;
+        transition: color 0.3s ease-in-out;
+        .svg-container {
+          & > svg {
+            [fill]:not([fill="none"]) {
+              fill: $tertiary-color;
+              transition: fill 0.3s ease-in-out;
+            }
+            [stroke]:not([stroke="none"]) {
+              stroke: $tertiary-color;
+              transition: stroke 0.3s ease-in-out;
+            }
+          }
+        }
+      }
+    }
+  }
+}

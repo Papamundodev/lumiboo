@@ -1,0 +1,16 @@
+@use "../design-tokens/colors" as *;
+@use "../utilities/spacer" as *;
+@use "../mixins" as *;
+
+.read-more-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-block-start: $spacer-xl;
+
+  a.read-more {
+    @include text-bold;
+    color: $primary-color;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}

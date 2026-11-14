@@ -6,16 +6,15 @@
 
 .section-contact-form {
   background-color: $secondary-color;
-  border-radius: $border-radius-lg $border-radius-lg 0 0;
+  border-radius: $border-radius-xl $border-radius-xl 0 0;
   @media (width >= $breakpoint-xl) {
-    border-radius: 0 $border-radius-lg $border-radius-lg 0;
+    border-radius: 0 $border-radius-xl $border-radius-xl 0;
   }
   .inner-container {
     display: flex;
     flex-direction: column-reverse;
     justify-content: end;
     @media (width >= $breakpoint-xl) {
-      border-radius: $border-radius-lg $border-radius-lg;
       flex-direction: row;
       gap: $spacer-xxl;
     }
@@ -84,7 +83,7 @@
         max-height: 700px;
         max-width: 500px;
       }
-      @include border-squircle(250px);
+      @include border-squircle(180px);
       & > img {
         width: 100%;
         aspect-ratio: 1/1.5;

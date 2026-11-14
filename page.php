@@ -6,8 +6,12 @@ $content = get_the_content();
 ?>
 
 <main id="main-<?= $theme_template_name ?>" class="main" role="main">
-    <div class="">
+    <div class="<?= function_exists('is_account_page') && is_account_page() ? 'container' : ''; ?>">
         <h1 class="page-title"><?= $title; ?></h1>
+
+        <?php if (function_exists('is_account_page') && is_account_page()) : ?>
+            <?php do_action('theme_account_hero'); ?>
+        <?php endif; ?>
 
         <?php
         // WooCommerce pages (cart / checkout / account) render through their shortcodes,

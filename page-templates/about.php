@@ -17,23 +17,7 @@ $content = get_the_content();
     <?php
     $section_intro = get_field('section_intro', $object->ID) ?: [];
     if (!empty($section_intro)) : ?>
-        <section class="section-intro" aria-labelledby="section-intro-title">
-            <div class="container">
-                <?php if (!empty($section_intro['title'])) : ?>
-                    <h1 id="section-intro-title" class="page-title"><?= $section_intro['title']; ?></h1>
-                <?php endif; ?>
-                <?php if (!empty($section_intro['wysiwyg'])) : ?>
-                    <span class="section-intro-content"><?= $section_intro['wysiwyg']; ?></span>
-                <?php endif; ?>
-                <?php if (!empty($section_intro['button'])) : ?>
-                    <div>
-                        <div class="button-background-primary">
-                            <a href="<?= $section_intro['button']['url']; ?>" class="btn" <?= !empty($section_intro['button']['target']) ? 'target="' . $section_intro['button']['target'] . '"' : ''; ?>><?= $section_intro['button']['title']; ?></a>
-                        </div>
-                    </div>
-                <?php endif; ?>
-            </div>
-        </section>
+        <?php get_template_part('partials/section/intro', null, ['section_intro' => $section_intro]); ?>
     <?php endif; ?>
 
     <?php
@@ -42,7 +26,7 @@ $content = get_the_content();
         <section class="section-title-description" aria-labelledby="section-title-description-title">
             <div class="container">
                 <?php if (!empty($section_title_description['title'])) : ?>
-                    <h2 id="section-title-description-title"><?= $section_title_description['title']; ?></h2>
+                    <h2 id="section-title-description-title" class="section-title"><?= $section_title_description['title']; ?></h2>
                 <?php endif; ?>
                 <?php if (!empty($section_title_description['wysiwyg'])) : ?>
                     <div class="content-wysiwyg">
@@ -58,22 +42,41 @@ $content = get_the_content();
      * La section "chiffres clés" est fournie par le mu-plugin `odometer`.
      * Sans cet appel, elle serait rendue automatiquement dans wp_footer().
      */
-    do_action('theme_odometer_render');
-    ?>
+    $section_chiffres = get_field('section_chiffres', $object->ID) ?: [];
+    if (!empty($section_chiffres)) : ?>
+        <section class="section-chiffre" aria-labelledby="section-chiffres-title">
+            <div class="container">
+                <?php if (!empty($section_chiffres['title'])) : ?>
+                    <h2 id="section-chiffres-title"><?= $section_chiffres['title']; ?></h2>
+                <?php endif; ?>
+                <div class="chiffres-wrapper">
+                    <?php do_action('theme_odometer_render'); ?>
+                </div>
+            </div>
+        </section>
+    <?php endif; ?>
 
     <?php
     $section_left_right = get_field('section_left_right', $object->ID) ?: [];
     if (!empty($section_left_right)) : ?>
         <section class="section-left-right" aria-labelledby="section-left-right-title">
-            <div class="container">
-                <?php if (!empty($section_left_right['title'])) : ?>
-                    <h2 id="section-left-right-title"><?= $section_left_right['title']; ?></h2>
-                <?php endif; ?>
-                <?php foreach ($section_left_right['items'] as $item) : ?>
-                    <div class="section-left-right-container">
+            <?php if (!empty($section_left_right['title'])) : ?>
+                <div class="section-header">
+                    <h2 id="section-left-right-title" class="section-title"><?= strip_tags($section_left_right['title'], '<strong>'); ?></h2>
+                    <?php if (!empty($section_left_right['description'])) : ?>
+                        <div class="content-wysiwyg">
+                            <?= wpautop($section_left_right['description']); ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
+            <?php $index = 0;
+            foreach ($section_left_right['items'] as $item) : ?>
+                <div class="section-left-right-container <?= $index % 2 === 0 ? 'container-left' : 'container-right'; ?>">
+                    <div class="inner-container">
                         <div class="section-left-right-content">
                             <?php if (!empty($item['title'])) : ?>
-                                <h3><?= $item['title']; ?></h3>
+                                <h3><?= strip_tags($item['title'], '<strong>'); ?></h3>
                             <?php endif; ?>
                             <?php if (!empty($item['wysiwyg'])) : ?>
                                 <div class="content-wysiwyg">
@@ -81,14 +84,15 @@ $content = get_the_content();
                                 </div>
                             <?php endif; ?>
                         </div>
-                        <div class="section-left-right-image">
+                        <div class="img-container">
                             <?php if (!empty($item['image'])) : ?>
                                 <img src="<?= $item['image']['url']; ?>" alt="<?= $item['image']['alt']; ?>">
                             <?php endif; ?>
                         </div>
                     </div>
-                <?php endforeach; ?>
-            </div>
+                </div>
+            <?php $index++;
+            endforeach; ?>
         </section>
     <?php endif; ?>
 
@@ -98,13 +102,17 @@ $content = get_the_content();
         <section class="section-authors" aria-labelledby="section-authors-title">
             <div class="container">
                 <?php if (!empty($section_authors['title'])) : ?>
-                    <h2 id="section-authors-title"><?= $section_authors['title']; ?></h2>
+                    <div class="section-header">
+                        <h2 id="section-authors-title" class="section-title"><?= strip_tags($section_authors['title'], '<strong>'); ?></h2>
+                    </div>
                 <?php endif; ?>
                 <div class="section-authors-container">
                     <?php foreach ($section_authors['items'] as $item) : ?>
                         <div class="section-authors-card">
                             <?php if (!empty($item['image'])) : ?>
-                                <img src="<?= $item['image']['url']; ?>" alt="<?= $item['image']['alt']; ?>">
+                                <div class="img-container">
+                                    <img src="<?= $item['image']['url']; ?>" alt="<?= $item['image']['alt']; ?>">
+                                </div>
                             <?php endif; ?>
                             <?php if (!empty($item['name'])) : ?>
                                 <h3><?= $item['name']; ?></h3>
@@ -131,7 +139,9 @@ $content = get_the_content();
             <div class="container">
                 <div class="section-trustindex-slider-container">
                     <?php if (!empty($section_trustindex_slider['title'])) : ?>
-                        <h2 id="section-trustindex-slider-title"><?= $section_trustindex_slider['title']; ?></h2>
+                        <div class="section-header">
+                            <h2 id="section-trustindex-slider-title" class="section-title"><?= strip_tags($section_trustindex_slider['title'], '<strong>'); ?></h2>
+                        </div>
                     <?php endif; ?>
                     <?php if (is_active_sidebar('trustindex_slider')) : ?>
                         <?php dynamic_sidebar('trustindex_slider'); ?>
@@ -141,8 +151,27 @@ $content = get_the_content();
         </section>
     <?php endif; ?>
 
-    <?php get_template_part('partials/section/location', null, ['class' => 'about']); ?>
+    <?php $section_location = get_field('section_location', $object->ID) ?? [];
+    if (!empty($section_location)) : ?>
+        <section class="section-location" aria-labelledby="section-location-title">
+            <div class="container">
+                <?php if (!empty($section_location['title'])) : ?>
+                    <div class="section-header">
+                        <h2 id="section-location-title" class="section-title"><?= strip_tags($section_location['title'], '<strong>'); ?></h2>
+                    </div>
+                <?php endif; ?>
+                <?php if (!empty($section_location['wysiwyg'])) : ?>
+                    <div class="content-wysiwyg">
+                        <?= wpautop($section_location['wysiwyg']); ?>
+                    </div>
+                <?php endif; ?>
+                <?php get_template_part('partials/section/location', null, ['section_location' => $section_location]); ?>
+            </div>
+        </section>
+    <?php endif; ?>
 
+    <?php $section_products = get_field('section_products', $object->ID) ?: []; ?>
+    <?php get_template_part('partials/section/products', null, ['title' => $section_products['title'] ?? '']); ?>
 
 </main>
 

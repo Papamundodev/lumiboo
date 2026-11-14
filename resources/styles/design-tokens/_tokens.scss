@@ -32,8 +32,10 @@ $img-sizes: (
 $border-radius-sharp: 0.02em;
 $border-radius-sm: 5px;
 $border-radius-md: 10px;
+$border-radius-square: 40px;
 $border-radius-rounded: 20px;
 $border-radius-lg: 80px;
+$border-radius-xl: 120px;
 $border-radius-pill: 999px;
 $border-radius-circle: 50%;
 $border-radius-retro: 10px 20px 30px 40px;
@@ -44,7 +46,9 @@ $border-radius: (
   "sm": $border-radius-sm,
   "md": $border-radius-md,
   "lg": $border-radius-lg,
+  "square": $border-radius-square,
   "rounded": $border-radius-rounded,
+  "xl": $border-radius-xl,
   "pill": $border-radius-pill,
   "circle": $border-radius-circle,
   "retro": $border-radius-retro,

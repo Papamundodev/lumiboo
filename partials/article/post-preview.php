@@ -20,30 +20,18 @@ $post_terms = (! $post_terms || is_wp_error($post_terms)) ? [] : $post_terms;
 ?>
 
 <article role="article" class="post-preview reveal-item">
-    <div class="post-preview-wrapper">
-        <?php if ($featured_image) : ?>
-            <a href="<?= get_permalink($post); ?>" class="img-container">
-                <img src="<?= esc_url($featured_image); ?>" alt="<?= esc_attr($alt_text); ?>" loading="lazy">
-            </a>
-        <?php endif; ?>
-        <div class="post-preview-content">
-            <a href="<?= get_permalink($post); ?>" class="post-preview-title-wrapper">
-                <h3 class="post-preview-title"><?= $title; ?></h3>
-            </a>
-            <?php if ($post_terms) : ?>
-                <div class="terms-container">
-                    <?php foreach ($post_terms as $term) : ?>
-                        <a href="<?= get_term_link($term); ?>" class="term"><?= $term->name; ?></a>
-                    <?php endforeach; ?>
-                </div>
-            <?php endif; ?>
-            <div class="post-preview-excerpt">
-                <p><?= $content; ?></p>
-            </div>
-
-            <div class="button-background-primary">
-                <a href="<?= get_permalink($post); ?>" class="btn"><?= __('Lire l\'article', 'theme_base'); ?></a>
-            </div>
+    <?php if ($featured_image) : ?>
+        <div class="img-container">
+            <img src="<?= esc_url($featured_image); ?>" alt="<?= esc_attr($alt_text); ?>" loading="lazy">
         </div>
-    </div>
+    <?php endif; ?>
+    <?php if (!empty($title)) : ?>
+        <h3 class="post-preview-title"><?= $title; ?></h3>
+    <?php endif; ?>
+    <?php if (!empty($content)) : ?>
+        <div class="content-wysiwyg">
+            <?= wpautop($content); ?>
+        </div>
+    <?php endif; ?>
+    <a href="<?= get_permalink($post); ?>" class="btn"></a>
 </article>

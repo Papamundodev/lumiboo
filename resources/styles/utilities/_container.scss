@@ -70,6 +70,19 @@ $breakpoints: (
   }
 }
 
+@mixin container-left() {
+  width: 100%;
+  margin-inline-start: auto;
+  @each $key, $value in $breakpoints {
+    @media (width >=$value) and (width >=$breakpoint-xl) {
+      width: calc(100% - 5vw);
+    }
+    @media (width >=$value) and (width >=$breakpoint-xxl) {
+      width: calc(90vw);
+    }
+  }
+}
+
 .container {
   @include container;
 }
@@ -80,4 +93,8 @@ $breakpoints: (
 
 .container-right {
   @include container-right;
+}
+
+.container-left {
+  @include container-left;
 }

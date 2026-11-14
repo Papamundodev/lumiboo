@@ -8,6 +8,11 @@
   @include button-focus-within;
 }
 
+.logo-container.footer-logo {
+  @include img-container($width: $img-xl, $padding: 0);
+  @include button-focus-within;
+}
+
 .icon-container-primary-lg {
   @include icon-container-lg(
     $background-color: $primary-color,

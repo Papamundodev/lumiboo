@@ -1,10 +1,10 @@
 <?php
 
 /**
- * Une section de personnalisation = une réservation.
+ * Personalisation of one booking (spec §10.1, §10.2, personalisation wireframe).
  *
- * Formulaire, nonce et verrou sont propres à ce booking.
- * Welcome / rear uniquement pour Studio avec option.
+ * Own form, nonce and lock. Welcome screen / rear plate only for Studio with the option.
+ * « Je ne souhaite pas… » checkboxes: see Personalisation::writeBooking().
  *
  * @var array $args {
  *     @type array $dossier   Normalisé par Theme_base\Dossier::fromBooking().
@@ -12,8 +12,8 @@
  * }
  */
 
+use Theme_base\Account;
 use Theme_base\Gamme;
-use Theme_base\Impressions;
 use Theme_base\Personalisation;
 use Theme_base\Progress;
 
@@ -32,224 +32,209 @@ $gamme  = (string) ($dossier['gamme'] ?? '');
 $locked = ! empty($dossier['is_locked']);
 $studio = $gamme === Gamme::STUDIO && ! empty($dossier['has_studio_option']);
 
-$title = 'LUMIBOO';
+$title = Account::bookingTitle($dossier);
 
-if ($gamme !== '') {
-    $title .= ' ' . ucfirst($gamme);
-}
-
-if ($gamme === Gamme::PREMIUM) {
-    $prints    = $dossier['prints'] ?? null;
-    $marketing = Impressions::marketingLabel(is_string($prints) && $prints !== '' ? $prints : null);
-
-    if ($marketing !== null) {
-        $title .= ' – ' . $marketing;
-    }
-}
-
-$event = $dossier['event_date'] ?? null;
+$event      = $dossier['event_date'] ?? null;
 $event_date = $event instanceof DateTimeImmutable
     ? wp_date((string) get_option('date_format'), $event->getTimestamp())
     : '';
 
-$choice_with    = Personalisation::text('choice_with', 'Oui');
-$choice_without = Personalisation::text('choice_without', 'Non');
-$choice_later   = Personalisation::text('choice_not_answered', 'Je choisirai plus tard');
-$template       = (string) ($dossier['template'] ?? '');
+$template   = (string) ($dossier['template'] ?? '');
+$formats    = Personalisation::link('formats_link');
+$help       = Personalisation::link('help_link');
+$locked_link = Personalisation::link('locked_link');
+$upload     = Personalisation::text('upload', 'Télécharger');
+$preview    = Personalisation::image('preview_image');
+$heading_id = 'lumiboo-booking-title-' . $booking_id;
 
-$groups = [
-    [
-        'name'    => 'logo_mode',
-        'label'   => Personalisation::text('field_logo', 'Logo'),
-        'mode'    => (string) ($dossier['logo_mode'] ?? Progress::MODE_NOT_ANSWERED),
-        'kind'    => 'file',
-        'file'    => 'logo',
-        'accept'  => 'image/png',
-        'file_id' => (int) ($dossier['logo'] ?? 0),
-    ],
-    [
-        'name'  => 'text_mode',
-        'label' => Personalisation::text('field_text', 'Texte'),
-        'mode'  => (string) ($dossier['text_mode'] ?? Progress::MODE_NOT_ANSWERED),
-        'kind'  => 'text',
-        'text'  => (string) ($dossier['text'] ?? ''),
+$file_fields = [
+    'logo' => [
+        'title'   => Personalisation::text('field_logo', 'Insère ton logo'),
+        'without' => Personalisation::text('without_logo', 'Je ne souhaite pas insérer de logo'),
     ],
 ];
 
-if ($studio) {
-    $groups[] = [
-        'name'    => 'welcome_mode',
-        'label'   => Personalisation::text('field_welcome', 'Écran d’accueil'),
-        'mode'    => (string) ($dossier['welcome_mode'] ?? Progress::MODE_NOT_ANSWERED),
-        'kind'    => 'file',
-        'file'    => 'welcome',
-        'accept'  => 'image/png',
-        'file_id' => (int) ($dossier['welcome'] ?? 0),
-    ];
-    $groups[] = [
-        'name'    => 'rear_mode',
-        'label'   => Personalisation::text('field_rear', 'Écran arrière'),
-        'mode'    => (string) ($dossier['rear_mode'] ?? Progress::MODE_NOT_ANSWERED),
-        'kind'    => 'file',
-        'file'    => 'rear',
-        'accept'  => 'image/png,video/mp4',
-        'file_id' => (int) ($dossier['rear'] ?? 0),
-    ];
-}
+$option_fields = $studio ? [
+    'welcome' => [
+        'title'   => Personalisation::text('field_welcome', 'Personnalise l’écran d’accueil'),
+        'without' => Personalisation::text('without_welcome', 'Je ne souhaite pas personnaliser l’écran d’accueil'),
+        'example' => Personalisation::image('welcome_example'),
+    ],
+    'rear'    => [
+        'title'   => Personalisation::text('field_rear', 'Personnalise ta plaque arrière'),
+        'without' => Personalisation::text('without_rear', 'Je ne souhaite pas personnaliser la plaque arrière'),
+        'example' => Personalisation::image('rear_example'),
+    ],
+] : [];
 
-$heading_id = 'lumiboo-booking-title-' . $booking_id;
+$render_file_field = static function (string $field, array $config) use ($dossier, $booking_id, $locked, $formats, $upload): void {
+    $mode    = (string) ($dossier[$field . '_mode'] ?? Progress::MODE_NOT_ANSWERED);
+    $file_id = (int) ($dossier[$field] ?? 0);
+    $input   = 'account-' . $field . '-' . $booking_id;
+    ?>
+    <fieldset class="perso-field perso-field--<?= esc_attr($field); ?>" data-account-without-group>
+        <legend class="perso-field-title"><?= esc_html($config['title']); ?></legend>
+
+        <?php if ($formats !== []) : ?>
+            <a class="perso-formats-link" href="<?= esc_url($formats['url']); ?>" <?= ! empty($formats['target']) ? 'target="' . esc_attr($formats['target']) . '" rel="noopener"' : ''; ?>><?= esc_html($formats['title'] ?? ''); ?></a>
+        <?php endif; ?>
+
+        <div class="perso-upload" data-account-without-target <?= $mode === Progress::MODE_WITHOUT ? 'hidden' : ''; ?>>
+            <?php if ($file_id > 0) : ?>
+                <div class="perso-upload-current img-container">
+                    <?= wp_get_attachment_image($file_id, 'medium'); ?>
+                </div>
+            <?php endif; ?>
+
+            <?php if (! $locked) : ?>
+                <label class="perso-upload-label" for="<?= esc_attr($input); ?>">
+                    <span class="button-container">
+                        <span class="button-background-secondary">
+                            <span class="btn"><?= esc_html($upload); ?></span>
+                        </span>
+                    </span>
+                    <input id="<?= esc_attr($input); ?>" class="perso-upload-input" type="file" name="<?= esc_attr($field); ?>" accept="image/png" data-account-file>
+                    <span class="perso-upload-name" data-account-file-name></span>
+                </label>
+            <?php endif; ?>
+        </div>
+
+        <label class="perso-without">
+            <input type="checkbox" name="<?= esc_attr($field); ?>_without" value="1" data-account-without <?php checked($mode, Progress::MODE_WITHOUT); ?>>
+            <?= esc_html($config['without']); ?>
+        </label>
+    </fieldset>
+    <?php
+};
+
+$text_mode = (string) ($dossier['text_mode'] ?? Progress::MODE_NOT_ANSWERED);
 ?>
 
 <section
-    class="account-booking<?php echo $locked ? ' is-locked' : ''; ?>"
-    id="<?php echo esc_attr('lumiboo-booking-' . $booking_id); ?>"
-    aria-labelledby="<?php echo esc_attr($heading_id); ?>">
+    class="section-personalisation-booking<?= $locked ? ' is-locked' : ''; ?>"
+    id="<?= esc_attr('lumiboo-booking-' . $booking_id); ?>"
+    aria-labelledby="<?= esc_attr($heading_id); ?>">
 
-    <h3 class="account-unit-title" id="<?php echo esc_attr($heading_id); ?>"><?php echo esc_html($title); ?></h3>
-
-    <?php if ($event_date !== '') : ?>
-        <p class="account-booking-date"><?php echo esc_html($event_date); ?></p>
-    <?php endif; ?>
+    <div class="perso-booking-header">
+        <h3 class="perso-booking-title" id="<?= esc_attr($heading_id); ?>"><?= esc_html($title); ?></h3>
+        <?php if ($event_date !== '') : ?>
+            <p class="perso-booking-date"><?= esc_html($event_date); ?></p>
+        <?php endif; ?>
+    </div>
 
     <?php if ($locked) : ?>
-        <p class="account-perso-intro"><?php echo esc_html(Personalisation::text('locked_intro', 'Modifications fermées à J-7. Consultez votre personnalisation.')); ?></p>
+        <p class="account-perso-intro">
+            <?= esc_html(! empty($dossier['locked_by_admin'])
+                ? Personalisation::text('locked_admin_intro', 'Les modifications en ligne de votre personnalisation ont été désactivées par notre équipe. Pour toute demande,')
+                : Personalisation::text('locked_intro', 'Les modifications sont fermées depuis J-7. Pour toute demande,')); ?>
+            <?php if ($locked_link !== []) : ?>
+                <a href="<?= esc_url($locked_link['url']); ?>" <?= ! empty($locked_link['target']) ? 'target="' . esc_attr($locked_link['target']) . '" rel="noopener"' : ''; ?>><?= esc_html($locked_link['title'] ?? ''); ?></a>
+            <?php endif; ?>
+        </p>
     <?php endif; ?>
 
     <form
         class="account-perso-form"
-        action="<?php echo esc_url(admin_url('admin-post.php')); ?>"
+        action="<?= esc_url(admin_url('admin-post.php')); ?>"
         method="post"
         enctype="multipart/form-data"
         novalidate>
 
         <input type="hidden" name="action" value="lumiboo_save_personalisation">
-        <input type="hidden" name="booking_id" value="<?php echo esc_attr($booking_id); ?>">
+        <input type="hidden" name="booking_id" value="<?= esc_attr($booking_id); ?>">
         <?php wp_nonce_field('lumiboo_perso_booking_' . $booking_id); ?>
 
         <fieldset class="account-unit" <?php disabled($locked); ?>>
 
-            <fieldset class="account-field">
-                <legend><?php echo esc_html(Personalisation::text('field_template', 'Modèle')); ?></legend>
-                <div class="account-templates">
-                    <?php foreach ($templates as $item) : ?>
-                        <?php
-                        $key   = (string) ($item['key'] ?? '');
-                        $label = (string) ($item['label'] ?? $key);
-                        $image = (int) ($item['image'] ?? 0);
+            <div class="perso-main">
+                <div class="perso-fields">
 
-                        if ($key === '') {
-                            continue;
-                        }
-                        ?>
-                        <label class="account-template">
+                    <fieldset class="perso-field perso-field--template">
+                        <legend class="perso-field-title"><?= esc_html(Personalisation::text('field_template', 'Choisis ton template')); ?></legend>
+                        <div class="account-templates">
+                            <?php foreach ($templates as $item) : ?>
+                                <?php
+                                $key   = (string) ($item['key'] ?? '');
+                                $label = (string) ($item['label'] ?? $key);
+                                $image = (int) ($item['image'] ?? 0);
+
+                                if ($key === '') {
+                                    continue;
+                                }
+                                ?>
+                                <label class="account-template">
+                                    <input type="radio" name="template" value="<?= esc_attr($key); ?>" <?php checked($template, $key); ?>>
+                                    <?php if ($image > 0) : ?>
+                                        <span class="img-container"><?= wp_get_attachment_image($image, 'medium', false, ['alt' => $label]); ?></span>
+                                    <?php endif; ?>
+                                    <span class="account-template-label"><?= esc_html($label); ?></span>
+                                </label>
+                            <?php endforeach; ?>
+                        </div>
+                    </fieldset>
+
+                    <?php foreach ($file_fields as $field => $config) : ?>
+                        <?php $render_file_field($field, $config); ?>
+                    <?php endforeach; ?>
+
+                    <fieldset class="perso-field perso-field--text" data-account-without-group>
+                        <legend class="perso-field-title"><?= esc_html(Personalisation::text('field_text', 'Ajoute ton texte')); ?></legend>
+                        <div class="perso-text" data-account-without-target <?= $text_mode === Progress::MODE_WITHOUT ? 'hidden' : ''; ?>>
                             <input
-                                type="radio"
-                                name="template"
-                                value="<?php echo esc_attr($key); ?>"
-                                <?php checked($template, $key); ?>>
-                            <?php if ($image > 0) : ?>
-                                <?php echo wp_get_attachment_image($image, 'medium', false, ['alt' => $label]); ?>
-                            <?php endif; ?>
-                            <span><?php echo esc_html($label); ?></span>
+                                type="text"
+                                name="text"
+                                value="<?= esc_attr((string) ($dossier['text'] ?? '')); ?>"
+                                placeholder="<?= esc_attr(Personalisation::text('text_placeholder', 'Texte personnalisé')); ?>"
+                                aria-label="<?= esc_attr(Personalisation::text('field_text', 'Ajoute ton texte')); ?>"
+                                maxlength="<?= (int) Personalisation::TEXT_MAX; ?>">
+                        </div>
+                        <label class="perso-without">
+                            <input type="checkbox" name="text_without" value="1" data-account-without <?php checked($text_mode, Progress::MODE_WITHOUT); ?>>
+                            <?= esc_html(Personalisation::text('without_text', 'Je ne souhaite pas insérer de texte')); ?>
                         </label>
+                    </fieldset>
+
+                </div>
+
+                <?php if ($preview > 0) : ?>
+                    <div class="perso-preview img-container">
+                        <?= wp_get_attachment_image($preview, 'large'); ?>
+                    </div>
+                <?php endif; ?>
+            </div>
+
+            <?php if ($option_fields !== []) : ?>
+                <div class="perso-option">
+                    <h4 class="perso-option-title"><?= esc_html(Personalisation::text('option_title', 'Option entreprise')); ?></h4>
+
+                    <?php foreach ($option_fields as $field => $config) : ?>
+                        <div class="perso-option-row">
+                            <?php if ((int) $config['example'] > 0) : ?>
+                                <div class="perso-option-example img-container">
+                                    <?= wp_get_attachment_image((int) $config['example'], 'large'); ?>
+                                </div>
+                            <?php endif; ?>
+                            <?php $render_file_field($field, $config); ?>
+                        </div>
                     <?php endforeach; ?>
                 </div>
-            </fieldset>
-
-            <?php foreach ($groups as $group) : ?>
-                <?php
-                $mode     = $group['mode'];
-                $open     = $mode === Progress::MODE_WITH;
-                $field_id = 'account-' . $group['name'] . '-' . $booking_id;
-                ?>
-                <fieldset class="account-field" data-account-toggle>
-                    <legend><?php echo esc_html($group['label']); ?></legend>
-
-                    <label class="account-choice-fallback">
-                        <input
-                            type="radio"
-                            name="<?php echo esc_attr($group['name']); ?>"
-                            value="<?php echo esc_attr(Progress::MODE_NOT_ANSWERED); ?>"
-                            <?php checked($mode, Progress::MODE_NOT_ANSWERED); ?>>
-                        <?php echo esc_html($choice_later); ?>
-                    </label>
-
-                    <label>
-                        <input
-                            type="radio"
-                            name="<?php echo esc_attr($group['name']); ?>"
-                            value="<?php echo esc_attr(Progress::MODE_WITH); ?>"
-                            data-account-toggle-on
-                            <?php checked($mode, Progress::MODE_WITH); ?>>
-                        <?php echo esc_html($choice_with); ?>
-                    </label>
-
-                    <label>
-                        <input
-                            type="radio"
-                            name="<?php echo esc_attr($group['name']); ?>"
-                            value="<?php echo esc_attr(Progress::MODE_WITHOUT); ?>"
-                            <?php checked($mode, Progress::MODE_WITHOUT); ?>>
-                        <?php echo esc_html($choice_without); ?>
-                    </label>
-
-                    <div
-                        class="account-field-target"
-                        data-account-toggle-target
-                        <?php echo $open ? '' : 'hidden'; ?>>
-
-                        <?php if ($group['kind'] === 'text') : ?>
-                            <label class="account-text" for="<?php echo esc_attr($field_id); ?>">
-                                <span class="screen-reader-text"><?php echo esc_html($group['label']); ?></span>
-                                <input
-                                    id="<?php echo esc_attr($field_id); ?>"
-                                    type="text"
-                                    name="text"
-                                    value="<?php echo esc_attr((string) ($group['text'] ?? '')); ?>"
-                                    maxlength="<?php echo (int) Personalisation::TEXT_MAX; ?>">
-                            </label>
-                        <?php else : ?>
-                            <?php
-                            $file_id = (int) ($group['file_id'] ?? 0);
-                            if ($file_id > 0 && str_starts_with((string) get_post_mime_type($file_id), 'video/')) {
-                                printf('<video controls src="%s"></video>', esc_url((string) wp_get_attachment_url($file_id)));
-                            } elseif ($file_id > 0) {
-                                echo wp_get_attachment_image($file_id, 'medium');
-                            }
-                            if (! $locked) {
-                                printf(
-                                    '<input type="file" name="%s" accept="%s">',
-                                    esc_attr((string) ($group['file'] ?? '')),
-                                    esc_attr((string) ($group['accept'] ?? ''))
-                                );
-                            }
-                            ?>
-                        <?php endif; ?>
-
-                    </div>
-                </fieldset>
-            <?php endforeach; ?>
-
-            <div class="account-field">
-                <label for="<?php echo esc_attr('account-requests-' . $booking_id); ?>">
-                    <?php echo esc_html(Personalisation::text('field_requests', 'Demandes spécifiques')); ?>
-                </label>
-                <textarea
-                    id="<?php echo esc_attr('account-requests-' . $booking_id); ?>"
-                    name="requests"
-                    rows="4"
-                    maxlength="<?php echo (int) Personalisation::REQUESTS_MAX; ?>"><?php echo esc_textarea((string) ($dossier['requests'] ?? '')); ?></textarea>
-            </div>
+            <?php endif; ?>
 
         </fieldset>
 
-        <?php if (! $locked) : ?>
-            <div class="button-container button-background-tertiary account-perso-submit">
-                <button type="submit" class="btn" name="lumiboo_save" value="1">
-                    <?php echo esc_html(Personalisation::text('save', 'Enregistrer')); ?>
-                </button>
-            </div>
-        <?php endif; ?>
+        <div class="perso-actions">
+            <?php if (! $locked) : ?>
+                <div class="button-container">
+                    <div class="button-background-primary">
+                        <button type="submit" class="btn"><?= esc_html(Personalisation::text('save', 'Valider ma personnalisation')); ?></button>
+                    </div>
+                </div>
+            <?php endif; ?>
+
+            <?php if ($help !== []) : ?>
+                <a class="perso-help-link" href="<?= esc_url($help['url']); ?>" <?= ! empty($help['target']) ? 'target="' . esc_attr($help['target']) . '" rel="noopener"' : ''; ?>><?= esc_html($help['title'] ?? ''); ?></a>
+            <?php endif; ?>
+        </div>
 
     </form>
 

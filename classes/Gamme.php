@@ -20,7 +20,7 @@ class Gamme
     public static function register(): void
     {
         add_action('init', [self::class, 'registerTaxonomy']);
-        add_action('yith_wcbk_new_booking', [self::class, 'inheritFromResource'], 5, 2);
+        add_action('yith_wcbk_new_booking', [self::class, 'inheritGamme'], 5, 2);
         add_filter('template_include', [self::class, 'routeProductTemplate'], 20);
 
         if (defined('WP_CLI') && WP_CLI) {
@@ -230,6 +230,7 @@ class Gamme
         return null;
     }
 
+    // Booking term (set at creation), else the product (source of truth), else the YITH resource.
     public static function ofBooking(\YITH_WCBK_Booking $booking): ?string
     {
         $own = self::ofPost((int) $booking->get_id());
@@ -238,12 +239,18 @@ class Gamme
             return $own;
         }
 
+        $product = self::ofPost((int) $booking->get_product_id());
+
+        if ($product !== null) {
+            return $product;
+        }
+
         $resource_id = self::resourceId($booking);
 
         return $resource_id > 0 ? self::ofPost($resource_id) : null;
     }
 
-    public static function inheritFromResource(int $booking_id, \YITH_WCBK_Booking $booking): void
+    public static function inheritGamme(int $booking_id, \YITH_WCBK_Booking $booking): void
     {
         if ($booking_id <= 0 || self::ofPost($booking_id) !== null) {
             return;

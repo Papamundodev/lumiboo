@@ -1,0 +1,18 @@
+@use "../design-tokens/tokens" as *;
+@use "../utilities/spacer" as *;
+@use "../utilities/container" as *;
+
+.section-blog-posts .no-image {
+  .section-left-right-content {
+    margin: 0;
+    padding: $spacer-xl;
+  }
+
+  @media (width >= $breakpoint-md) {
+    &.container-left .section-left-right-content,
+    &.container-right .section-left-right-content {
+      margin-inline: 0;
+      padding-inline: $spacer-big;
+    }
+  }
+}

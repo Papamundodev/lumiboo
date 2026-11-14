@@ -1,0 +1,21 @@
+@use "../design-tokens/colors" as *;
+@use "../utilities/spacer" as *;
+
+#main-product-taxonomy {
+  .section-products .section-header .content-wysiwyg {
+    max-width: 70ch;
+    margin-block-start: $spacer-md;
+  }
+
+  .products-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacer-xl;
+    padding-block: $spacer-xl $spacer-xxl;
+
+    .button-wrapper {
+      margin-block: 0;
+    }
+  }
+}

@@ -16,7 +16,7 @@ class Progress
      *
      * Premium: template, logo, text.
      * Studio: the same three, plus welcome and rear only when the Studio option was bought.
-     * MODE_NOT_ANSWERED never counts as done. requests is excluded.
+     * MODE_NOT_ANSWERED never counts as done.
      *
      * @return array{steps: array<string, bool>, complete: bool}
      */

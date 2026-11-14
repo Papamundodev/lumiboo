@@ -28,8 +28,8 @@ class Impressions
     }
 
     /**
-     * Commercial name for a stored prints tier.
-     * Null when the tier is missing or unknown.
+     * Commercial name for a stored prints tier: the WAPO option label (editable
+     * in YITH Add-ons), else the fallback map. Null when the tier is unknown.
      */
     public static function marketingLabel(?string $tier): ?string
     {
@@ -37,8 +37,18 @@ class Impressions
             return null;
         }
 
+        $option_id = array_search($tier, self::OPTION_TO_TIER, true);
+
+        if ($option_id !== false && function_exists('yith_wapo_get_option_info')) {
+            $label = trim((string) (yith_wapo_get_option_info(self::DEFAULT_ADDON_IDS[0], (int) $option_id)['label'] ?? ''));
+
+            if ($label !== '') {
+                return $label;
+            }
+        }
+
         $map = apply_filters('lumiboo_impressions_marketing_labels', [
-            '400'       => 'Light',
+            '400'       => 'Lite',
             '800'       => 'Pro',
             'unlimited' => 'Ultra',
         ]);
@@ -91,7 +101,7 @@ class Impressions
                     continue;
                 }
 
-                $tier = self::valueToTier((string) ($addon['addon_value'] ?? ''));
+                $tier = self::OPTION_TO_TIER[(int) ($addon['option_id'] ?? -1)] ?? null;
 
                 if ($tier !== null) {
                     return $tier;
@@ -102,25 +112,11 @@ class Impressions
         return null;
     }
 
-    private static function valueToTier(string $value): ?string
-    {
-        $needle = mb_strtolower($value);
-
-        // Match 800 before 400, then "illimit", so a combined label cannot hit the wrong tier.
-        if (str_contains($needle, '800')) {
-            return '800';
-        }
-
-        if (str_contains($needle, '400')) {
-            return '400';
-        }
-
-        if (str_contains($needle, 'illimit')) {
-            return 'unlimited';
-        }
-
-        return null;
-    }
+    private const OPTION_TO_TIER = [
+        0 => '400',
+        1 => '800',
+        2 => 'unlimited',
+    ];
 
     private static function orderItem(\YITH_WCBK_Booking $booking): ?\WC_Order_Item_Product
     {

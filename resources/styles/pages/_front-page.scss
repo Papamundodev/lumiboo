@@ -6,12 +6,23 @@
 @use "../utilities/container" as *;
 @use "../mixins" as *;
 
-.section-hero {
+.section-intro {
   @media (width >= $breakpoint-md) {
     margin-block: $spacer-xxl $spacer-xl;
   }
 
-  .section-hero-container {
+  .section-intro-content {
+    display: flex;
+    flex-direction: column;
+    &:not(:has(.content-wysiwyg)) {
+      align-self: center;
+    }
+    .content-wysiwyg {
+      text-align: start;
+    }
+  }
+
+  .section-intro-container {
     display: flex;
     flex-direction: column-reverse;
     align-items: center;
@@ -24,12 +35,12 @@
       align-items: end;
     }
 
-    .section-hero-image-container {
+    .section-intro-image-container {
       position: relative;
       display: flex;
       align-items: flex-end;
-      justify-content: end;
-      .section-hero-image {
+      justify-content: center;
+      .section-intro-image {
         overflow: hidden;
         max-width: 350px;
         max-height: 500px;
@@ -57,7 +68,7 @@
         }
       }
     }
-    .section-hero-actions {
+    .section-intro-actions {
       display: flex;
       flex-direction: row;
       align-items: center;

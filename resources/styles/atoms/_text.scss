@@ -113,7 +113,8 @@ section {
   }
 }
 
-#section-hero-title {
+#section-hero-title,
+#section-intro-title {
   color: $primary-color;
   text-transform: uppercase;
   margin-block-end: $spacer-xxl;

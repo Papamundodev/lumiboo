@@ -10,10 +10,76 @@
   .yith-wcbk-form-section-dates-wrapper.yith-wcbk-form-section-wrapper {
     display: flex;
     flex-direction: column-reverse;
+    margin-block-end: $spacer-md;
   }
 
-  .yith-wapo-container {
-    background-color: $background-color;
+  .yith-wapo-block {
+    margin-block-end: $spacer-md;
+  }
+
+  .yith-wcbk-form-section__content {
+    max-width: 320px;
+  }
+  input[type="text"] {
+    border-radius: $border-radius-md;
+  }
+
+  .lumiboo-quote-btn {
+    border-radius: $border-radius-md;
+    a {
+      @include text-sm;
+      padding: 10px $spacer-md;
+      text-transform: uppercase;
+    }
+  }
+
+  .lumiboo-quote-note {
+    margin-block: $spacer-sm $spacer-lg;
+    p {
+      @include text-xs;
+      margin: 0;
+    }
+  }
+
+  .lumiboo-included-text {
+    margin-block: $spacer-md;
+  }
+
+  .yith-wapo-addon-type-select {
+    margin-block-start: 0;
+    .yith-wapo-option-value {
+      appearance: none;
+      width: fit-content;
+      border: 2px solid $primary-color;
+      border-radius: $border-radius-md;
+      color: $primary-color;
+      padding-block: $spacer-xs;
+      padding-inline: $spacer-md calc(#{$spacer-md} + 1em + #{$spacer-xs});
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%2395003f' stroke-width='2' d='M3 6l5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right $spacer-md center;
+      background-size: 1em;
+    }
+    @supports (appearance: base-select) {
+      .yith-wapo-addon-type-select .yith-wapo-option-value,
+      .yith-wapo-addon-type-select .yith-wapo-option-value::picker(select) {
+        appearance: base-select;
+      }
+      .yith-wapo-addon-type-select .yith-wapo-option-value {
+        background-image: none; // drop the SVG, use the native icon instead
+        &::picker-icon {
+          margin-inline-start: auto;
+          margin-inline-end: $spacer-lg;
+        }
+      }
+    }
+  }
+
+  .yith-wcbk-form-section__label,
+  .wapo-addon-title {
+    @include text-md;
+    font-weight: $font-weight-semibold;
+    margin-block: 0 $spacer-sm;
   }
 
   .yith-wcbk-form-section.yith-wcbk-form-section-duration.yith-wcbk-form-section-duration--type-customer.yith-wcbk-form-section-duration--no-field {
@@ -29,9 +95,6 @@
     .yith-wcbk-booking-duration__label {
       display: none;
     }
-  }
-  .yith-wcbk-booking-form label.yith-wcbk-booking-form__label {
-    margin-block: 0;
   }
 
   #yith-wapo-addon-1 {
@@ -101,5 +164,43 @@
     position: absolute;
     inset: 0;
     z-index: 1;
+  }
+}
+
+#main-single-product {
+  .hero-container {
+    display: flex;
+    flex-direction: column;
+    gap: $spacer-xxl;
+    padding: $spacer-xxl;
+    background-color: $tertiary-shade-color;
+    color: $primary-color;
+    @media (min-width: $breakpoint-xl) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: $spacer-xxl;
+      align-items: start;
+    }
+    // cancel WooCommerce's float/48% layout
+    .woocommerce-product-gallery,
+    .summary {
+      float: none;
+      width: auto;
+    }
+    h1 {
+      margin-block-end: $spacer-xs;
+    }
+    .img-container {
+      overflow: hidden;
+      max-width: 850px;
+      @include border-squircle(100px);
+      img {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        object-position: bottom;
+      }
+    }
   }
 }

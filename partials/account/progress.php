@@ -13,6 +13,7 @@
  * }
  */
 
+use Theme_base\Account;
 use Theme_base\Personalisation;
 use Theme_base\Progress;
 
@@ -59,7 +60,7 @@ $steps[] = [
                 <span class="account-progress-bar" aria-hidden="true"></span>
                 <span class="account-progress-label"><?php echo esc_html($step['label']); ?></span>
                 <span class="screen-reader-text">
-                    <?php echo $step['done'] ? esc_html('Complété') : esc_html('À compléter'); ?>
+                    <?php echo esc_html($step['done'] ? Account::text('progress_done', 'Complété') : Account::text('progress_todo', 'À compléter')); ?>
                 </span>
             </li>
         <?php endforeach; ?>

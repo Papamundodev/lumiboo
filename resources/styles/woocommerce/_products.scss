@@ -1,0 +1,67 @@
+/* ----- ANIMATIONS ----- */
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/tokens" as *;
+@use "../design-tokens/fonts" as *;
+@use "../mixins" as *;
+@use "../utilities/spacer" as *;
+@use "../utilities/container" as *;
+
+.section-products {
+  padding-block: $spacer-xl 0;
+  .section-title {
+    margin-block-end: $spacer-xl;
+    &::after {
+      display: none;
+    }
+  }
+  .products-grid {
+    display: flex;
+    flex-direction: column;
+    @media (width >= $breakpoint-xl) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 480px));
+      justify-content: center; // now centers the pair of columns
+      gap: $spacer-xl $spacer-big; // row-gap, column-gap
+    }
+  }
+  .product-preview {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    place-items: start center;
+    background-color: $secondary-color;
+    height: fit-content;
+    padding: $spacer-xl;
+    padding-block-end: $spacer-xxl;
+    @include border-squircle(100px);
+    overflow: hidden;
+    .img-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1;
+      @include border-squircle(100px);
+      overflow: hidden;
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+    .section-title {
+      @include heading-lg;
+      font-weight: $font-weight-bold;
+      margin-block-end: 0;
+      &::after {
+        display: block;
+        margin-block-end: 0;
+      }
+    }
+    .content-wysiwyg {
+      align-self: center;
+    }
+    &:nth-child(odd) {
+      background-color: $tertiary-shade-color;
+    }
+  }
+}

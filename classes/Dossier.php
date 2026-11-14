@@ -6,28 +6,22 @@ class Dossier
 {
 
     /**
-     * All WC core statuses. Kept as a filter (not "any") so wc_get_orders()
-     * still uses an indexed status IN() and reads stay fast on big shops.
-     * cancelled / refunded / failed stay visible in the account and will
-     * carry a distinct badge later ; UI decides the CTA per status, not this
-     * list.
+     * Listed explicitly (not "any") so wc_get_orders() uses an indexed status IN().
+     * cancelled / refunded / failed are hidden from the account (filter to show them).
      */
     private const ELIGIBLE_STATUSES = [
         'pending',
         'processing',
         'on-hold',
         'completed',
-        'cancelled',
-        'refunded',
-        'failed',
     ];
 
     /**
      * Build a per-booking dossier dictionary.
      *
      * Reads:
-     *  - order-level ACF (shipping_mode, location) via woo_order_{id}
-     *  - booking-level ACF (template, logo, text, requests, prints/has_studio_option,
+     *  - delivery (shipping_mode, location) via Delivery::ofBooking()
+     *  - booking-level ACF (template, logo, text, prints/has_studio_option,
      *    welcome/rear, locked_by_admin) via yith_booking_{id}
      *
      * The gamme is resolved through Gamme::ofBooking(). Bookings without a gamme
@@ -48,12 +42,12 @@ class Dossier
         }
 
         $bpid = 'yith_booking_' . $booking_id;
-        $opid = 'woo_order_' . $order->get_id();
 
         $event  = self::timestampToDate((int) $booking->get_from());
         $return = self::timestampToDate((int) $booking->get_to());
 
         $locked_by_admin = (bool) get_field('lumiboo_locked_by_admin', $bpid);
+        $delivery        = Delivery::ofBooking($booking, $order, $gamme);
 
         $data = [
             'id'                    => (string) $booking_id,
@@ -64,16 +58,15 @@ class Dossier
             'title'                 => (string) get_the_title($booking_id),
             'event_date'            => $event,
             'return_date'           => $return,
-            'shipping_mode'         => (string) (get_field('lumiboo_shipping_mode', $opid) ?: ''),
-            'location'              => (string) (get_field('lumiboo_location', $opid) ?: ''),
-            'order_total_formatted' => self::formattedOrderTotal($order),
+            'shipping_mode'         => $delivery['mode'],
+            'location'              => $delivery['location'],
             'template'              => (string) (get_field('lumiboo_template', $bpid) ?: ''),
             'logo_mode'             => (string) (get_field('lumiboo_logo_mode', $bpid) ?: Progress::MODE_NOT_ANSWERED),
             'logo'                  => (int) (get_field('lumiboo_logo', $bpid) ?: 0),
             'text_mode'             => (string) (get_field('lumiboo_text_mode', $bpid) ?: Progress::MODE_NOT_ANSWERED),
             'text'                  => (string) (get_field('lumiboo_text', $bpid) ?: ''),
-            'requests'              => (string) (get_field('lumiboo_requests', $bpid) ?: ''),
             'locked_by_admin'       => $locked_by_admin,
+            'gallery_url'           => (string) (get_field('lumiboo_gallery_url', $bpid) ?: ''),
         ];
 
         if ($gamme === Gamme::PREMIUM) {
@@ -89,11 +82,15 @@ class Dossier
                 $data['welcome']      = (int) (get_field('lumiboo_welcome', $bpid) ?: 0);
                 $data['rear_mode']    = (string) (get_field('lumiboo_rear_mode', $bpid) ?: Progress::MODE_NOT_ANSWERED);
                 $data['rear']         = (int) (get_field('lumiboo_rear', $bpid) ?: 0);
+                $data['emails_link']  = get_field('lumiboo_emails_link', $bpid) ?: null;
+                $data['report_link']  = get_field('lumiboo_report_link', $bpid) ?: null;
             }
         }
 
-        // Composite lock : J-7 or admin-forced.
-        $data['is_locked'] = $locked_by_admin || Deadline::isLocked($data);
+        // Staff lock always wins; « Rouvrir pour le client » only lifts the J-7 lock.
+        $reopened          = (bool) get_field('lumiboo_reopened', $bpid);
+        $data['reopened']  = $reopened;
+        $data['is_locked'] = $locked_by_admin || (Deadline::isLocked($data) && ! $reopened);
         $data['is_past']   = Deadline::isPast($data);
 
         return $data;
@@ -219,12 +216,5 @@ class Dossier
         }
 
         return (new \DateTimeImmutable('@' . $timestamp))->setTimezone(wp_timezone());
-    }
-
-    private static function formattedOrderTotal(\WC_Order $order): string
-    {
-        $html = (string) $order->get_formatted_order_total();
-
-        return trim(wp_strip_all_tags(html_entity_decode($html, ENT_QUOTES, 'UTF-8')));
     }
 }

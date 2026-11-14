@@ -73,17 +73,17 @@ form {
 
   select {
     option {
-      background-color: $default-color;
-      color: $contrast-color;
+      background-color: $tertiary-shade-color;
+      color: $primary-color;
       &:hover {
-        background-color: $background-color;
-        color: $default-color;
+        background-color: $secondary-color;
+        color: $primary-color;
       }
     }
 
     optgroup {
-      background-color: $default-color;
-      color: $contrast-color;
+      background-color: $tertiary-shade-color;
+      color: $primary-color;
     }
   }
 
@@ -100,31 +100,31 @@ form {
       }
 
       &::picker(select) {
-        background-color: $default-color;
-        border: 2px solid $default-color;
-        border-radius: $border-radius-sharp;
-        color: $contrast-color;
+        background-color: $tertiary-shade-color;
+        border: 2px solid $tertiary-color;
+        border-radius: $border-radius-rounded;
+        color: $primary-color;
         cursor: pointer;
       }
 
       option {
-        background-color: $default-color;
-        color: $contrast-color;
+        background-color: $tertiary-shade-color;
+        color: $primary-color;
         padding: $spacer-xs $spacer-sm;
 
         &:hover {
           background-color: $background-color;
-          color: $default-color;
+          color: $primary-color;
         }
 
         &:where(:hover, :focus) {
           background-color: $background-color;
-          color: $default-color;
+          color: $primary-color;
         }
 
         &:checked {
-          background-color: $primary-color;
-          color: $default-color;
+          background-color: $secondary-shade-color;
+          color: $primary-color;
         }
       }
     }

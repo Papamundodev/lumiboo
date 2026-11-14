@@ -1,16 +1,97 @@
-// Chunk 7 — structure only for the native view-order form.
-// Visual polish is out of scope; keep this file small until a dedicated pass.
-// Loaded via Vite lazy entry `account` on `view-order` only.
+// Layout only; visual design comes in a later pass.
+// Loaded via Vite lazy entry `account` on every My Account page.
 
 @use "utilities/spacer" as *;
+@use "utilities/container" as *;
 
-.account-progress-steps {
+.woocommerce-account .woocommerce-MyAccount-navigation,
+.woocommerce-account .woocommerce-MyAccount-content {
+  float: none;
+  width: auto;
+}
+
+// Undo the contact-form rules of atoms/_form-inputs.scss so WooCommerce forms keep their native layout.
+.woocommerce-account form:not(.account-perso-form),
+.woocommerce-account form .form-row {
+  display: block;
+}
+
+.section-account-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacer-lg;
+  padding-block: $spacer-xl;
+
+  .chiffres-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $spacer-xxl;
+  }
+}
+
+.woocommerce-MyAccount-navigation ul {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: $spacer-md;
+  list-style: none;
+  margin: 0 0 $spacer-xl;
+  padding: 0;
+}
+
+.account-orders,
+.account-list,
+.account-order {
+  display: flex;
+  flex-direction: column;
+  gap: $spacer-lg;
+}
+
+.account-cards {
+  display: flex;
+  flex-direction: column;
+  gap: $spacer-md;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.account-progress-steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   gap: $spacer-sm;
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.account-progress-step {
+  display: flex;
+  flex-direction: column;
+  gap: $spacer-xs;
+  min-inline-size: 0;
+}
+
+.account-card-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacer-xs;
+}
+
+.account-card-actions--past {
+  gap: $spacer-md;
+}
+
+.account-card-buttons,
+.account-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacer-md;
 }
 
 .account-progress-bar {
@@ -24,47 +105,124 @@
   opacity: 1;
 }
 
-.account-perso {
-  margin-block-start: $spacer-xxl;
-}
-
-.account-perso-form {
-  display: grid;
-  gap: $spacer-xl;
-}
-
-.account-unit {
-  display: grid;
-  gap: $spacer-lg;
-  min-inline-size: 0;
-}
-
-.account-templates {
+.section-personalisation {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: $spacer-xl;
+  margin-block-end: $spacer-xxl;
+}
+
+.section-personalisation-booking,
+.account-perso-form,
+.perso-fields,
+.perso-field,
+.perso-upload,
+.perso-option {
+  display: flex;
+  flex-direction: column;
   gap: $spacer-md;
 }
 
-.account-template img {
-  display: block;
-  max-inline-size: 120px;
-  height: auto;
+.section-personalisation-booking,
+.account-perso-form {
+  gap: $spacer-xl;
 }
 
-.account-choice-fallback {
-  position: absolute;
-  width: 1px;
-  height: 1px;
+[data-account-without-target][hidden] {
+  display: none;
+}
+
+.account-unit {
+  display: flex;
+  flex-direction: column;
+  gap: $spacer-xl;
+  min-inline-size: 0;
+  margin: 0;
   padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
   border: 0;
 }
 
-.account-field {
-  position: relative;
+.perso-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.perso-main,
+.perso-option-row {
+  display: grid;
+  gap: $spacer-xl;
+
+  @media (width >= $breakpoint-md) {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.perso-option-row .perso-option-example {
+  order: -1;
+}
+
+.perso-preview img,
+.perso-option-example img,
+.perso-upload-current img {
+  display: block;
+  inline-size: 100%;
+  height: auto;
+}
+
+.perso-upload-current {
+  max-inline-size: 160px;
+}
+
+.account-templates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $spacer-md;
+}
+
+.account-template {
+  display: flex;
+  flex-direction: column;
+  gap: $spacer-xs;
+
+  img {
+    display: block;
+    inline-size: 100%;
+    height: auto;
+  }
+}
+
+.perso-upload-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacer-md;
+  cursor: pointer;
+}
+
+// Native input kept for accessibility, the label shows the button.
+.perso-upload-input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.perso-without {
+  display: flex;
+  align-items: center;
+  gap: $spacer-xs;
+}
+
+.perso-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacer-sm;
 }
 
 .account-notice {

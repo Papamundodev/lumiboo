@@ -32,6 +32,7 @@ class Base
             add_image_size('post-preview-image', 400, 350, true);
 
             add_image_size('section-hero-image', 400, 600, true);
+            add_image_size('product-hero-image', 850, 850, true);
 
             add_theme_support('woocommerce');
         }, 99);
@@ -129,10 +130,10 @@ class Base
     public function change_breadcrumb_delimiter(): void
     {
         add_filter('woocommerce_breadcrumb_defaults', function ($defaults) {
-            $home_svg      = self::inline_svg('home.svg');
-            $separator_svg = self::inline_svg('simple-chevron-right.svg');
+            $home_svg      = self::inline_svg_from_attachment(get_field('home_icon', 'option'));
+            $separator_svg = self::inline_svg_from_attachment(get_field('right_chevron', 'option'));
 
-            $defaults['wrap_before'] = ' <div id="breadcrumbs" class="breadcrumbs-product-cat container"> <div class="svg-container home-icon"> ' . $home_svg . '</div> ';
+            $defaults['wrap_before'] = ' <div id="breadcrumbs" class="breadcrumbs-product-cat container"> <div class="svg-container icon"> ' . $home_svg . '</div> ';
             $defaults['wrap_after']  = ' </div> ';
             $defaults['delimiter']   = ' <div class="svg-container separator-icon"> ' . $separator_svg . '</div> ';
 
@@ -196,7 +197,8 @@ class Base
     {
         register_nav_menus([
             'header' => __('Header', 'theme_base'),
-            'footer' => __('Footer', 'theme_base'),
+            'footer-products' => __('Footer Products', 'theme_base'),
+            'footer-help' => __('Footer Help', 'theme_base'),
             'footer-contact' => __('Footer Contact', 'theme_base'),
             'footer-copyright' => __('Footer Copyright', 'theme_base'),
         ]);

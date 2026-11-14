@@ -19,7 +19,7 @@ if (! is_array($products) || count($products) === 0) {
                 continue;
             } ?>
             <article class="product-preview reveal-item slide">
-                <?php get_template_part('partials/woocommerce/products/product-preview', null, ['product' => $p, 'post' => $post]); ?>
+                <?php get_template_part('partials/woocommerce/products/product-preview-featured', null, ['product' => $p, 'post' => $post]); ?>
             </article>
         <?php endforeach; ?>
     </div>

@@ -15,7 +15,17 @@ class Woocommerce
             if (! is_woocommerce() && ! is_cart() && ! is_checkout() && ! is_account_page()) {
                 return [];
             }
+            if (is_product()) {
+                return [];
+            }
             return $styles;
+        });
+    }
+
+    public function setProductHeroImageSize(): void
+    {
+        add_filter('woocommerce_gallery_image_size', function ($size) {
+            return $size === 'woocommerce_single' ? 'product-hero-image' : $size;
         });
     }
 
@@ -23,6 +33,13 @@ class Woocommerce
     {
         add_action('wp_enqueue_scripts', function (): void {
             if (! is_woocommerce() && ! is_cart() && ! is_checkout() && ! is_account_page()) {
+                wp_dequeue_style('wc-blocks-style');
+            }
+        }, 100);
+
+        // WooCommerce re-enqueues it on wp_head for block notices, after wp_enqueue_scripts.
+        add_action('wp_print_styles', function (): void {
+            if (is_product()) {
                 wp_dequeue_style('wc-blocks-style');
             }
         }, 100);
@@ -64,6 +81,61 @@ class Woocommerce
     {
         add_filter('loop_shop_per_page', static function () use ($per_page): int {
             return $per_page;
+        }, 20);
+    }
+
+    public function hideAccountMenuBookings(): void
+    {
+        $this->hideAccountMenuItem('bookings');
+    }
+
+    public function hideAccountMenuOrders(): void
+    {
+        $this->hideAccountMenuItem('orders');
+    }
+
+    public function hideAccountMenuPaymentMethods(): void
+    {
+        $this->hideAccountMenuItem('payment-methods');
+    }
+
+    public function hideAccountMenuDownloads(): void
+    {
+        $this->hideAccountMenuItem('downloads');
+    }
+
+    // Entries not listed keep their order and stay before `customer-logout`.
+    public function orderAccountMenu(array $order): void
+    {
+        add_filter('woocommerce_account_menu_items', static function (array $items) use ($order): array {
+            $sorted = [];
+
+            foreach ($order as $key) {
+                if (isset($items[$key]) && $key !== 'customer-logout') {
+                    $sorted[$key] = $items[$key];
+                }
+            }
+
+            foreach ($items as $key => $label) {
+                if (! isset($sorted[$key]) && $key !== 'customer-logout') {
+                    $sorted[$key] = $label;
+                }
+            }
+
+            if (isset($items['customer-logout'])) {
+                $sorted['customer-logout'] = $items['customer-logout'];
+            }
+
+            return $sorted;
+        }, 30);
+    }
+
+    // Priority 20: YITH Booking adds `bookings` at 10.
+    private function hideAccountMenuItem(string $key): void
+    {
+        add_filter('woocommerce_account_menu_items', static function (array $items) use ($key): array {
+            unset($items[$key]);
+            return $items;
         }, 20);
     }
 
@@ -287,8 +359,13 @@ class Woocommerce
     public function renderBookingProductAcfBlocks(): void
     {
         remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_price', 10);
+        remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_excerpt', 20);
+        remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_meta', 40);
+        remove_action('woocommerce_after_single_product_summary', 'woocommerce_output_product_data_tabs', 10);
+        remove_action('woocommerce_after_single_product_summary', 'woocommerce_upsell_display', 15);
         add_action('woocommerce_single_product_summary', [self::class, 'renderBookingIntro'], 6);
         add_action('yith_wapo_after_addons', [self::class, 'renderOptionsDescription']);
+        add_action('yith_wapo_after_addons', [self::class, 'renderIncludedText'], 20);
         add_action('yith_wcbk_booking_form_content', [self::class, 'renderQuoteButton'], 20);
         add_filter('yith_wcbk_printer_print_field_args', [self::class, 'addDatePlaceholder']);
         add_filter('yith_wapo_option_1_0_price_html', [self::class, 'renderBasePriceBadge']);
@@ -324,11 +401,15 @@ class Woocommerce
         }
 
         $button_devis = get_field('button_devis', $product->get_id()) ?? [];
+        $quote_note   = get_field('quote_note', $product->get_id());
         ?>
         <?php if (!empty($button_devis['url'])) : ?>
             <div class="button-background-primary lumiboo-quote-btn">
                 <a href="<?= esc_url($button_devis['url']); ?>" class="btn" <?= !empty($button_devis['target']) ? 'target="' . esc_attr($button_devis['target']) . '"' : ''; ?>><?= esc_html($button_devis['title']); ?></a>
             </div>
+        <?php endif; ?>
+        <?php if (!empty($quote_note)) : ?>
+            <div class="lumiboo-quote-note"><?= wp_kses_post($quote_note); ?></div>
         <?php endif; ?>
         <?php
     }
@@ -362,6 +443,23 @@ class Woocommerce
         }
 
         echo '<div class="lumiboo-options-desc">' . wp_kses_post($desc) . '</div>';
+    }
+
+    public static function renderIncludedText(): void
+    {
+        if (! function_exists('get_field')) {
+            return;
+        }
+
+        global $product;
+        $product_id = $product instanceof \WC_Product ? $product->get_id() : get_the_ID();
+
+        $text = get_field('included_text', $product_id);
+        if (! $text) {
+            return;
+        }
+
+        echo '<div class="lumiboo-included-text">' . wp_kses_post($text) . '</div>';
     }
 
     public static function getVisibleProductsQuery(int $limit = 10): \WP_Query

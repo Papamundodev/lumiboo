@@ -2,7 +2,7 @@
 
 use Theme_base\Account;
 use Theme_base\Base;
-use Theme_base\BookingAddonSync;
+use Theme_base\BookingChangeLog;
 use Theme_base\Checkout;
 use Theme_base\Family;
 use Theme_base\Form;
@@ -10,6 +10,7 @@ use Theme_base\Gamme;
 use Theme_base\Impressions;
 use Theme_base\OrderBookings;
 use Theme_base\Personalisation;
+use Theme_base\Search;
 use Theme_base\Studio;
 use Theme_base\Woocommerce;
 
@@ -62,6 +63,15 @@ $theme_wc->deferOrderAttributionOnNonCheckout();
 $theme_wc->fixExpressCheckoutOnClassicCheckout();
 $theme_wc->fixPpcpRecaptchaOnClassicCheckout();
 $theme_wc->setLoopShopPerPage(9);
+$theme_wc->setProductHeroImageSize();
+
+// Menu Mon compte : menu natif WooCommerce, un filtre par entrée masquée.
+// Commenter une ligne pour réafficher l'entrée.
+$theme_wc->hideAccountMenuBookings();
+$theme_wc->hideAccountMenuOrders();
+$theme_wc->hideAccountMenuPaymentMethods();
+$theme_wc->hideAccountMenuDownloads();
+$theme_wc->orderAccountMenu(['dashboard', 'edit-account', 'edit-address']);
 
 /**
  * Parcours de réservation : facturation seule au checkout.
@@ -89,7 +99,7 @@ $checkout->enforceSingleProductPerOrder();
 $checkout->disableCartPage();
 
 // Taxonomie `gamme` (premium / studio) sur produit, réservation et
-// ressource. La réservation neuve hérite de la ressource en priorité 5,
+// ressource. La réservation neuve hérite du produit (sinon de la ressource) en priorité 5,
 // avant les snapshots Studio / Impressions. Fiche produit : template
 // `woocommerce/single-product-{gamme}.php` s'il existe, sinon natif.
 Gamme::register();
@@ -102,10 +112,9 @@ Studio::register();
 // réservation Premium à sa création. Sans add-on, l'ACF n'est pas écrit.
 Impressions::register();
 
-// Sens inverse : quand l'admin change `lumiboo_prints` ou
-// `lumiboo_has_studio_option` sur la réservation depuis la commande, ré-écrit
-// l'add-on WAPO sur l'item et ajuste le total du même montant.
-BookingAddonSync::register();
+// Note privée sur la commande quand `lumiboo_prints` ou `lumiboo_has_studio_option`
+// change. Aucun impact financier : les frais se saisissent à la main dans WooCommerce.
+BookingChangeLog::register();
 
 // Contexte ACF `yith_booking_{id}` → post de la réservation.
 // La localisation Premium / Studio est la règle native `post_taxonomy`.
@@ -120,6 +129,9 @@ Family::register();
 // « form-in-scope » (`<template>` + JS de déplacement).
 OrderBookings::register();
 Form::register();
+
+// Recherche : produits masqués (visibilité « exclude-from-search ») et produit YITH technique exclus.
+Search::register();
 
 /**
  * FAQ — fournie par le mu-plugin `faq` (mu-plugins/faq/).
@@ -147,9 +159,7 @@ Form::register();
  * site, comme pour la FAQ.
  *
  * Filtres disponibles : odometer_plugin_should_render,
- * odometer_plugin_field_name, odometer_plugin_items,
- * odometer_plugin_section_title, odometer_plugin_wrapper_class,
- * odometer_plugin_duration.
+ * odometer_plugin_field_name, odometer_plugin_items.
  */
 
 

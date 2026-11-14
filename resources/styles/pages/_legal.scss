@@ -1,0 +1,45 @@
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/fonts" as *;
+@use "../utilities/spacer" as *;
+@use "../mixins" as *;
+
+.section-legal {
+  background-color: $white-color;
+  padding-block: $spacer-xxl;
+  margin-block-end: 0;
+
+  .section-header {
+    margin-block-end: $spacer-xl;
+  }
+
+  .section-legal-updated {
+    @include text-sm;
+    color: $gray-color;
+  }
+
+  .content-wysiwyg {
+    max-width: 90ch;
+    margin-inline: auto;
+    color: $default-color;
+    text-align: start;
+
+    h2,
+    h3,
+    h4 {
+      @include heading-md;
+      font-weight: $font-weight-bold;
+      text-transform: uppercase;
+      color: $primary-color;
+      margin-block: $spacer-xxl $spacer-lg;
+    }
+
+    p,
+    li {
+      @include text-default;
+    }
+
+    a {
+      text-decoration: underline;
+    }
+  }
+}

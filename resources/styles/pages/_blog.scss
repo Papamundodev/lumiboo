@@ -1,0 +1,311 @@
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/fonts" as *;
+@use "../design-tokens/tokens" as *;
+@use "../utilities/spacer" as *;
+@use "../utilities/container" as *;
+@use "../mixins" as *;
+
+$post-img-width: 315px;
+$post-img-height: 370px;
+$post-img-width-md: 250px;
+$post-img-height-md: 300px;
+
+.section-taxonomies,
+.section-blog-posts {
+  .tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacer-sm;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+.section-taxonomies {
+  background-color: $white-color;
+  padding-block: $spacer-xxl 0;
+  margin-block-end: 0;
+}
+
+.section-blog-posts {
+  background-color: $white-color;
+  padding-block: $spacer-xxl;
+  margin-block-end: 0;
+
+  .section-left-right-container {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin-inline: 0;
+    margin-block-end: $spacer-xxl;
+    background-color: transparent;
+    border-radius: 0;
+  }
+
+  .inner-container {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 0;
+    max-width: none;
+    max-height: none;
+    margin-inline: 0;
+  }
+
+  .section-left-right-content {
+    width: 100%;
+    max-width: none;
+    padding: calc($spacer-xxl * 2) $spacer-xl $spacer-xl;
+    margin-block-start: calc($spacer-xxl * -1);
+    @include border-squircle(120px, $border-radius: $border-radius-xl);
+
+    .post-title {
+      @include heading-md;
+      font-weight: $font-weight-bold;
+      text-transform: uppercase;
+      margin-block-end: $spacer-sm;
+      a {
+        color: $default-color;
+        transition: color 0.3s ease-in-out;
+        &::after {
+          @include stretched-link;
+        }
+        &:hover {
+          color: $primary-color;
+        }
+      }
+    }
+
+    .tags-list {
+      position: relative;
+      z-index: 2;
+      margin-block-end: $spacer-md;
+    }
+
+    .content-wysiwyg {
+      max-width: 60ch;
+      color: $default-color;
+      text-align: start;
+      p {
+        @include text-default;
+      }
+    }
+  }
+
+  .img-container {
+    position: relative;
+    flex: 0 0 auto;
+    width: $post-img-width-md;
+    height: $post-img-height-md;
+    border-radius: $border-radius-pill;
+    overflow: hidden;
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+
+  .container-left .section-left-right-content {
+    background-color: $secondary-color;
+  }
+
+  .container-right {
+    .section-left-right-content {
+      background-color: $tertiary-shade-color;
+    }
+    .button-tag:not(:hover) {
+      background-color: $tertiary-color;
+    }
+  }
+
+  @media (width >= $breakpoint-md) {
+    .container-left .inner-container,
+    .container-right .inner-container {
+      flex-direction: row;
+      margin-inline: 0;
+    }
+
+    .container-right .inner-container {
+      flex-direction: row-reverse;
+    }
+
+    .section-left-right-content {
+      flex: 1 1 auto;
+      margin-block-start: 0;
+      padding-block: $spacer-xl;
+    }
+
+    .container-left .section-left-right-content {
+      padding-inline: $spacer-xxl calc($post-img-width-md - $spacer-xxl + $spacer-xl);
+      margin-inline-end: calc(($post-img-width-md - $spacer-xxl) * -1);
+    }
+
+    .container-right .section-left-right-content {
+      padding-inline: calc($post-img-width-md * 0.55 + $spacer-xl) $spacer-xxl;
+      margin-inline-start: calc($post-img-width-md * -0.55);
+    }
+  }
+
+  @media (width >= $breakpoint-xl) {
+    .img-container {
+      width: $post-img-width;
+      height: $post-img-height;
+    }
+
+    .container-left .section-left-right-content {
+      padding-inline: calc($spacer-big + $spacer-xl) calc($post-img-width - $spacer-xxl + $spacer-xl);
+      margin-inline-end: calc(($post-img-width - $spacer-xxl) * -1);
+    }
+
+    .container-right .section-left-right-content {
+      padding-inline: calc($post-img-width * 0.55 + $spacer-xl) $spacer-big;
+      margin-inline-start: calc($post-img-width * -0.55);
+    }
+
+    .section-left-right-content {
+      min-height: 275px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+  }
+
+  .section-img.animation-moving {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: $spacer-xxl;
+    z-index: 0;
+  }
+
+  .section-left-right-container:nth-of-type(4n) .section-img.animation-moving {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+  }
+
+  .pagination {
+    margin-block: $spacer-xxl 0;
+    gap: $spacer-sm;
+
+    .page-item:has(.img-container) {
+      width: auto;
+      height: auto;
+      &:hover {
+        background-color: transparent;
+      }
+      .page-link {
+        width: $icon-lg;
+        height: $icon-lg;
+        padding: $spacer-sm;
+        border: 1.5px solid $button-slider-border-color;
+        border-radius: $border-radius-circle;
+        background-color: $button-slider-background-color;
+        transition: background-color 0.3s ease-in-out;
+        &:hover {
+          background-color: $tertiary-shade-color;
+        }
+      }
+      .img-container {
+        margin-block-end: 0;
+        svg path {
+          fill: $button-slider-svg-color;
+        }
+      }
+    }
+
+    .page-item.active .page-link {
+      color: $primary-color;
+    }
+  }
+}
+
+.section-intro-reverse {
+  #section-intro-title {
+    margin-block-end: $spacer-md;
+  }
+
+  .section-intro-actions {
+    margin-block-end: $spacer-lg;
+  }
+
+  .section-intro-meta {
+    @include text-bold;
+    color: $primary-color;
+  }
+
+  @media (width >= $breakpoint-xl) {
+    .section-intro-container {
+      grid-template-columns: 45% auto;
+      align-items: center;
+    }
+
+    .section-intro-image-container {
+      order: -1;
+    }
+  }
+}
+
+.section-post-content {
+  background-color: $white-color;
+  padding-block: $spacer-xxl;
+  margin-block-end: 0;
+
+  .content-wysiwyg {
+    color: $default-color;
+    text-align: start;
+
+    h2,
+    h3,
+    h4 {
+      @include heading-md;
+      font-weight: $font-weight-bold;
+      text-transform: uppercase;
+      margin-block: $spacer-xxl $spacer-lg;
+    }
+
+    p,
+    li {
+      @include text-default;
+    }
+
+    ul,
+    ol {
+      padding-block-end: $spacer-lg;
+    }
+  }
+}
+
+.section-posts-slider {
+  @include slider-items(1);
+  @include slider-nav($primary-color, $secondary-color);
+
+  @media (width >= $breakpoint-lg) {
+    @include slider-items(2);
+  }
+
+  @media (width >= $breakpoint-xl) {
+    @include slider-items(3);
+  }
+
+  .slider-wrapper .slide {
+    display: flex;
+    justify-content: center;
+  }
+
+  .post-preview {
+    display: flex;
+    flex-direction: column;
+    gap: $spacer-md;
+    width: 100%;
+    .img-container {
+      width: 100%;
+    }
+  }
+
+  .wrapper-button-container {
+    @include slider-buttons;
+  }
+}
