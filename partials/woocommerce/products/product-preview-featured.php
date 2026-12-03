@@ -1,6 +1,8 @@
 <?php
 
 use Theme_base\Base;
+use Theme_base\Modal;
+use Theme_base\Woocommerce;
 
 $product = $args['product'] ?? wc_get_product(get_the_ID());
 $related = $args['related'] ?? false;
@@ -14,9 +16,13 @@ $preview_button_title = get_field('preview_button_title', $product->get_id()) ??
 $preview_badge = get_field('preview_badge', $product->get_id()) ?? '';
 $list_validated = get_field('list_validated', "options") ?? [];
 $list_icon = Base::inline_svg_from_attachment($list_validated ?: 0);
+$product_color_class = Woocommerce::productColorClass($product);
+$preview_print_badge = get_field('preview_print_badge', $product->get_id()) ?? '';
+$preview_print_badge_background_color = $preview_print_badge['background_color'] ?? '';
+$preview_print_badge_color = $preview_print_badge['color'] ?? '';
 ?>
 
-<div class="product-preview-featured ">
+<div class="<?= esc_attr(trim('product-preview-featured ' . $product_color_class)); ?>">
     <!-- Title -->
     <div class="product-preview-featured-header">
         <?php if ($preview_title) : ?>
@@ -28,6 +34,13 @@ $list_icon = Base::inline_svg_from_attachment($list_validated ?: 0);
             <div class="content-wysiwyg">
                 <?= wpautop($product->get_short_description()); ?>
             </div>
+        <?php endif; ?>
+        <?php if ($preview_print_badge['title']) : ?>
+            <div class="product-badge-container" style="background-color: <?= $preview_print_badge_background_color; ?>">
+                <span class="product-badge" style="color: <?= $preview_print_badge_color; ?>;"><?= $preview_print_badge['title']; ?></span>
+            </div>
+        <?php else: ?>
+            <div></div>
         <?php endif; ?>
     </div>
 
@@ -52,6 +65,27 @@ $list_icon = Base::inline_svg_from_attachment($list_validated ?: 0);
     <?php endif; ?>
 
     <div class="product-preview-featured-footer">
+        <?php if (!$preview_image && $preview_options) : ?>
+            <div class="product-preview-featured-footer-options" style="background-color: <?= $preview_print_badge_background_color; ?>">
+                <?php if ($preview_options['title']) : ?>
+                    <h3 style="color: <?= $preview_print_badge_color; ?>;"><?= strip_tags($preview_options['title'], '<strong>');  ?></h3>
+                <?php endif; ?>
+                <?php if ($preview_options['text']) : ?>
+                    <div class="content-wysiwyg" style="color: <?= $preview_print_badge_color; ?>;">
+                        <?= wpautop($preview_options['text']); ?>
+                    </div>
+                <?php endif; ?>
+                <?php $modal_id = Modal::use('preview_options_entreprise', $product->get_id(), 'partials/modal-optionproduct'); ?>
+                <?php if ($modal_id !== '') : ?>
+                    <button type="button" class="modal-trigger" data-modal-open="<?= esc_attr($modal_id); ?>" aria-label="<?= esc_attr(wp_strip_all_tags($preview_options['title'] ?: __('Option entreprise', 'theme_base'))); ?>"></button>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
+        <?php if ($preview_image) : ?>
+            <div class="product-preview-featured-footer-image">
+                <img src="<?= $preview_image['url']; ?>" alt="<?= $preview_image['alt']; ?>">
+            </div>
+        <?php endif; ?>
         <div class="product-preview-featured-footer-content">
             <?php if ($preview_items_list) : ?>
                 <ul class="product-preview-featured-items-list">
@@ -65,65 +99,16 @@ $list_icon = Base::inline_svg_from_attachment($list_validated ?: 0);
                     <?php endforeach; ?>
                 </ul>
             <?php endif; ?>
-
-            <!-- Button -->
-            <?php if ($preview_button_title) : ?>
-                <div class="button-wrapper">
-                    <div class="button-container button-background-primary">
-                        <a href="<?= esc_url(get_permalink($product->get_id())); ?>" class="btn">
-                            <?= $preview_button_title; ?>
-                        </a>
-                    </div>
-                </div>
-            <?php endif; ?>
         </div>
-        <?php if ($preview_image) : ?>
-            <div class="product-preview-featured-footer-image">
-                <img src="<?= $preview_image['url']; ?>" alt="<?= $preview_image['alt']; ?>">
-            </div>
-        <?php elseif ($preview_options) : ?>
-            <div class="product-preview-featured-footer-options">
-                <?php if ($preview_options['title']) : ?>
-                    <h3 class=""><?= strip_tags($preview_options['title'], '<strong>');  ?></h3>
-                <?php endif; ?>
-                <?php if ($preview_options['text']) : ?>
-                    <div class="content-wysiwyg">
-                        <?= wpautop($preview_options['text']); ?>
-                    </div>
-                <?php endif; ?>
-                <?php if ($preview_options['price']) : ?>
-                    <div class="product-preview-featured-footer-options-price">
-                        <div>
-                            <span class="product-preview-featured-footer-options-price-prefix"><?= $preview_options['price']['prefix']; ?></span>
-                            <span class="product-preview-featured-footer-options-price-value"><?= $preview_options['price']['value']; ?></span>
-                        </div>
-                        <span class="product-preview-featured-footer-options-price-suffix"><?= $preview_options['price']['suffix']; ?></span>
-                    </div>
-                <?php endif; ?>
-                <?php if ($preview_options['items']) : ?>
-                    <ul class="product-preview-featured-footer-options-items">
-                        <?php foreach ($preview_options['items'] as $item) : ?>
-                            <li class="product-preview-featured-footer-options-item">
-                                <?php if ($list_icon) : ?>
-                                    <span class="bullet-icon" aria-hidden="true"><?= $list_icon; ?></span>
-                                <?php endif; ?>
-                                <span class="product-preview-featured-footer-options-item-title"><?= $item['title']; ?></span>
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
-                <?php endif; ?>
-                <div class="section-img animation-moving">
-                    <div class="flying-img-container-primary">
-                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
-                    </div>
-                    <div class="flying-img-container-secondary">
-                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
-                    </div>
-                    <div class="flying-img-container-tertiary">
-                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
-                    </div>
-                </div>
-            </div>
-        <?php endif; ?>
     </div>
+    <!-- Button -->
+    <?php if ($preview_button_title) : ?>
+        <div class="button-wrapper">
+            <div class="button-container button-background-primary">
+                <a href="<?= esc_url(get_permalink($product->get_id())); ?>" class="btn">
+                    <?= $preview_button_title; ?>
+                </a>
+            </div>
+        </div>
+    <?php endif; ?>
 </div>

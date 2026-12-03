@@ -110,32 +110,37 @@ $lists = [
     <?php Personalisation::renderNotice(); ?>
 
     <section class="account-orders">
-        <h2 class="account-orders-title"><?php echo esc_html(Account::text('section_orders', 'Mes réservations')); ?></h2>
 
         <?php if (! $has_any) : ?>
             <p class="account-empty"><?php echo esc_html(Account::text('empty_all', 'Vous n’avez pas encore de réservation.')); ?></p>
         <?php else : ?>
             <?php foreach ($lists as $context => $list) : ?>
                 <div class="account-list account-list--<?php echo esc_attr($context); ?>">
-                    <h3 class="account-section-title"><?php echo esc_html($list['title']); ?></h3>
+                    <h3 class="account-orders-title"><?php echo esc_html($list['title']); ?></h3>
 
                     <?php if ($buckets[$context] === []) : ?>
                         <p class="account-empty"><?php echo esc_html($list['empty']); ?></p>
                     <?php endif; ?>
 
-                    <?php foreach ($buckets[$context] as $group) : ?>
-                        <div class="account-order">
-                            <h4 class="account-order-title"><?php echo esc_html($order_title($group['number'])); ?></h4>
-                            <?php if ($group['invoice'] !== []) : ?>
-                                <a class="account-order-invoice" href="<?php echo esc_url($group['invoice']['url']); ?>" <?php echo ! empty($group['invoice']['target']) ? 'target="' . esc_attr($group['invoice']['target']) . '" rel="noopener"' : ''; ?>><?php echo esc_html(Account::text('cta_invoice', 'Télécharger la facture')); ?></a>
-                            <?php endif; ?>
-                            <ul class="account-cards">
-                                <?php foreach ($group['bookings'] as $dossier) : ?>
-                                    <?php get_template_part('partials/account/card', null, ['dossier' => $dossier, 'context' => $context]); ?>
-                                <?php endforeach; ?>
-                            </ul>
-                        </div>
-                    <?php endforeach; ?>
+                    <div class="account-orders-container">
+                        <?php foreach ($buckets[$context] as $group) : ?>
+                            <div class="account-order<?php echo count($group['bookings']) > 1 ? ' account-order-multiple' : ''; ?>">
+                                <ul class="account-cards">
+                                    <div class="account-order-header">
+                                        <h4 class="account-order-title"><?php echo esc_html($order_title($group['number'])); ?></h4>
+                                        <?php if ($group['invoice'] !== []) : ?>
+                                            <a class="account-order-invoice" href="<?php echo esc_url($group['invoice']['url']); ?>" <?php echo ! empty($group['invoice']['target']) ? 'target="' . esc_attr($group['invoice']['target']) . '" rel="noopener"' : ''; ?>><?php echo esc_html(Account::text('cta_invoice', 'Télécharger la facture')); ?></a>
+                                        <?php endif; ?>
+                                    </div>
+                                    <div class="account-order-container">
+                                        <?php foreach ($group['bookings'] as $dossier) : ?>
+                                            <?php get_template_part('partials/account/card', null, ['dossier' => $dossier, 'context' => $context]); ?>
+                                        <?php endforeach; ?>
+                                    </div>
+                                </ul>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
                 </div>
             <?php endforeach; ?>
         <?php endif; ?>

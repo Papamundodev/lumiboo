@@ -84,6 +84,8 @@
         max-width: 500px;
       }
       @include border-squircle(180px);
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
       & > img {
         width: 100%;
         aspect-ratio: 1/1.5;
@@ -91,5 +93,88 @@
         object-position: bottom;
       }
     }
+  }
+}
+
+.section-special-request {
+  padding-block: $spacer-xxl;
+
+  .section-header {
+    .content-wysiwyg {
+      max-width: 75ch;
+      margin-inline: auto;
+    }
+  }
+
+  .section-content {
+    display: flex;
+    flex-direction: column;
+    gap: $spacer-xl;
+    background-color: $secondary-color;
+    padding: $spacer-xl;
+    max-width: 960px;
+    margin-inline: auto;
+    @include border-squircle(80px, $border-radius-square);
+
+    @media (width >= $breakpoint-md) {
+      padding: $spacer-xxl;
+    }
+  }
+
+  .special-request-form {
+    .form-group:not(.dropdown) {
+      display: flex;
+      flex-direction: column;
+      gap: $spacer-xs;
+
+      & > label {
+        display: flex;
+        flex-direction: column;
+        gap: $spacer-xs;
+      }
+    }
+  }
+}
+
+.woocommerce-form-coupon-toggle .woocommerce-message,
+.woocommerce-info,
+.woocommerce-message,
+.woocommerce-error,
+.woocommerce-notice {
+  @include text-sm;
+  border-radius: $border-radius-md;
+  background-color: $white-color;
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+#woocommerce-message-success,
+.woocommerce-notice--success {
+  border-color: $success-color;
+  color: $default-color;
+
+  &::before {
+    color: $success-color;
+  }
+}
+
+#woocommerce-message-info,
+.woocommerce-notice--info {
+  border-color: $info-color;
+  color: $default-color;
+
+  &::before {
+    color: $info-color;
+  }
+}
+
+#woocommerce-message-error,
+.woocommerce-notice--error {
+  border-color: $error-color;
+  color: $default-color;
+
+  &::before {
+    color: $error-color;
   }
 }

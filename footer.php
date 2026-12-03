@@ -16,46 +16,30 @@ $section_menu_footer_copyright = "footer-copyright";
 $menu_items_footer_copyright = \Theme_base\Base::wp_get_menu_array($section_menu_footer_copyright) ?? [];
 ?>
 
-<?php if (!is_home() && !is_front_page() && !is_search() && !is_cart() && !is_checkout() && !is_category() && !is_tag() && !is_author() && !is_post_type_archive('faq') && !is_page_template('page-templates/landing-page.php') && !(is_tax() && !(function_exists('is_product_taxonomy') && is_product_taxonomy())) && !is_single()) : ?>
-    <section aria-labelledby="section-recent-posts-title" class="section-recent-posts">
-        <div class="container">
-            <?php
-            $args = array(
-                'post_type' => 'post',
-                'post_status' => 'publish',
-                'post__not_in' => !empty($object->ID) ? [(int) $object->ID] : [],
-                'posts_per_page' => 3,
-                'orderby' => 'date',
-                'order' => 'DESC',
-            );
-            if (!empty($tax_query)) {
-                $args['tax_query'] = $tax_query;
-            }
-            $query = new WP_Query($args);
-            $items = $query->posts;
-
-            $section_recent_posts_title = get_field('section_recent_post_title', 'option') ?: null;
-            ?>
-            <?php if (!empty($items)) : ?>
-                <?php if (!empty($section_recent_posts_title)) : ?>
-                    <div class="section-header">
-                        <h2 id="section-recent-posts-title" class="section-title"><?= strip_tags($section_recent_posts_title, '<strong>'); ?></h2>
-                    </div>
-                <?php endif; ?>
-                <div class="posts-grid">
-                    <?php foreach ($items as $post) : setup_postdata($post); ?>
-                        <?php get_template_part('partials/article/post-preview', null, ['post' => $post]); ?>
-                    <?php endforeach;
-                    wp_reset_postdata(); ?>
-                </div>
-                <div class="button-wrapper">
-                    <div class="button-background-primary">
-                        <a href="<?= get_permalink(get_option('page_for_posts')); ?>" target="_self" class=" btn"><?= __('Découvrir nos conseils', 'theme_base'); ?>
-                        </a>
-                    </div>
-                </div>
-            <?php endif; ?>
-    </section>
+<?php if (!is_home() && !is_cart() && !is_checkout() && !is_category() && !is_tag() && !is_author() && !is_post_type_archive('faq') && !is_single()) : ?>
+    <?php
+    $object_id = ($object instanceof \WP_Post) ? (int) $object->ID : null;
+    $args = array(
+        'post_type' => 'post',
+        'post_status' => 'publish',
+        'post__not_in' => $object_id ? [$object_id] : [],
+        'posts_per_page' => 10,
+        'orderby' => 'date',
+        'order' => 'DESC',
+    );
+    $query = new WP_Query($args);
+    $section_posts = $object_id ? (get_field('section_posts', $object_id) ?: null) : null;
+    $items = !empty($section_posts['posts']) ? $section_posts['posts'] : $query->posts;
+    ?>
+    <?php if (!empty($items) && !empty($section_posts['title'])) : ?>
+        <?php get_template_part('partials/section/posts-slider', null, [
+            'posts' => $items,
+            'title' => $section_posts['title'] ?? '',
+            'description' => $section_posts['description'] ?? '',
+            'id' => 'section-recent-posts-slider',
+            'button' => true,
+        ]); ?>
+    <?php endif; ?>
 <?php endif; ?>
 
 <?php
@@ -66,7 +50,9 @@ if (!empty($section_faq) && $has_faq) {
     <section aria-labelledby="section-faq-title" class="section-faq">
         <div class="container">
             <div class="section-faq-header section-header">
-                <h2 id="section-faq-title" class="section-title"><?= strip_tags($section_faq['title'], '<strong>'); ?></h2>
+                <?php if (!empty($section_faq['title'])) : ?>
+                    <h2 id="section-faq-title" class="section-title"><?= strip_tags($section_faq['title'], '<strong>'); ?></h2>
+                <?php endif; ?>
                 <?php if (!empty($section_faq['text'])) : ?>
                     <div class="content-wysiwyg">
                         <?= wpautop($section_faq['text']); ?>
@@ -87,7 +73,7 @@ do_action('theme_faq_render');
 ?>
 
 
-<?php if (!(function_exists('is_checkout') && is_checkout()) && !(function_exists('is_account_page') && is_account_page())) :
+<?php if (!(function_exists('is_checkout') && is_checkout()) && !is_page_template('page-templates/special-request.php')) :
     $form_title = function_exists('get_field') ? get_field('form_title', 'option') : '';
     $form_image = function_exists('get_field') ? get_field('form_preview_image', 'option') : null;
     $form_image_url = is_array($form_image) ? ($form_image['url'] ?? '') : '';
@@ -219,6 +205,7 @@ if (!empty($section_event_gallery)) :
                         $phone_icon =  get_field('phone_icon', 'option') ?? [];
                         $mail_icon =  get_field('mail_icon', 'option') ?? [];
                         $instagram_icon =  get_field('instagram_icon', 'option') ?? [];
+                        $location_icon =  get_field('location_icon', 'option') ?? [];
                         ?>
                         <?php if (!empty($section_footer['contact'])) : ?>
                             <div class="footer-menu menu-contact">
@@ -259,6 +246,17 @@ if (!empty($section_event_gallery)) :
                                         <?php endif; ?>
                                         <a href="https://www.instagram.com/<?= $section_footer['contact']['instagram']; ?>"></a>
                                     </div>
+                                    <div class="item location">
+                                        <?php if (!empty($location_icon)) : ?>
+                                            <div class="svg-container">
+                                                <?= Base::inline_svg_from_attachment($location_icon) ?? Base::inline_svg('location.svg'); ?>
+                                            </div>
+                                        <?php endif; ?>
+                                        <?php if ($section_footer['contact']['adress']) : ?>
+                                            <span><?= $section_footer['contact']['adress']; ?></span>
+                                        <?php endif; ?>
+                                        <a href="https://www.google.com/maps/search/<?= $section_footer['contact']['map']; ?>"></a>
+                                    </div>
                                 </div>
                             </div>
                         <?php endif; ?>
@@ -292,7 +290,7 @@ if (!empty($section_event_gallery)) :
     <?php endif; ?>
 </footer>
 
-<div class="icon-container-secondary scroll-top-container">
+<div class="icon-container-secondary-lg scroll-top-container">
     <a href="#" id="scroll-top" class="scroll-top btn" title="<?= __('Scroll to top', 'theme_base'); ?>">
         <?= Base::inline_svg('arrow-up.svg'); ?>
     </a>

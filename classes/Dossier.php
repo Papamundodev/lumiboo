@@ -16,17 +16,6 @@ class Dossier
         'completed',
     ];
 
-    /**
-     * Build a per-booking dossier dictionary.
-     *
-     * Reads:
-     *  - delivery (shipping_mode, location) via Delivery::ofBooking()
-     *  - booking-level ACF (template, logo, text, prints/has_studio_option,
-     *    welcome/rear, locked_by_admin) via yith_booking_{id}
-     *
-     * The gamme is resolved through Gamme::ofBooking(). Bookings without a gamme
-     * (unmapped resource) are ignored — the caller receives null.
-     */
     public static function fromBooking(\YITH_WCBK_Booking $booking, \WC_Order $order): ?array
     {
         $booking_id = (int) $booking->get_id();
@@ -35,9 +24,10 @@ class Dossier
             return null;
         }
 
-        $gamme = Gamme::ofBooking($booking);
+        $product_id = (int) $booking->get_product_id();
+        $workflow   = Family::forProduct($product_id);
 
-        if ($gamme === null) {
+        if ($workflow === null) {
             return null;
         }
 
@@ -47,14 +37,15 @@ class Dossier
         $return = self::timestampToDate((int) $booking->get_to());
 
         $locked_by_admin = (bool) get_field('lumiboo_locked_by_admin', $bpid);
-        $delivery        = Delivery::ofBooking($booking, $order, $gamme);
+        $delivery        = Delivery::ofBooking($booking, $order);
 
         $data = [
             'id'                    => (string) $booking_id,
             'order'                 => $order,
             'order_id'              => (string) $order->get_id(),
             'reference'             => (string) $order->get_order_number(),
-            'gamme'                 => $gamme,
+            'product_id'            => $product_id,
+            'workflow'              => $workflow,
             'title'                 => (string) get_the_title($booking_id),
             'event_date'            => $event,
             'return_date'           => $return,
@@ -69,11 +60,11 @@ class Dossier
             'gallery_url'           => (string) (get_field('lumiboo_gallery_url', $bpid) ?: ''),
         ];
 
-        if ($gamme === Gamme::PREMIUM) {
+        if ($workflow === Family::PREMIUM) {
             $data['prints'] = (string) (get_field('lumiboo_prints', $bpid) ?: '');
         }
 
-        if ($gamme === Gamme::STUDIO) {
+        if ($workflow === Family::STUDIO) {
             $has_option = (bool) get_field('lumiboo_has_studio_option', $bpid);
             $data['has_studio_option'] = $has_option;
 

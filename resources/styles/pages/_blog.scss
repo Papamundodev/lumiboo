@@ -10,225 +10,31 @@ $post-img-height: 370px;
 $post-img-width-md: 250px;
 $post-img-height-md: 300px;
 
-.section-taxonomies,
-.section-blog-posts {
-  .tags-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: $spacer-sm;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
+.tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacer-sm;
+  list-style: none;
+  margin-block-end: $spacer-xxl;
 }
 
 .section-taxonomies {
-  background-color: $white-color;
+  background-color: $background-color;
   padding-block: $spacer-xxl 0;
   margin-block-end: 0;
 }
 
-.section-blog-posts {
-  background-color: $white-color;
-  padding-block: $spacer-xxl;
-  margin-block-end: 0;
-
-  .section-left-right-container {
-    position: relative;
-    display: block;
-    width: 100%;
-    padding: 0;
-    margin-inline: 0;
-    margin-block-end: $spacer-xxl;
-    background-color: transparent;
-    border-radius: 0;
-  }
-
-  .inner-container {
-    display: flex;
-    flex-direction: column-reverse;
-    align-items: center;
-    gap: 0;
-    max-width: none;
-    max-height: none;
-    margin-inline: 0;
-  }
-
-  .section-left-right-content {
-    width: 100%;
-    max-width: none;
-    padding: calc($spacer-xxl * 2) $spacer-xl $spacer-xl;
-    margin-block-start: calc($spacer-xxl * -1);
-    @include border-squircle(120px, $border-radius: $border-radius-xl);
-
-    .post-title {
-      @include heading-md;
-      font-weight: $font-weight-bold;
-      text-transform: uppercase;
-      margin-block-end: $spacer-sm;
-      a {
-        color: $default-color;
-        transition: color 0.3s ease-in-out;
-        &::after {
-          @include stretched-link;
-        }
-        &:hover {
-          color: $primary-color;
-        }
-      }
-    }
-
-    .tags-list {
-      position: relative;
-      z-index: 2;
-      margin-block-end: $spacer-md;
-    }
-
-    .content-wysiwyg {
-      max-width: 60ch;
-      color: $default-color;
-      text-align: start;
-      p {
-        @include text-default;
-      }
-    }
-  }
-
-  .img-container {
-    position: relative;
-    flex: 0 0 auto;
-    width: $post-img-width-md;
-    height: $post-img-height-md;
-    border-radius: $border-radius-pill;
-    overflow: hidden;
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-  }
-
-  .container-left .section-left-right-content {
-    background-color: $secondary-color;
-  }
-
-  .container-right {
-    .section-left-right-content {
-      background-color: $tertiary-shade-color;
-    }
-    .button-tag:not(:hover) {
-      background-color: $tertiary-color;
-    }
-  }
-
-  @media (width >= $breakpoint-md) {
-    .container-left .inner-container,
-    .container-right .inner-container {
-      flex-direction: row;
-      margin-inline: 0;
-    }
-
-    .container-right .inner-container {
-      flex-direction: row-reverse;
-    }
-
-    .section-left-right-content {
-      flex: 1 1 auto;
-      margin-block-start: 0;
-      padding-block: $spacer-xl;
-    }
-
-    .container-left .section-left-right-content {
-      padding-inline: $spacer-xxl calc($post-img-width-md - $spacer-xxl + $spacer-xl);
-      margin-inline-end: calc(($post-img-width-md - $spacer-xxl) * -1);
-    }
-
-    .container-right .section-left-right-content {
-      padding-inline: calc($post-img-width-md * 0.55 + $spacer-xl) $spacer-xxl;
-      margin-inline-start: calc($post-img-width-md * -0.55);
-    }
-  }
-
+#section-intro-reverse {
+  padding-block-end: 0;
   @media (width >= $breakpoint-xl) {
-    .img-container {
-      width: $post-img-width;
-      height: $post-img-height;
-    }
-
-    .container-left .section-left-right-content {
-      padding-inline: calc($spacer-big + $spacer-xl) calc($post-img-width - $spacer-xxl + $spacer-xl);
-      margin-inline-end: calc(($post-img-width - $spacer-xxl) * -1);
-    }
-
-    .container-right .section-left-right-content {
-      padding-inline: calc($post-img-width * 0.55 + $spacer-xl) $spacer-big;
-      margin-inline-start: calc($post-img-width * -0.55);
-    }
-
-    .section-left-right-content {
-      min-height: 275px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
+    padding-block-end: $spacer-xxl;
   }
-
-  .section-img.animation-moving {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-end: $spacer-xxl;
-    z-index: 0;
-  }
-
-  .section-left-right-container:nth-of-type(4n) .section-img.animation-moving {
-    inset-inline-start: 0;
-    inset-inline-end: auto;
-  }
-
-  .pagination {
-    margin-block: $spacer-xxl 0;
-    gap: $spacer-sm;
-
-    .page-item:has(.img-container) {
-      width: auto;
-      height: auto;
-      &:hover {
-        background-color: transparent;
-      }
-      .page-link {
-        width: $icon-lg;
-        height: $icon-lg;
-        padding: $spacer-sm;
-        border: 1.5px solid $button-slider-border-color;
-        border-radius: $border-radius-circle;
-        background-color: $button-slider-background-color;
-        transition: background-color 0.3s ease-in-out;
-        &:hover {
-          background-color: $tertiary-shade-color;
-        }
-      }
-      .img-container {
-        margin-block-end: 0;
-        svg path {
-          fill: $button-slider-svg-color;
-        }
-      }
-    }
-
-    .page-item.active .page-link {
-      color: $primary-color;
-    }
-  }
-}
-
-.section-intro-reverse {
   #section-intro-title {
-    margin-block-end: $spacer-md;
+    margin-block-end: $spacer-xl;
   }
 
   .section-intro-actions {
-    margin-block-end: $spacer-lg;
+    margin-block-end: $spacer-xl;
   }
 
   .section-intro-meta {
@@ -281,6 +87,7 @@ $post-img-height-md: 300px;
 .section-posts-slider {
   @include slider-items(1);
   @include slider-nav($primary-color, $secondary-color);
+  padding-block: 0;
 
   @media (width >= $breakpoint-lg) {
     @include slider-items(2);
@@ -295,17 +102,95 @@ $post-img-height-md: 300px;
     justify-content: center;
   }
 
-  .post-preview {
-    display: flex;
-    flex-direction: column;
-    gap: $spacer-md;
-    width: 100%;
-    .img-container {
-      width: 100%;
-    }
-  }
-
   .wrapper-button-container {
     @include slider-buttons;
+  }
+}
+
+.post-preview {
+  display: flex;
+  flex-direction: column;
+  gap: $spacer-md;
+  height: 100%;
+  width: 100%;
+  max-width: 450px;
+  overflow: hidden;
+  position: relative;
+  background-color: $white-color;
+  padding-block-end: $spacer-xl;
+  transition:
+    background-color 0.4s ease-in-out,
+    box-shadow 0.4s ease-in-out;
+  box-shadow: $box-shadow-default;
+  @include border-squircle(60px, $border-radius: $border-radius-square);
+  &:hover {
+    background-color: $secondary-color;
+    transition: background-color 0.4s ease-in-out;
+  }
+  &:active {
+    box-shadow: $box-shadow-active;
+    transition: box-shadow 0.4s ease-in-out;
+  }
+  .img-container {
+    width: 100%;
+  }
+  .tags-list {
+    display: flex;
+    flex-direction: row;
+    gap: $spacer-sm;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding-inline: $spacer-xl;
+    margin-block-end: $spacer-md;
+    position: relative;
+    z-index: 100;
+  }
+  .post-preview-title {
+    @include heading-md;
+    color: $primary-color;
+    text-transform: uppercase;
+    font-weight: $font-weight-bold;
+    text-align: center;
+    padding-inline: $spacer-xl;
+    margin-block-end: $spacer-md;
+  }
+  .content-wysiwyg {
+    color: $default-color;
+    text-align: start;
+    padding-inline: $spacer-xl;
+  }
+  & > a {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+  .img-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    img {
+      aspect-ratio: 1;
+      width: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+.section-blog-posts-faqs {
+  .post-preview {
+    padding: $spacer-xl;
+    .post-preview-title {
+      text-align: center;
+    }
+    .content-wysiwyg {
+      text-align: center;
+    }
   }
 }

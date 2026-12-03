@@ -68,7 +68,7 @@ $add_to_cart_classes = implode( ' ', array_filter( $add_to_cart_classes ) );
 	 */
 	do_action( 'yith_wcbk_booking_form_meta', $product );
 
-	// 1. Date de l'événement + devis button (Woocommerce::renderQuoteButton)
+	// 1. Date de l'événement
 	/**
 	 * DO_ACTION: yith_wcbk_booking_form_content
 	 * Used to output the booking form content and fields.
@@ -122,6 +122,7 @@ $add_to_cart_classes = implode( ' ', array_filter( $add_to_cart_classes ) );
 	</div>
 
 	<?php
+	// Devis note + button (Woocommerce::renderQuoteButton)
 	/**
 	 * DO_ACTION: yith_wcbk_booking_after_add_to_cart_button
 	 * Hook to output something after the add-to-cart button in the booking form.

@@ -174,11 +174,15 @@ class Account
 
     public static function isAccountPage($should_render = false): bool
     {
-        return function_exists('is_account_page') && is_account_page();
+        return function_exists('is_account_page') && is_account_page() && is_user_logged_in();
     }
 
     public static function renderHero(): void
     {
+        if (! is_user_logged_in()) {
+            return;
+        }
+
         get_template_part('partials/account/hero', null, [
             'counters' => self::counters(),
             'review'   => function_exists('get_field') ? get_field('lumiboo_account_google_review', 'option') : null,
@@ -211,11 +215,17 @@ class Account
         return ['done' => $done, 'pending' => $pending];
     }
 
-    // The order page is reached from the reservation cards, and « Commandes » is hidden.
+    // The order page is reached from the reservation cards: keep « Mon espace Lumiboo » active instead of « Mes réservations ».
     public static function activateDashboardOnOrder(array $classes, string $endpoint): array
     {
-        if ($endpoint === 'dashboard' && is_wc_endpoint_url('view-order') && ! in_array('is-active', $classes, true)) {
+        if (! is_wc_endpoint_url('view-order')) {
+            return $classes;
+        }
+
+        if ($endpoint === 'dashboard' && ! in_array('is-active', $classes, true)) {
             $classes[] = 'is-active';
+        } elseif ($endpoint === 'orders') {
+            $classes = array_values(array_diff($classes, ['is-active']));
         }
 
         return $classes;
@@ -318,6 +328,7 @@ class Account
     {
         $labels = [
             'dashboard'    => self::text('menu_dashboard', 'Mon espace Lumiboo'),
+            'orders'       => self::text('menu_orders', 'Mes réservations'),
             'edit-account' => self::text('menu_edit_account', 'Informations personnelles'),
             'edit-address' => self::text('menu_edit_address', 'Adresses'),
         ];
@@ -331,16 +342,15 @@ class Account
         return $items;
     }
 
-    // « LUMIBOO Premium – Lite »: ACF prefix + Gamme term name + WAPO formula label.
     public static function bookingTitle(array $dossier): string
     {
-        $gamme = (string) ($dossier['gamme'] ?? '');
-        $term  = $gamme !== '' ? get_term_by('slug', $gamme, Gamme::TAXONOMY) : null;
-        $name  = $term instanceof \WP_Term ? $term->name : ucfirst($gamme);
+        $product_id = (int) ($dossier['product_id'] ?? 0);
+        $product    = $product_id > 0 ? wc_get_product($product_id) : null;
+        $title      = $product instanceof \WC_Product
+            ? trim($product->get_name())
+            : trim((string) ($dossier['title'] ?? ''));
 
-        $title = trim(self::text('title_prefix', 'LUMIBOO') . ' ' . $name);
-
-        if ($gamme === Gamme::PREMIUM) {
+        if ((string) ($dossier['workflow'] ?? '') === Family::PREMIUM) {
             $prints    = $dossier['prints'] ?? null;
             $marketing = Impressions::marketingLabel(is_string($prints) && $prints !== '' ? $prints : null);
 

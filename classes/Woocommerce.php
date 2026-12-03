@@ -5,9 +5,13 @@ namespace Theme_base;
 class Woocommerce
 {
 
+    private const PRODUCT_COLORS_OPTION = 'lumiboo_product_colors';
+
     private static array $product_attributes = [];
 
     private static array $checkout_fields = [];
+
+    private static ?array $product_colors = null;
 
     public function loadWooCommerceStylesOnlyWhenNeeded(): void
     {
@@ -366,7 +370,7 @@ class Woocommerce
         add_action('woocommerce_single_product_summary', [self::class, 'renderBookingIntro'], 6);
         add_action('yith_wapo_after_addons', [self::class, 'renderOptionsDescription']);
         add_action('yith_wapo_after_addons', [self::class, 'renderIncludedText'], 20);
-        add_action('yith_wcbk_booking_form_content', [self::class, 'renderQuoteButton'], 20);
+        add_action('yith_wcbk_booking_after_add_to_cart_button', [self::class, 'renderQuoteButton']);
         add_filter('yith_wcbk_printer_print_field_args', [self::class, 'addDatePlaceholder']);
         add_filter('yith_wapo_option_1_0_price_html', [self::class, 'renderBasePriceBadge']);
     }
@@ -394,24 +398,42 @@ class Woocommerce
         return $args;
     }
 
-    public static function renderQuoteButton($product): void
+    public static function renderQuoteButton($product = null): void
     {
-        if (! function_exists('get_field') || ! $product instanceof \WC_Product) {
+        if (! function_exists('get_field')) {
+            return;
+        }
+
+        if (! $product instanceof \WC_Product) {
+            global $product;
+        }
+
+        if (! $product instanceof \WC_Product) {
             return;
         }
 
         $button_devis = get_field('button_devis', $product->get_id()) ?? [];
         $quote_note   = get_field('quote_note', $product->get_id());
-        ?>
-        <?php if (!empty($button_devis['url'])) : ?>
-            <div class="button-background-primary lumiboo-quote-btn">
-                <a href="<?= esc_url($button_devis['url']); ?>" class="btn" <?= !empty($button_devis['target']) ? 'target="' . esc_attr($button_devis['target']) . '"' : ''; ?>><?= esc_html($button_devis['title']); ?></a>
-            </div>
-        <?php endif; ?>
-        <?php if (!empty($quote_note)) : ?>
-            <div class="lumiboo-quote-note"><?= wp_kses_post($quote_note); ?></div>
-        <?php endif; ?>
-        <?php
+
+        if (empty($button_devis['url']) && empty($quote_note)) {
+            return;
+        }
+
+        $button_class = 'button-background-secondary';
+?>
+        <div class="lumiboo-quote">
+            <?php if (!empty($quote_note)) : ?>
+                <div class="lumiboo-quote-note">
+                    <p><?= wpautop(wp_kses_post($quote_note)); ?></p>
+                </div>
+            <?php endif; ?>
+            <?php if (!empty($button_devis['url'])) : ?>
+                <div class="<?= esc_attr($button_class); ?> lumiboo-quote-btn">
+                    <a href="<?= esc_url($button_devis['url']); ?>" class="btn" <?= !empty($button_devis['target']) ? 'target="' . esc_attr($button_devis['target']) . '"' : ''; ?>><?= esc_html($button_devis['title']); ?></a>
+                </div>
+            <?php endif; ?>
+        </div>
+<?php
     }
 
     public static function renderBookingIntro(): void
@@ -479,5 +501,156 @@ class Woocommerce
                 ],
             ],
         ]);
+    }
+
+    public function registerProductColors(): void
+    {
+        add_action('wp_enqueue_scripts', [self::class, 'enqueueProductColors'], 20);
+        add_filter('woocommerce_post_class', [self::class, 'addProductColorPostClass'], 10, 2);
+
+        // Invalidate cached color map whenever a product or its ACF fields change.
+        add_action('acf/save_post', [self::class, 'invalidateProductColorsCache'], 20);
+        add_action('save_post_product', [self::class, 'invalidateProductColorsCache'], 20);
+        add_action('woocommerce_update_product', [self::class, 'invalidateProductColorsCache'], 20);
+        add_action('trashed_post', [self::class, 'invalidateProductColorsCache']);
+        add_action('untrashed_post', [self::class, 'invalidateProductColorsCache']);
+        add_action('before_delete_post', [self::class, 'invalidateProductColorsCache']);
+    }
+
+    /**
+     * @return array<string, string> Map of sanitized product slug => validated hex color.
+     */
+    public static function getProductColors(): array
+    {
+        if (self::$product_colors !== null) {
+            return self::$product_colors;
+        }
+
+        $cached = get_option(self::PRODUCT_COLORS_OPTION, null);
+        if (is_array($cached)) {
+            self::$product_colors = $cached;
+            return self::$product_colors;
+        }
+
+        $products = get_posts([
+            'post_type'              => 'product',
+            'post_status'            => 'publish',
+            'posts_per_page'         => -1,
+            'orderby'                => ['menu_order' => 'ASC', 'ID' => 'ASC'],
+            'no_found_rows'          => true,
+            'update_post_term_cache' => false,
+            'update_post_meta_cache' => true,
+            'meta_query'             => [
+                [
+                    'key'     => 'product_color',
+                    'value'   => '',
+                    'compare' => '!=',
+                ],
+            ],
+        ]);
+
+        $colors = [];
+
+        foreach ($products as $post) {
+            if (! $post instanceof \WP_Post) {
+                continue;
+            }
+
+            $slug  = sanitize_key((string) $post->post_name);
+            $color = sanitize_hex_color((string) get_post_meta($post->ID, 'product_color', true));
+
+            if ($slug === '' || ! $color) {
+                continue;
+            }
+
+            $colors[$slug] = $color;
+        }
+
+        update_option(self::PRODUCT_COLORS_OPTION, $colors, true);
+        self::$product_colors = $colors;
+
+        return self::$product_colors;
+    }
+
+    public static function enqueueProductColors(): void
+    {
+        $colors = self::getProductColors();
+        if ($colors === []) {
+            return;
+        }
+
+        $vite   = Vite::instance();
+        $handle = $vite ? $vite->mainHandle() : '';
+
+        if ($handle === '' || ! wp_style_is($handle, 'enqueued')) {
+            return;
+        }
+
+        $root_vars = [];
+        $scopes    = [];
+
+        foreach ($colors as $slug => $color) {
+            $var         = '--product-' . $slug . '-color';
+            $root_vars[] = $var . ':' . $color . ';';
+            $scopes[]    = '.product-color--' . $slug . '{--product-color:var(' . $var . ');}';
+        }
+
+        $css = ':root{' . implode('', $root_vars) . '}' . implode('', $scopes);
+
+        wp_add_inline_style($handle, $css);
+    }
+
+    public static function productColorClass($product): string
+    {
+        $slug = '';
+
+        if ($product instanceof \WC_Product) {
+            $slug = $product->get_slug();
+        } elseif ($product instanceof \WP_Post) {
+            $slug = $product->post_name;
+        } elseif (is_int($product) && $product > 0) {
+            $slug = (string) get_post_field('post_name', $product);
+        }
+
+        $slug = sanitize_key($slug);
+        if ($slug === '') {
+            return '';
+        }
+
+        $colors = self::getProductColors();
+        if (! isset($colors[$slug])) {
+            return '';
+        }
+
+        return 'product-color--' . $slug;
+    }
+
+    public static function addProductColorPostClass(array $classes, $product): array
+    {
+        $color_class = self::productColorClass($product);
+        if ($color_class !== '') {
+            $classes[] = $color_class;
+        }
+
+        return $classes;
+    }
+
+    public static function invalidateProductColorsCache($post_id = 0): void
+    {
+        if (! is_numeric($post_id)) {
+            return;
+        }
+
+        $id = (int) $post_id;
+        if ($id <= 0 || wp_is_post_revision($id) || wp_is_post_autosave($id)) {
+            return;
+        }
+
+        if (get_post_type($id) !== 'product') {
+            return;
+        }
+
+        delete_option(self::PRODUCT_COLORS_OPTION);
+        self::$product_colors = null;
     }
 }

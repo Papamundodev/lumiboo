@@ -27,7 +27,7 @@ $section = $args['section_image_left_builder'] ?? [];
                     </div>
                 <?php endif; ?>
             </div>
-            <?php if (!empty($section['image']['url'])) : ?>
+            <?php if (!empty($section['image_left']['url']) || !empty($section['image_right']['url'])) : ?>
                 <div class="section-image-builder-image">
                     <div class="section-img animation-moving">
                         <div class="flying-img-container-primary">
@@ -40,9 +40,16 @@ $section = $args['section_image_left_builder'] ?? [];
                             <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
                         </div>
                     </div>
-                    <div class="img-container">
-                        <img src="<?= esc_url($section['image']['url']); ?>" alt="<?= esc_attr($section['image']['alt']); ?>" loading="lazy">
-                    </div>
+                    <?php if (!empty($section['image_left']['url'])) : ?>
+                        <div class="img-container image-left">
+                            <img src="<?= $section['image_left']['url']; ?>" alt="<?= $section['image_left']['alt']; ?>">
+                        </div>
+                    <?php endif; ?>
+                    <?php if (!empty($section['image_right']['url'])) : ?>
+                        <div class="img-container image-right">
+                            <img src="<?= $section['image_right']['url']; ?>" alt="<?= $section['image_right']['alt']; ?>">
+                        </div>
+                    <?php endif; ?>
                 </div>
             <?php endif; ?>
         </div>

@@ -15,10 +15,8 @@ $section_reviews = $args['section_reviews'] ?? [];
                     </div>
                 <?php endif; ?>
             </div>
-            <?php if (is_active_sidebar('trustindex_slider')) : ?>
-                <div id="trustindex_slider">
-                    <?php dynamic_sidebar('trustindex_slider'); ?>
-                </div>
+            <?php if ($section_reviews['shortcode']) : ?>
+                <?= do_shortcode($section_reviews['shortcode']); ?>
             <?php endif; ?>
         </div>
     </section>

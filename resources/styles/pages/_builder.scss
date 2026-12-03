@@ -63,9 +63,10 @@
     .content-wysiwyg {
       color: $default-color;
       text-align: start;
+      max-width: 70ch;
 
       p {
-        @include text-sm;
+        @include text-default;
         padding-block-end: 0;
       }
     }
@@ -73,52 +74,5 @@
 
   .button-wrapper {
     margin-block: $spacer-xl 0;
-  }
-}
-
-.section-product-gallery {
-  padding-block: $spacer-big;
-  overflow: hidden;
-
-  .product-gallery {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: $spacer-lg;
-    padding-inline: $spacer-lg;
-
-    .img-container {
-      flex: 0 1 240px;
-      overflow: hidden;
-      border-radius: $border-radius-pill;
-      height: 320px;
-
-      &:nth-child(odd) {
-        height: 400px;
-      }
-
-      &:nth-child(3) {
-        height: 460px;
-      }
-
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      @media (width < $breakpoint-md) {
-        &:nth-child(n + 4) {
-          display: none;
-        }
-      }
-    }
-
-    .section-img {
-      position: absolute;
-      inset-block-start: 0;
-      inset-inline-end: 10%;
-    }
   }
 }

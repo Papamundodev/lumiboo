@@ -10,7 +10,7 @@ if (! is_array($products) || count($products) === 0) {
 }
 ?>
 
-<section aria-labelledby="section-products-title" id="section-products-front-page" class="section-products section-products-featured container ">
+<section aria-labelledby="section-products-title" id="section-products-front-page" class="section-products section-products-featured">
     <div class="section-header">
         <?php if ($title) : ?>
             <h2 id="section-products-title" class="section-title"><?= strip_tags($title, '<strong>'); ?></h2>
@@ -22,12 +22,23 @@ if (! is_array($products) || count($products) === 0) {
         <?php endif; ?>
     </div>
     <div class="products-featured-container">
-        <?php foreach ($products as $post) : ?>
-            <?php $p = wc_get_product($post->ID); ?>
+        <?php foreach ($products as $product_post) : ?>
+            <?php $p = wc_get_product($product_post->ID); ?>
             <?php if (! ($p instanceof \WC_Product)) {
                 continue;
             } ?>
             <?php get_template_part('partials/woocommerce/products/product-preview-featured', null, ['product' => $p]); ?>
         <?php endforeach; ?>
+    </div>
+    <div class="section-img animation-moving">
+        <div class="flying-img-container-primary">
+            <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+        </div>
+        <div class="flying-img-container-secondary">
+            <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+        </div>
+        <div class="flying-img-container-tertiary">
+            <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+        </div>
     </div>
 </section>

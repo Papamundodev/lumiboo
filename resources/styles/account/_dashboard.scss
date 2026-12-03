@@ -23,8 +23,8 @@
     }
 
     .account-order-title {
-      @include text-sm;
-      color: $gray-color;
+      @include text-md;
+      color: $primary-color;
       text-transform: uppercase;
     }
 
@@ -41,17 +41,45 @@
     }
   }
 
+  .account-orders-container {
+    display: flex;
+    flex-direction: column;
+    gap: $spacer-xl;
+    @media (width >= $breakpoint-xl) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(300px, 1fr));
+      gap: $spacer-xl;
+    }
+    .account-order {
+      height: 100%;
+    }
+  }
+
+  .account-cards {
+    height: 100%;
+  }
+
+  .account-order-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: $spacer-md;
+  }
+
   .account-card {
     display: flex;
     flex-direction: column;
     gap: $spacer-lg;
-    padding: $spacer-xl;
     background-color: $secondary-color;
     color: $default-color;
-    @include border-squircle(80px, $border-radius-square);
-
-    @media (width >= $breakpoint-md) {
-      padding: $spacer-xxl;
+    box-shadow: $box-shadow-default;
+    width: 100%;
+    flex: 1;
+    height: 100%;
+    padding: $spacer-xl;
+    @include border-squircle(40px, $border-radius-square);
+    .button-container {
+      margin-block-end: $spacer-xl;
     }
 
     &.account-card--past {
@@ -63,6 +91,7 @@
       font-weight: $font-weight-bold;
       text-transform: uppercase;
       color: $primary-color;
+      margin: 0;
     }
 
     .account-card-meta {
@@ -73,7 +102,7 @@
 
       .account-card-row {
         display: flex;
-        flex-wrap: wrap;
+        flex-direction: column;
         gap: $spacer-xs;
       }
 
@@ -92,46 +121,269 @@
       }
     }
 
-    .account-progress-steps {
-      grid-auto-flow: row;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: $spacer-md $spacer-sm;
+    .account-progress {
+      margin-block-start: auto;
+    }
 
-      @media (width >= $breakpoint-md) {
-        grid-auto-flow: column;
-        grid-template-columns: none;
-      }
+    .account-progress-steps {
+      --s: var(--stepper-size, 40px);
+      --c: var(--stepper-color, #{$primary-color});
+      --dur: var(--stepper-duration, 0.9s);
+      --c-muted: color-mix(in srgb, var(--c) 26%, transparent);
+      --d: calc(var(--s) * 0.6);
+      --b: calc(var(--s) / 16);
+      --line-h: calc(var(--s) * 0.48);
+      --line-gap: calc(var(--s) / 10);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
     }
 
     .account-progress-step {
-      gap: $spacer-sm;
+      --step-delay: calc(var(--i, 0) * var(--dur));
+      display: grid;
+      grid-template-columns: var(--d) minmax(0, 1fr);
+      column-gap: $spacer-sm;
+      align-items: center;
     }
 
-    .account-progress-bar {
-      height: 10px;
-      border-radius: $border-radius-pill;
-      background-color: $white-color;
-      opacity: 1;
+    .account-progress-indicator {
+      position: relative;
+      grid-column: 1;
+      grid-row: 1;
+      display: grid;
+      place-items: center;
+      width: var(--d);
+      height: var(--d);
+      border-radius: $border-radius-circle;
+      box-shadow: inset 0 0 0 var(--b) var(--c-muted);
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: $border-radius-circle;
+        opacity: 0;
+      }
+
+      &::before {
+        box-shadow: inset 0 0 0 var(--b) var(--c);
+        background: radial-gradient(circle, var(--c) 0 26%, transparent 29%);
+      }
+
+      &::after {
+        background-color: var(--c);
+      }
     }
 
-    .account-progress-step.is-done .account-progress-bar {
-      background-color: $primary-color;
+    .account-progress-check {
+      position: relative;
+      z-index: 1;
+      box-sizing: content-box;
+      width: calc(var(--d) * 0.2);
+      height: calc(var(--d) * 0.4);
+      margin-top: calc(var(--d) * -0.08);
+      border: solid $white-color;
+      border-width: 0 var(--b) var(--b) 0;
+      transform: rotate(45deg);
+      opacity: 0;
+    }
+
+    .account-progress-line {
+      position: relative;
+      grid-column: 1;
+      grid-row: 2;
+      justify-self: center;
+      width: var(--b);
+      height: var(--line-h);
+      margin-block: var(--line-gap);
+      border-radius: var(--s);
+      background-color: var(--c-muted);
+      overflow: hidden;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: var(--c);
+        transform-origin: top;
+        transform: scaleY(0);
+      }
     }
 
     .account-progress-label {
-      @include text-xs;
-      font-weight: $font-weight-semibold;
+      grid-column: 2;
+      grid-row: 1;
+      @include text-sm;
+      font-weight: $font-weight-regular;
+      color: color-mix(in srgb, $default-color 68%, transparent);
+    }
+
+    .account-progress-step.is-done {
+      .account-progress-indicator::after {
+        opacity: 1;
+      }
+
+      .account-progress-check {
+        opacity: 1;
+      }
+
+      .account-progress-label {
+        color: $default-color;
+        font-weight: $font-weight-semibold;
+      }
+    }
+
+    .account-progress-step.is-line-done .account-progress-line::before {
+      transform: scaleY(1);
+    }
+
+    // Viewport-triggered progression: start empty until card enters the viewport.
+    .account-progress.is-animated {
+      .account-progress-step.is-done {
+        .account-progress-indicator::before,
+        .account-progress-indicator::after,
+        .account-progress-check {
+          opacity: 0;
+        }
+
+        .account-progress-label {
+          color: color-mix(in srgb, $default-color 68%, transparent);
+        }
+      }
+
+      .account-progress-step.is-line-done .account-progress-line::before {
+        transform: scaleY(0);
+      }
+
+      &.is-in-view {
+        .account-progress-step.is-done {
+          .account-progress-indicator {
+            animation: account-stepper-pop calc(var(--dur) * 0.86)
+              cubic-bezier(0.65, 0, 0.35, 1)
+              calc(var(--step-delay) + var(--dur) * 0.35) both;
+
+            &::before {
+              animation: account-stepper-reveal calc(var(--dur) * 0.46) ease-out
+                var(--step-delay) both;
+            }
+
+            &::after {
+              animation: account-stepper-reveal calc(var(--dur) * 0.46)
+                cubic-bezier(0.65, 0, 0.35, 1)
+                calc(var(--step-delay) + var(--dur) * 0.35) both;
+            }
+          }
+
+          .account-progress-check {
+            animation: account-stepper-reveal calc(var(--dur) * 0.46)
+              cubic-bezier(0.65, 0, 0.35, 1)
+              calc(var(--step-delay) + var(--dur) * 0.35) both;
+          }
+
+          .account-progress-label {
+            animation: account-stepper-label calc(var(--dur) * 0.46) ease-out
+              calc(var(--step-delay) + var(--dur) * 0.35) both;
+          }
+        }
+
+        .account-progress-step.is-line-done .account-progress-line::before {
+          animation: account-stepper-line calc(var(--dur) * 0.54)
+            cubic-bezier(0.65, 0, 0.35, 1)
+            calc(var(--step-delay) + var(--dur) * 0.54) both;
+        }
+      }
     }
 
     .account-card-note {
       @include text-xs;
       color: $primary-color;
+      max-width: 30ch;
+      min-height: 3em;
     }
 
     .account-card-link {
       @include text-sm;
       text-decoration: underline;
       text-underline-offset: 3px;
+    }
+  }
+}
+
+@keyframes account-stepper-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.22);
+  }
+  68% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes account-stepper-reveal {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes account-stepper-line {
+  0% {
+    transform: scaleY(0);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes account-stepper-label {
+  0% {
+    color: color-mix(in srgb, $default-color 68%, transparent);
+  }
+  100% {
+    color: $default-color;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .woocommerce-account .account-card .account-progress.is-animated {
+    .account-progress-step.is-done {
+      .account-progress-indicator {
+        animation: none;
+
+        &::before {
+          animation: none;
+          opacity: 0;
+        }
+
+        &::after {
+          animation: none;
+          opacity: 1;
+        }
+      }
+
+      .account-progress-check {
+        animation: none;
+        opacity: 1;
+      }
+
+      .account-progress-label {
+        animation: none;
+        color: $default-color;
+      }
+    }
+
+    .account-progress-step.is-line-done .account-progress-line::before {
+      animation: none;
+      transform: scaleY(1);
     }
   }
 }

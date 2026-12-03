@@ -26,11 +26,11 @@ $theme_template_name = basename(__FILE__, ".php");
                                 <a href="<?= $section_hero['button']['url']; ?>" class="btn" <?= !empty($section_hero['button']['target']) ? 'target="' . $section_hero['button']['target'] . '"' : ''; ?>><?= $section_hero['button']['title']; ?></a>
                             </div>
                         <?php endif; ?>
-                        <?php if (is_active_sidebar('trustindex')) : ?>
-                            <div id="trustindex">
-                                <?php dynamic_sidebar('trustindex'); ?>
-                            </div>
-                        <?php endif; ?>
+                        <div class="trustindex">
+                            <?php if (!empty($section_hero['shortcode'])) : ?>
+                                <?= do_shortcode($section_hero['shortcode']); ?>
+                            <?php endif; ?>
+                        </div>
                     </div>
                     <?php if (!empty($section_hero['items'])) : ?>
                         <div>
@@ -70,13 +70,7 @@ $theme_template_name = basename(__FILE__, ".php");
     <?php endif; ?>
 
 
-    <?php
-    /**
-     * La section "banner" (logos partenaires) est fournie par le mu-plugin `banner`.
-     * Sans cet appel, elle serait rendue automatiquement dans wp_footer().
-     */
-    do_action('theme_banner_render');
-    ?>
+    <?php get_template_part('partials/section/banner', null, ['section_banner' => get_field('section_banner', $object->ID) ?: []]); ?>
 
     <?php
     $section_values = get_field('section_values', $object->ID) ?? [];
@@ -256,20 +250,19 @@ $theme_template_name = basename(__FILE__, ".php");
                         </div>
                     <?php endif; ?>
                 </div>
-                <?php if (is_active_sidebar('trustindex_slider')) : ?>
-                    <div id="trustindex_slider">
-                        <?php dynamic_sidebar('trustindex_slider'); ?>
+                <?php if (!empty($section_reviews['shortcode'])) : ?>
+                    <div class="trustindex">
+                        <?= do_shortcode($section_reviews['shortcode']); ?>
                     </div>
                 <?php endif; ?>
             </div>
         </section>
     <?php endif; ?>
 
-    <?php get_template_part('partials/section/posts-slider', null, [
-        'posts' => get_posts(['post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 10]),
-        'title' => get_field('section_recent_post_title', 'option') ?: '',
-        'id' => 'section-recent-posts-slider',
-        'button' => true,
-    ]); ?>
 </main>
+
+
+
+
+
 <?php get_footer(); ?>

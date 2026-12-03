@@ -1,6 +1,7 @@
 @use "../design-tokens/colors" as *;
 @use "../design-tokens/tokens" as *;
 @use "../utilities/spacer" as *;
+@use "../mixins" as *;
 
 header {
   .nav-link {
@@ -28,4 +29,31 @@ header {
   justify-content: flex-end;
   align-items: center;
   gap: $spacer-sm;
+}
+
+.navmenu-mobile {
+  .nav-item {
+    width: 100%;
+  }
+  .sub-nav-item {
+    background-color: $background-color;
+    width: 100%;
+    padding-block: $spacer-md;
+    border-bottom: 1px solid $default-color;
+    text-transform: uppercase;
+    color: $primary-color;
+    @include text-md;
+    margin-block-end: $spacer-md;
+    box-shadow:
+      inset 0 -2px 0 $primary-color,
+      0 1px 2px $primary-color,
+      0 5px 12px -3px color-mix(in srgb, $primary-color 60%, transparent);
+    &:active {
+      translate: 0 1px;
+      box-shadow: inset 0 2px 4px $primary-color;
+    }
+    .nav-link {
+      width: 100%;
+    }
+  }
 }

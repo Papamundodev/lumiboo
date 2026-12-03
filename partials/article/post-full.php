@@ -5,7 +5,7 @@ global $post;
 $content = apply_filters('the_content', get_the_content());
 $tags = get_the_terms(get_the_ID(), 'post_tag');
 $tags = (! $tags || is_wp_error($tags)) ? [] : $tags;
-$meta = get_the_author_meta('display_name', (int) $post->post_author);
+$meta = get_the_author_meta('display_name', (int) $post->post_author) . ' , ' . get_the_date('d.m.Y');
 
 $section_intro = get_field('section_intro', get_the_ID()) ?: [];
 $featured_image_id = get_post_thumbnail_id();
@@ -21,11 +21,9 @@ if (empty($section_intro['image']) && $featured_image_id) {
 
 <?php get_template_part('partials/section/intro', null, ['section_intro' => $section_intro, 'reverse' => true, 'meta' => $meta]); ?>
 
-<section class="section-taxonomies section-post-meta" aria-label="<?= esc_attr__('Informations de l\'article', 'theme_base'); ?>">
+
+<section aria-label="<?= esc_attr__('Contenu de l\'article', 'theme_base'); ?>" class="section-post-content">
     <div class="container">
-        <time class="post-date" datetime="<?= esc_attr(get_the_date('c')); ?>">
-            <?= sprintf(__('Publié le %s', 'theme_base'), get_the_date('d.m.Y')); ?>
-        </time>
         <?php if (!empty($tags)) : ?>
             <ul class="tags-list">
                 <?php foreach ($tags as $term) : ?>
@@ -35,18 +33,13 @@ if (empty($section_intro['image']) && $featured_image_id) {
                 <?php endforeach; ?>
             </ul>
         <?php endif; ?>
-    </div>
-</section>
-
-<section aria-label="<?= esc_attr__('Contenu de l\'article', 'theme_base'); ?>" class="section-post-content">
-    <div class="container">
         <div class="content-wysiwyg">
             <?= $content; ?>
         </div>
     </div>
 </section>
 
-<?php get_template_part('partials/article/author-card', null, ['author_id' => (int) $post->post_author]); ?>
+
 
 <?php
 $related_posts = [];

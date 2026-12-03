@@ -3,20 +3,25 @@
 
 @use "utilities/spacer" as *;
 @use "utilities/container" as *;
+@use "design-tokens/tokens" as *;
+@use "design-tokens/fonts" as *;
+@use "design-tokens/colors" as *;
 @use "account/hero" as *;
 @use "account/navigation" as *;
 @use "account/dashboard" as *;
 @use "account/forms" as *;
 @use "account/personalisation" as *;
+@use "mixins" as *;
 
 .woocommerce-account .woocommerce-MyAccount-navigation,
 .woocommerce-account .woocommerce-MyAccount-content {
   float: none;
   width: auto;
+  @include container;
 }
 
 // Undo the contact-form rules of atoms/_form-inputs.scss so WooCommerce forms keep their native layout.
-.woocommerce-account form:not(.account-perso-form),
+
 .woocommerce-account form .form-row {
   display: block;
 }
@@ -38,12 +43,15 @@
 
 .woocommerce-MyAccount-navigation ul {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: $spacer-md;
+  flex-direction: column;
   list-style: none;
+  gap: $spacer-md;
   margin: 0 0 $spacer-xl;
   padding: 0;
+  @media (width >= $breakpoint-md) {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
 }
 
 .account-orders,
@@ -63,20 +71,48 @@
   padding: 0;
 }
 
+.account-order-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.account-card-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacer-lg;
+  flex: 1;
+  height: 100%;
+}
+
+.account-order-multiple {
+  grid-column: 1 / 4;
+  .account-order-container {
+    gap: $spacer-md;
+    @media (width >= $breakpoint-xl) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(300px, 1fr));
+      gap: $spacer-md;
+    }
+  }
+}
+
 .account-progress-steps {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  gap: $spacer-sm;
+  display: flex;
+  flex-direction: column;
   list-style: none;
   margin: 0;
   padding: 0;
+  max-width: 60ch;
 }
 
 .account-progress-step {
-  display: flex;
-  flex-direction: column;
-  gap: $spacer-xs;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--d, 24px) minmax(0, 1fr);
+  column-gap: $spacer-sm;
+  align-items: center;
   min-inline-size: 0;
 }
 
@@ -97,17 +133,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: $spacer-md;
-}
-
-.account-progress-bar {
-  display: block;
-  height: 4px;
-  background: currentColor;
-  opacity: 0.25;
-}
-
-.account-progress-step.is-done .account-progress-bar {
-  opacity: 1;
 }
 
 .section-personalisation {
@@ -131,6 +156,12 @@
 .section-personalisation-booking,
 .account-perso-form {
   gap: $spacer-xl;
+  .section-title {
+    @include heading-md-lg;
+    margin-block: $spacer-xxl $spacer-md;
+    font-weight: $font-weight-bold;
+    margin-inline: auto;
+  }
 }
 
 [data-account-without-target][hidden] {
@@ -147,6 +178,18 @@
   border: 0;
 }
 
+.perso-fields-top {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: $spacer-md;
+}
+
+.perso-fields-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: $spacer-md;
+}
+
 .perso-field {
   margin: 0;
   padding: 0;
@@ -154,7 +197,6 @@
   min-inline-size: 0;
 }
 
-.perso-main,
 .perso-option-row {
   display: grid;
   gap: $spacer-xl;
@@ -178,7 +220,7 @@
 }
 
 .perso-upload-current {
-  max-inline-size: 160px;
+  max-inline-size: 50px;
 }
 
 .account-templates {
@@ -232,4 +274,42 @@
 
 .account-notice {
   margin-block-end: $spacer-lg;
+}
+
+.perso-booking-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  aspect-ratio: 1 / 1;
+  border-radius: $border-radius-circle;
+  background-color: $secondary-shade-color;
+  border: 2px solid $primary-color;
+  padding: $spacer-sm;
+  position: relative;
+  .perso-booking-day {
+    @include heading-xl;
+    color: $primary-color;
+  }
+  .perso-booking-month {
+    @include heading-sm;
+    color: $primary-color;
+  }
+  .perso-booking-year {
+    @include text-xs;
+    font-weight: $font-weight-bold;
+    position: absolute;
+    bottom: calc($spacer-sm * -1);
+    left: 50%;
+    transform: translateX(-50%);
+    color: $primary-color;
+    padding: 0 $spacer-xs;
+    border-radius: $border-radius-sm;
+    background-color: $background-color;
+  }
+}
+
+.woocommerce-pagination {
+  margin-block-start: $spacer-lg;
 }

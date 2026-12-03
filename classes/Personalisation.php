@@ -247,9 +247,9 @@ class Personalisation
 
         [$type, $message] = $map[$flag];
         $low_res          = $type === 'success' ? self::lowResMessages() : [];
-        ?>
+?>
         <div class="form-messages" role="<?= $type === 'success' ? 'status' : 'alert'; ?>">
-            <div class="form-<?= esc_attr($type); ?>">
+            <div class="form-<?= esc_attr($type); ?> form-message">
                 <div class="form-message-content">
                     <p><?= esc_html($message); ?></p>
                     <?php foreach ($low_res as $line) : ?>
@@ -258,7 +258,7 @@ class Personalisation
                 </div>
             </div>
         </div>
-        <?php
+<?php
     }
 
     /**
@@ -426,7 +426,7 @@ class Personalisation
 
         $fields = ['logo'];
 
-        if ((string) ($dossier['gamme'] ?? '') === Gamme::STUDIO && ! empty($dossier['has_studio_option'])) {
+        if ((string) ($dossier['workflow'] ?? '') === Family::STUDIO && ! empty($dossier['has_studio_option'])) {
             $fields[] = 'welcome';
             $fields[] = 'rear';
         }

@@ -35,12 +35,10 @@ foreach ($builder_sections as $partial => $field_name) {
     }
 }
 
-/** Sections fournies par les mu-plugins : leur contenu est géré dans leurs propres groupes ACF. */
-if (class_exists('\BannerPlugin\Banner') && \BannerPlugin\Banner::shouldRender()) {
-    $sections[] = ['partial' => 'banner', 'args' => [], 'order' => (int) get_field('section_banner_order', $object->ID)];
-}
+/** Chiffres rendus par le mu-plugin odometer. `section_chiffres` est un répéteur : l'ordre de la section est celui de la première ligne. */
 if (class_exists('\OdometerPlugin\Odometer') && \OdometerPlugin\Odometer::shouldRender()) {
-    $sections[] = ['partial' => 'chiffres', 'args' => [], 'order' => (int) get_field('section_chiffres_order', $object->ID)];
+    $section_chiffres = get_field('section_chiffres', $object->ID) ?: [];
+    $sections[] = ['partial' => 'chiffres', 'args' => [], 'order' => (int) ($section_chiffres[0]['order'] ?? 0)];
 }
 ?>
 

@@ -6,30 +6,68 @@
 @use "../utilities/spacer" as *;
 @use "../utilities/container" as *;
 
-.section-products {
-  padding-block: $spacer-xl 0;
-  .section-title {
+#main-shop {
+  .page-title {
+    @include heading-xl;
+    text-transform: uppercase;
+    color: $primary-color;
+    text-align: center;
+    font-weight: $font-weight-bold;
+    text-wrap: balance;
     margin-block-end: $spacer-xl;
-    &::after {
-      display: none;
+  }
+  .page-content {
+    @include text-default;
+    color: $primary-color;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .section-products-table {
+    padding-block-start: 0;
+    overflow: hidden;
+    .section-products-table-image {
+      overflow-x: auto;
+      width: 100%;
+
+      @media (width <= $breakpoint-lg) {
+        img {
+          max-width: none;
+          width: auto;
+          height: 400px;
+        }
+      }
     }
   }
+}
+
+.section-products {
+  padding-block: $spacer-xl 0;
   .products-grid {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    gap: $spacer-xxl;
     @media (width >= $breakpoint-xl) {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 480px));
+      grid-template-columns: repeat(3, minmax(0, 460px));
       justify-content: center; // now centers the pair of columns
-      gap: $spacer-xl $spacer-big; // row-gap, column-gap
+      gap: 0 $spacer-xl; // row-gap, column-gap
     }
   }
   .product-preview {
-    display: grid;
-    grid-row: span 4;
-    grid-template-rows: subgrid;
-    place-items: start center;
-    background-color: $secondary-color;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $spacer-lg;
+    @media (width >= $breakpoint-xl) {
+      display: grid;
+      grid-row: span 6;
+      grid-template-rows: subgrid;
+      place-items: start center;
+    }
+    max-width: 460px;
+    background-color: var(--product-color, $tertiary-shade-color);
     height: fit-content;
     padding: $spacer-xl;
     padding-block-end: $spacer-xxl;
@@ -51,17 +89,52 @@
     .section-title {
       @include heading-lg;
       font-weight: $font-weight-bold;
-      margin-block-end: 0;
-      &::after {
-        display: block;
-        margin-block-end: 0;
+    }
+    .product-badge-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: $spacer-xs $spacer-sm;
+      border-radius: $border-radius-md;
+      width: fit-content;
+      .product-badge {
+        @include text-sm;
+        text-transform: uppercase;
+        font-weight: $font-weight-bold;
       }
     }
     .content-wysiwyg {
       align-self: center;
     }
-    &:nth-child(odd) {
-      background-color: $tertiary-shade-color;
+    .product-preview-featured-price {
+      .product-price-container {
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+        justify-content: end;
+        gap: $spacer-xs;
+        .product-price-prefix,
+        .product-price-suffix {
+          color: $primary-color;
+        }
+        .woocommerce-Price-amount {
+          @include heading-xl;
+          display: block;
+          text-box: trim-both cap alphabetic;
+          color: $primary-color;
+        }
+        .woocommerce-Price-currencySymbol {
+          @include text-default;
+          color: $primary-color;
+        }
+        .product-price-prefix {
+          text-transform: uppercase;
+          @include text-sm;
+        }
+        .product-price-suffix {
+          align-self: start;
+        }
+      }
     }
   }
 }

@@ -1,3 +1,5 @@
+@use "../design-tokens/colors" as *;
+
 /* ------- IMG  ------- */
 $icon-xxs: 8px;
 $icon-xs: 16px;
@@ -8,6 +10,7 @@ $icon-xl: 90px;
 $logo-sm: 60px;
 $logo-md: 80px;
 $logo-lg: 100px;
+$logo-xl: 150px;
 $img-lg: 200px;
 $img-xl: 250px;
 $full: 100%;
@@ -22,6 +25,7 @@ $img-sizes: (
   "logo-sm": $logo-sm,
   "logo-md": $logo-md,
   "logo-lg": $logo-lg,
+  "logo-xl": $logo-xl,
   "img-xl": $img-xl,
   "full": 100%,
   "default": $img-default,
@@ -56,7 +60,13 @@ $border-radius: (
 );
 
 :root {
-  --header-height: 80px;
+  --header-height: 120px;
 }
 
 $header-height: var(--header-height);
+$box-shadow-default:
+  inset 0 -1px 0 $tertiary-shade-color,
+  0 0.5px 1px $tertiary-shade-color,
+  0 2px 6px -2px color-mix(in srgb, $tertiary-shade-color 60%, transparent);
+
+$box-shadow-active: inset 0 2px 4px $background-color;

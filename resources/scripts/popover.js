@@ -36,3 +36,35 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+document.addEventListener("click", (event) => {
+  const trigger = event.target.closest("[data-modal-open]");
+  if (trigger) {
+    const dialog = document.getElementById(trigger.dataset.modalOpen);
+    if (dialog instanceof HTMLDialogElement && !dialog.open) {
+      dialog.showModal();
+    }
+    return;
+  }
+
+  const closeBtn = event.target.closest("[data-modal-close]");
+  if (closeBtn) {
+    const dialog = closeBtn.closest("dialog");
+    if (dialog) {
+      dialog.close();
+    }
+    return;
+  }
+
+  if (event.target instanceof HTMLDialogElement && event.target.open) {
+    const rect = event.target.getBoundingClientRect();
+    const clickedBackdrop =
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom;
+    if (clickedBackdrop) {
+      event.target.close();
+    }
+  }
+});

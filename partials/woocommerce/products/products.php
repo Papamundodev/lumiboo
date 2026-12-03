@@ -7,8 +7,8 @@ if (! is_array($products) || count($products) === 0) {
 ?>
 
 <div class="products-grid">
-    <?php foreach ($products as $post) : ?>
-        <?php $p = wc_get_product($post->ID); ?>
+    <?php foreach ($products as $product_post) : ?>
+        <?php $p = wc_get_product($product_post->ID); ?>
         <?php if (! ($p instanceof \WC_Product)) {
             continue;
         } ?>

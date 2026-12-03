@@ -5,11 +5,13 @@ $deco = file_get_contents(get_template_directory() . '/resources/images/decoX.sv
 ?>
 
 <?php if (!empty($items)) : ?>
-    <section class="section-product-gallery" aria-label="<?= esc_attr__('Galerie photos', 'theme_base'); ?>">
+    <section class="section-product-gallery container" aria-label="<?= esc_attr__('Galerie photos', 'theme_base'); ?>">
         <div class="product-gallery">
             <?php foreach ($items as $item) : ?>
-                <div class="img-container">
-                    <img src="<?= esc_url($item['image']['sizes']['large'] ?? $item['image']['url']); ?>" alt="<?= esc_attr($item['image']['alt']); ?>" loading="lazy">
+                <div class="img-container-wrapper">
+                    <div class="img-container">
+                        <img src="<?= esc_url($item['image']['sizes']['large'] ?? $item['image']['url']); ?>" alt="<?= esc_attr($item['image']['alt']); ?>" loading="lazy">
+                    </div>
                 </div>
             <?php endforeach; ?>
             <div class="section-img animation-moving">

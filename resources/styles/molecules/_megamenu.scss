@@ -1,0 +1,201 @@
+@use "../utilities/_container" as *;
+@use "../utilities/_spacer" as *;
+@use "../design-tokens/colors" as *;
+@use "../design-tokens/tokens" as *;
+@use "../design-tokens/fonts" as *;
+
+@use "../mixins" as *;
+
+.navmenu {
+  & > ul {
+    gap: 0;
+    & > li {
+      min-width: fit-content;
+    }
+  }
+  .dropdown-menu > ul {
+    @include border-squircle(80px, $border-radius-square);
+    overflow: hidden;
+    border: 2px solid $secondary-tint-2-color;
+    background-color: $background-color;
+    height: fit-content;
+    padding: $spacer-xxl;
+    list-style: none;
+    box-shadow:
+      0 1px 5px var(--secondary-tint-2-color),
+      0 -3px 6px -4px
+        color-mix(in srgb, var(--secondary-tint-2-color) 60%, transparent);
+    display: flex;
+    gap: $spacer-xl;
+    width: 100%;
+    @media (width >= $breakpoint-lg) {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: $spacer-xl;
+    }
+
+    .nav-product {
+      display: flex;
+      align-items: center;
+      gap: $spacer-md;
+      position: relative;
+      height: 150px;
+      &:hover {
+        .megamenu-title {
+          background-color: $secondary-tint-2-color;
+          transition: background-color 0.3s ease-in-out;
+          .arrow-container {
+            animation: arrow-animation-right 0.3s ease-in-out forwards;
+          }
+        }
+      }
+      .img-container {
+        overflow: hidden;
+        height: 100%;
+        max-width: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        @include border-squircle(40px, $border-radius-square);
+        & > img {
+          aspect-ratio: 1;
+          object-fit: cover;
+          object-position: bottom;
+        }
+      }
+      .megamenu-title {
+        width: fit-content;
+        padding: $spacer-xl;
+        background-color: $secondary-tint-color;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        max-width: 40ch;
+        transition: background-color 0.3s ease-in-out;
+        @include border-squircle(40px, $border-radius-square);
+        & > span {
+          @include heading-lg;
+          text-transform: uppercase;
+          color: $primary-color;
+        }
+        .arrow-container {
+          max-width: 20px;
+          @include svg-container-force($primary-color);
+        }
+      }
+      .nav-link {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1;
+      }
+    }
+
+    .nav-landing {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      will-change: background-color;
+      gap: $spacer-md;
+      color: $primary-color;
+      &:hover {
+        .icon-container {
+          background-color: $primary-color;
+          transition: background-color 0.3s ease-in-out;
+          svg {
+            fill: $contrast-color !important;
+
+            path {
+              fill: $contrast-color !important;
+              will-change: fill;
+              transition: fill 0.3s ease-in-out;
+            }
+          }
+        }
+      }
+      .icon-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: $border-radius-circle;
+        background-color: $tertiary-shade-color;
+        transition: background-color 0.3s ease-in-out;
+        @include svg-container($primary-color);
+        width: $logo-lg;
+        height: $logo-lg;
+        padding: calc($spacer-xl * 1);
+      }
+
+      .megamenu-title {
+        @include text-md;
+        font-weight: $font-weight-bold;
+        text-transform: uppercase;
+        text-align: center;
+        max-width: 15ch;
+      }
+
+      .nav-link {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+      }
+    }
+    .nav-contact {
+      width: 100%;
+      .megamenu-contact-items {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        width: 100%;
+        .item {
+          display: flex;
+          flex-direction: column;
+          gap: $spacer-md;
+          align-items: center;
+          justify-content: start;
+          position: relative;
+          &:hover {
+            span {
+              color: $primary-color;
+              transition: color 0.3s ease-in-out;
+            }
+          }
+          .svg-container {
+            @include svg-container($color: $primary-color);
+            width: $icon-lg;
+            height: $icon-lg;
+          }
+          span {
+            max-width: 20ch;
+            text-align: center;
+            color: $default-color;
+            transition: color 0.3s ease-in-out;
+            @include text-sm-md;
+          }
+          a {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+          }
+        }
+      }
+      .button-container {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-block-start: $spacer-xl;
+      }
+    }
+  }
+}

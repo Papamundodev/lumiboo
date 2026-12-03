@@ -23,6 +23,7 @@ export default defineConfig(({ command }) => ({
         'resources/scripts/main.js',
         'resources/scripts/popover.js',
         'resources/scripts/slider.js',
+        'resources/scripts/banner.js',
         'resources/scripts/account.js',
         'resources/scripts/contact-form.js',
         'resources/styles/main.scss',

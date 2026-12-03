@@ -1,0 +1,111 @@
+@use "../design-tokens/colors" as *;
+@use "../utilities/spacer" as *;
+@use "../utilities/container" as *;
+
+/* ------- BANNER (logos partenaires, défilement infini) ------- */
+
+.section-banner {
+  --width-img: 180px;
+  --banner-fade-width: 4rem;
+  --banner-fade-color: #{$white-color};
+  --items-banner: 2;
+  padding-block: $spacer-xl;
+  overflow: hidden;
+
+  @media (width >= $breakpoint-md) {
+    --items-banner: 3;
+  }
+
+  @media (width >= $breakpoint-xl) {
+    --items-banner: 5;
+  }
+
+  .scroller {
+    position: relative;
+    max-width: calc(var(--width-img) * var(--items-banner));
+    margin-inline: auto;
+    overflow: hidden;
+
+    .scroller-inner {
+      display: flex;
+      align-items: center;
+      justify-content: start;
+      flex-wrap: nowrap;
+      overflow: hidden;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .img-container {
+      width: var(--width-img);
+      aspect-ratio: 16/9;
+      max-height: 50px;
+      flex-shrink: 0;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding-inline: $spacer-xl;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        mix-blend-mode: color-burn;
+      }
+    }
+
+    &[data-infinite-scroll="true"] {
+      // Overlays rather than mask-image so mix-blend-mode on the logos still blends with the section.
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        inset-block: 0;
+        width: var(--banner-fade-width);
+        pointer-events: none;
+      }
+
+      &::before {
+        inset-inline-start: 0;
+        background: linear-gradient(to right, var(--banner-fade-color), transparent);
+      }
+
+      &::after {
+        inset-inline-end: 0;
+        background: linear-gradient(to left, var(--banner-fade-color), transparent);
+      }
+
+      .scroller-inner {
+        animation: infinite-scroll-banner var(--scroll-duration, 30s) linear infinite;
+        width: max-content;
+        margin-inline: auto;
+      }
+    }
+  }
+}
+
+@keyframes infinite-scroll-banner {
+  to {
+    transform: translateX(calc(-1 * var(--scroll-distance, calc(100% / var(--items-banner)))));
+  }
+}
+
+// Firefox snaps animated transforms to whole pixels, which makes slow scrolling stutter (Bugzilla 739176).
+@supports (-moz-appearance: none) {
+  .section-banner .scroller .scroller-inner {
+    transform: translate3d(0, 0, 0) skewX(0.01deg);
+  }
+
+  @keyframes infinite-scroll-banner {
+    from {
+      transform: translateX(0) skewX(0.01deg);
+    }
+
+    to {
+      transform: translateX(calc(-1 * var(--scroll-distance, calc(100% / var(--items-banner))))) skewX(0.01deg);
+    }
+  }
+}

@@ -20,8 +20,6 @@ add_action('theme_after_contact_form', function () use ($section_title_descripti
 
     <?php get_template_part('partials/section/hero', null, ['section_hero' => get_field('section_intro', $object->ID) ?: []]); ?>
 
-    <?php do_action('theme_banner_render'); ?>
-
     <?php get_template_part('partials/section/values', null, ['section_values' => get_field('section_values', $object->ID) ?: []]); ?>
 
     <?php get_template_part('partials/section/step-enum', null, ['section_step_enum' => get_field('section_step_enum', $object->ID) ?: []]); ?>

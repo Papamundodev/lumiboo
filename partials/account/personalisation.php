@@ -31,6 +31,11 @@ usort($bookings, static function (array $a, array $b): int {
 ?>
 
 <section class="section-personalisation" aria-labelledby="section-personalisation-title">
+
+    <a href="<?php echo esc_url(home_url('/my-account')); ?>">
+        <?php _e('Retour à la liste des réservations', 'theme_base'); ?>
+    </a>
+
     <div class="section-header">
         <h2 id="section-personalisation-title" class="section-title"><?= esc_html(Personalisation::text('title', 'Personnalise ton Lumiboo !')); ?></h2>
     </div>

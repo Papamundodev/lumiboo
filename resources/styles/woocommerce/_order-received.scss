@@ -5,7 +5,10 @@
 @use "../utilities/container" as *;
 @use "../mixins" as *;
 
-@mixin pill-button($background: $button-primary-background-color, $color: $button-primary-text-color) {
+@mixin pill-button(
+  $background: $button-primary-background-color,
+  $color: $button-primary-text-color
+) {
   display: inline-flex;
   align-items: center;
   gap: $spacer-sm;
@@ -37,7 +40,7 @@
     align-items: center;
     gap: $spacer-md;
     margin: 0;
-    padding: $spacer-lg $spacer-xl;
+    padding: $spacer-sm $spacer-md;
     border-radius: $border-radius-rounded;
     background-color: $primary-color;
     color: $contrast-color;
@@ -102,10 +105,11 @@
     align-items: flex-start;
     gap: $spacer-md;
     margin: 0;
-    padding: $spacer-xxl;
+    padding: $spacer-xl;
     background-color: $primary-color;
     color: $contrast-color;
     @include border-squircle(100px, $border-radius-lg);
+    box-shadow: $box-shadow-default;
 
     .lumiboo-account-card__title {
       @include heading-xl;
@@ -158,6 +162,26 @@
 
   table.shop_table {
     margin: 0;
+    border-radius: $border-radius-rounded;
+    border-color: $tertiary-shade-color;
+    background-color: $white-color;
+    border-collapse: separate;
+    overflow: hidden;
+
+    th,
+    td,
+    .product-name a,
+    .product-quantity,
+    .wc-item-meta,
+    .wc-item-meta li,
+    .wc-item-meta strong,
+    .wc-item-meta p,
+    dl.variation,
+    dl.variation dt,
+    dl.variation dd,
+    dl.variation p {
+      @include text-default;
+    }
 
     thead th {
       color: $primary-color;
@@ -175,17 +199,20 @@
       color: $gray-color;
     }
 
-    .wc-item-meta {
-      @include text-xs;
+    .wc-item-meta,
+    dl.variation {
       margin-block-start: $spacer-xs;
       padding: 0;
       list-style: none;
 
-      strong {
+      strong,
+      dt {
         color: $primary-color;
+        font-weight: $font-weight-semibold;
       }
 
-      p {
+      p,
+      dd {
         display: inline;
         margin: 0;
       }
@@ -198,7 +225,6 @@
 
     tfoot tr:nth-last-child(2) th,
     tfoot tr:nth-last-child(2) td {
-      @include text-default;
       color: $primary-color;
       font-weight: $font-weight-bold;
       text-transform: uppercase;
@@ -210,7 +236,7 @@
     }
 
     .yith-wcbk-booking-actions a,
-    a.button {
+    .woocommerce-button {
       @include pill-button;
       padding: $spacer-xs $spacer-lg;
       @include text-sm;

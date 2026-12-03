@@ -22,6 +22,7 @@ if (! $checkout->is_registration_enabled() && $checkout->is_registration_require
 	return;
 }
 
+$object = get_queried_object();
 ?>
 
 <form id="checkout-form" name="checkout" method="post" class="checkout woocommerce-checkout" action="<?php echo esc_url(wc_get_checkout_url()); ?>" enctype="multipart/form-data" aria-label="<?php echo esc_attr__('Checkout', 'woocommerce'); ?>">
@@ -31,13 +32,32 @@ if (! $checkout->is_registration_enabled() && $checkout->is_registration_require
 	<?php if ($checkout->get_checkout_fields()) : ?>
 
 		<div class="col2-set" id="customer_details">
+			<h1 class="section-title"><?= esc_html(get_the_title()); ?></h1>
 			<div class="col-1">
 				<?php do_action('woocommerce_checkout_billing'); ?>
 			</div>
 
+			<?php $checkout_form_shipping = get_field('checkout_form_shipping', $object->ID); ?>
+			<?php if ($checkout_form_shipping): ?>
+				<div class="checkout-form-shipping">
+					<div class="content-wysiwyg">
+						<?= wpautop($checkout_form_shipping); ?>
+					</div>
+				</div>
+			<?php endif; ?>
+
+
 			<div class="col-2">
 				<?php do_action('woocommerce_checkout_shipping'); ?>
 			</div>
+			<?php $checkout_form_footer = get_field('checkout_form_footer', $object->ID); ?>
+			<?php if ($checkout_form_footer): ?>
+				<div class="checkout-form-footer">
+					<div class="content-wysiwyg">
+						<?= wpautop($checkout_form_footer); ?>
+					</div>
+				</div>
+			<?php endif; ?>
 		</div>
 
 		<?php do_action('woocommerce_checkout_after_customer_details'); ?>

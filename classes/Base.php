@@ -33,6 +33,7 @@ class Base
 
             add_image_size('section-hero-image', 400, 600, true);
             add_image_size('product-hero-image', 850, 850, true);
+            add_image_size('partner_logo', 280, 150, false);
 
             add_theme_support('woocommerce');
         }, 99);
@@ -169,10 +170,34 @@ class Base
         $path = get_template_directory() . '/resources/images/' . $filename;
 
         if (is_readable($path)) {
-            return (string) file_get_contents($path);
+            return self::uniquify_svg_ids((string) file_get_contents($path));
         }
 
         return '';
+    }
+
+    /**
+     * The same SVG can be inlined several times on a page (header, mobile menu, footer).
+     * Internal ids (clipPath, gradients, masks) must be unique, otherwise every copy
+     * references the first one, which may be hidden.
+     */
+    private static function uniquify_svg_ids(string $svg): string
+    {
+        if (! preg_match_all('/\bid=["\']([^"\']+)["\']/i', $svg, $matches)) {
+            return $svg;
+        }
+
+        $suffix = '_' . wp_unique_id();
+
+        foreach (array_unique($matches[1]) as $id) {
+            $new_id = $id . $suffix;
+            $quoted = preg_quote($id, '/');
+            $svg = preg_replace('/\bid=(["\'])' . $quoted . '\1/i', 'id=${1}' . $new_id . '${1}', $svg);
+            $svg = preg_replace('/url\(\s*(["\']?)#' . $quoted . '\1\s*\)/i', 'url(#' . $new_id . ')', $svg);
+            $svg = preg_replace('/\b((?:xlink:)?href)=(["\'])#' . $quoted . '\2/i', '${1}=${2}#' . $new_id . '${2}', $svg);
+        }
+
+        return $svg;
     }
 
     public static function inline_svg_from_attachment($attachment): string
@@ -191,7 +216,7 @@ class Base
             return '';
         }
 
-        $svg = (string) file_get_contents($path);
+        $svg = self::uniquify_svg_ids((string) file_get_contents($path));
 
         return wp_kses($svg, self::svg_allowed_tags());
     }
@@ -508,6 +533,36 @@ class Base
                 'before_widget' => '<div class="trustindex-widget">',
                 'after_widget'  => '</div>',
                 'before_title'  => '<h2 class="trustindex-widget-title">',
+                'after_title'   => '</h2>',
+            ));
+        });
+    }
+
+    public function sidebar_widgets_trustindex_product_premium_init(): void
+    {
+        add_action('widgets_init', function () {
+            register_sidebar(array(
+                'name'          => __('Trustindex Product Premium', 'theme_base'),
+                'id'            => 'trustindex_product_premium',
+                'description'   => __('Zone pour le widget Trustindex (avis Google).', 'theme_base'),
+                'before_widget' => '<div class="trustindex-product-premium-widget">',
+                'after_widget'  => '</div>',
+                'before_title'  => '<h2 class="trustindex-product-premium-widget-title">',
+                'after_title'   => '</h2>',
+            ));
+        });
+    }
+
+    public function sidebar_widgets_trustindex_product_studio_init(): void
+    {
+        add_action('widgets_init', function () {
+            register_sidebar(array(
+                'name'          => __('Trustindex Product Studio', 'theme_base'),
+                'id'            => 'trustindex_product_studio',
+                'description'   => __('Zone pour le widget Trustindex (avis Google).', 'theme_base'),
+                'before_widget' => '<div class="trustindex-product-studio-widget">',
+                'after_widget'  => '</div>',
+                'before_title'  => '<h2 class="trustindex-product-studio-widget-title">',
                 'after_title'   => '</h2>',
             ));
         });

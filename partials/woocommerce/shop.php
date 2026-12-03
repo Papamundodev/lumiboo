@@ -1,13 +1,28 @@
 <?php
 $theme_template_name = basename(__FILE__, ".php");
-$section_products = get_field('section_products', wc_get_page_id('shop')) ?: [];
+$shop_page_id = wc_get_page_id('shop');
+$section_products = get_field('section_products', $shop_page_id) ?: [];
+$title = $section_products['title'] ?? get_the_title($shop_page_id);
+$content = get_post_field('post_content', $shop_page_id);
 ?>
 <main id="main-<?= $theme_template_name ?>" role="main">
 
-    <?php woocommerce_breadcrumb(); ?>
+    <div class="container">
 
-    <?php get_template_part('partials/section/products', null, [
-        'title' => $section_products['title'] ?? get_the_title(wc_get_page_id('shop')),
-        'heading' => 'h1',
-    ]); ?>
+        <?php woocommerce_breadcrumb(); ?>
+
+        <h1 class="page-title"><?= strip_tags($title, '<strong>'); ?></h1>
+
+        <?php if ($content) : ?>
+            <div class="page-content content-wysiwyg">
+                <?= apply_filters('the_content', $content); ?>
+            </div>
+        <?php endif; ?>
+
+    </div>
+
+    <?php get_template_part('partials/section/products', null); ?>
+
+    <?php get_template_part('partials/section/products-table', null, ['section_products_table' => get_field('section_products_table', $shop_page_id) ?: []]); ?>
+
 </main>

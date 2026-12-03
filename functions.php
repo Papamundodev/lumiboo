@@ -4,10 +4,11 @@ use Theme_base\Account;
 use Theme_base\Base;
 use Theme_base\BookingChangeLog;
 use Theme_base\Checkout;
+use Theme_base\Delivery;
 use Theme_base\Family;
 use Theme_base\Form;
-use Theme_base\Gamme;
 use Theme_base\Impressions;
+use Theme_base\Modal;
 use Theme_base\OrderBookings;
 use Theme_base\Personalisation;
 use Theme_base\Search;
@@ -50,6 +51,8 @@ $base->enableSvgInAcfImageFields();
 $base->link_category_to_product();
 $base->change_breadcrumb_delimiter();
 $base->sidebar_widgets_trustindex_init();
+$base->sidebar_widgets_trustindex_product_premium_init();
+$base->sidebar_widgets_trustindex_product_studio_init();
 $base->sidebar_widgets_trustindex_slider_init();
 
 // NOTE: ne pas nommer cette variable `$woocommerce` — c'est le nom de la
@@ -64,14 +67,14 @@ $theme_wc->fixExpressCheckoutOnClassicCheckout();
 $theme_wc->fixPpcpRecaptchaOnClassicCheckout();
 $theme_wc->setLoopShopPerPage(9);
 $theme_wc->setProductHeroImageSize();
+$theme_wc->registerProductColors();
 
 // Menu Mon compte : menu natif WooCommerce, un filtre par entrée masquée.
 // Commenter une ligne pour réafficher l'entrée.
 $theme_wc->hideAccountMenuBookings();
-$theme_wc->hideAccountMenuOrders();
 $theme_wc->hideAccountMenuPaymentMethods();
 $theme_wc->hideAccountMenuDownloads();
-$theme_wc->orderAccountMenu(['dashboard', 'edit-account', 'edit-address']);
+$theme_wc->orderAccountMenu(['dashboard', 'orders', 'edit-account', 'edit-address']);
 
 /**
  * Parcours de réservation : facturation seule au checkout.
@@ -82,6 +85,7 @@ $theme_wc->orderAccountMenu(['dashboard', 'edit-account', 'edit-address']);
  */
 $checkout = new Checkout();
 $checkout->register();
+$checkout->moveCouponIntoOrderReview();
 
 // Compte client auto-créé au checkout (chunk 4) : registration required
 // + mot de passe généré, mail natif « Nouveau compte » avec lien de
@@ -89,20 +93,15 @@ $checkout->register();
 // avant Studio/Impressions, carte Lumiboo sur la page de remerciement.
 Account::register();
 Personalisation::register();
+Delivery::register();
 
-// Une machine par commande (G02) : quantité 1, un ajout remplace le précédent.
-// Décommenter la ligne suivante pour réactiver la règle.
-$checkout->enforceSingleProductPerOrder();
-
-// Parcours sans page panier (R01) : add-to-cart → checkout, /cart/ fermée.
-// Décommenter la ligne suivante pour réactiver l'absence de page panier.
-$checkout->disableCartPage();
-
-// Taxonomie `gamme` (premium / studio) sur produit, réservation et
-// ressource. La réservation neuve hérite du produit (sinon de la ressource) en priorité 5,
-// avant les snapshots Studio / Impressions. Fiche produit : template
-// `woocommerce/single-product-{gamme}.php` s'il existe, sinon natif.
-Gamme::register();
+$enable_cart = function_exists('get_field') && (bool) get_field('enable_cart', 'option');
+if (! $enable_cart) {
+    // Une machine par commande (G02) : quantité 1, un ajout remplace le précédent.
+    $checkout->enforceSingleProductPerOrder();
+    // Parcours sans page panier (R01) : add-to-cart → checkout, /cart/ fermée.
+    $checkout->disableCartPage();
+}
 
 // Fige l'option Studio (+150 CHF) sur la réservation à sa création YITH
 // (checkout et back-office). Contexte ACF : yith_booking_{id}.
@@ -129,6 +128,7 @@ Family::register();
 // « form-in-scope » (`<template>` + JS de déplacement).
 OrderBookings::register();
 Form::register();
+Modal::register();
 
 // Recherche : produits masqués (visibilité « exclude-from-search ») et produit YITH technique exclus.
 Search::register();

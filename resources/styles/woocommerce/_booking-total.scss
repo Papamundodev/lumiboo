@@ -11,28 +11,26 @@
   justify-content: space-between;
   gap: $spacer-md $spacer-xl;
   margin-block-start: $spacer-xl;
-  padding: $spacer-md $spacer-md $spacer-md $spacer-xl;
-  border-radius: $border-radius-pill;
+  padding: $spacer-xs $spacer-xs $spacer-xs $spacer-lg;
+  border-radius: $border-radius-rounded;
   background-color: $white-color;
+  max-width: 580px;
 
   .lumiboo-booking-total__price {
     display: flex;
+    flex-direction: column;
     align-items: baseline;
-    gap: $spacer-sm;
+
     margin: 0;
     padding: 0;
     background-color: transparent;
+    @include text-md;
+    font-weight: $font-weight-bold;
+    color: $primary-color;
   }
 
   .lumiboo-booking-total__label {
-    @include text-sm;
     color: $default-color;
-  }
-
-  .lumiboo-booking-total__amount {
-    @include heading-md;
-    font-weight: $font-weight-bold;
-    color: $primary-color;
   }
 
   button.single_add_to_cart_button {
@@ -40,7 +38,7 @@
     border-radius: $border-radius-pill;
     background-color: $button-primary-background-color;
     color: $button-primary-text-color;
-    padding: $spacer-md $spacer-xl;
+    padding: $spacer-lg $spacer-xl;
     text-transform: uppercase;
     cursor: pointer;
     @include text-button;

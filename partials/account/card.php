@@ -15,7 +15,7 @@
 
 use Theme_base\Account;
 use Theme_base\Deadline;
-use Theme_base\Gamme;
+use Theme_base\Family;
 use Theme_base\Personalisation;
 
 defined('ABSPATH') || exit;
@@ -28,14 +28,19 @@ if (! is_array($dossier)) {
 }
 
 $booking_id = (string) ($dossier['id'] ?? '');
-$gamme      = (string) ($dossier['gamme'] ?? '');
+$workflow   = (string) ($dossier['workflow'] ?? '');
 
 $title = Account::bookingTitle($dossier);
 
 $event = $dossier['event_date'] ?? null;
-$event_date = $event instanceof DateTimeImmutable
-    ? wp_date((string) get_option('date_format'), $event->getTimestamp())
-    : '';
+$day = $month = $year = '';
+
+if ($event instanceof DateTimeImmutable) {
+    $timestamp = $event->getTimestamp();
+    $day       = wp_date('j', $timestamp);
+    $month     = wp_date('F', $timestamp);
+    $year      = wp_date('Y', $timestamp);
+}
 
 $shipping = Account::shippingLabel($dossier);
 $location = (string) ($dossier['location'] ?? '');
@@ -56,18 +61,21 @@ $card_id = ($booking_id !== '' && ctype_digit($booking_id))
     : '';
 ?>
 
-<li<?php echo $card_id !== '' ? ' id="' . esc_attr($card_id) . '"' : ''; ?> class="<?php echo esc_attr($card_class); ?>">
+<li<?php echo $card_id !== '' ? ' id="' . esc_attr($card_id) . '"' : ''; ?> class="account-card-item">
 
-    <h5 class="account-card-title"><?php echo esc_html($title); ?></h5>
+    <?php if ($day !== '') : ?>
+        <div class="perso-booking-date">
+            <span class="perso-booking-day"><?= esc_html($day); ?></span>
+            <span class="perso-booking-month"><?= esc_html($month); ?></span>
+            <span class="perso-booking-year"><?= esc_html($year); ?></span>
+        </div>
+    <?php endif; ?>
 
-    <dl class="account-card-meta">
-        <?php if ($event_date !== '') : ?>
-            <div class="account-card-row">
-                <dt><?php echo esc_html(Account::text('label_event', 'Événement')); ?></dt>
-                <dd><?php echo esc_html($event_date); ?></dd>
-            </div>
-        <?php endif; ?>
+    <div class="<?php echo esc_attr($card_class); ?>">
 
+        <h5 class="account-card-title"><?php echo esc_html($title); ?></h5>
+
+        <div class="account-card-meta">
         <?php if ($shipping !== '') : ?>
             <div class="account-card-row">
                 <dt><?php echo esc_html(Account::text('label_shipping', 'Mode de retrait')); ?></dt>
@@ -82,7 +90,7 @@ $card_id = ($booking_id !== '' && ctype_digit($booking_id))
             </div>
         <?php endif; ?>
 
-        <?php if ($gamme === Gamme::STUDIO) : ?>
+        <?php if ($workflow === Family::STUDIO) : ?>
             <div class="account-card-row">
                 <dt><?php echo esc_html(Account::text('label_options', 'Options')); ?></dt>
                 <dd>
@@ -96,7 +104,7 @@ $card_id = ($booking_id !== '' && ctype_digit($booking_id))
                 </dd>
             </div>
         <?php endif; ?>
-    </dl>
+    </div>
 
     <?php if (! empty($dossier['is_past'])) : ?>
 
@@ -104,33 +112,34 @@ $card_id = ($booking_id !== '' && ctype_digit($booking_id))
 
     <?php else : ?>
 
-    <?php get_template_part('partials/account/progress', null, ['dossier' => $dossier]); ?>
+        <?php get_template_part('partials/account/progress', null, ['dossier' => $dossier]); ?>
 
-    <?php if ($url !== '') : ?>
-        <?php
-        $cta_label = $locked
-            ? Account::text('cta_personalise_locked', 'Voir ma personnalisation')
-            : Account::text('cta_personalise', 'Personnaliser ma commande');
-        if ($locked) {
-            $cta_note = Account::text('msg_locked', 'Modifications fermées — contactez notre service client.');
-        } elseif (! empty($dossier['reopened']) && Deadline::isLocked($dossier)) {
-            $cta_note = Account::text('msg_reopened', 'Modifications rouvertes par Lumiboo.');
-        } else {
-            $cta_note = Personalisation::deadlineNote($dossier);
-        }
-        ?>
-        <div class="account-card-actions">
-            <div class="button-container">
-                <div class="button-background-primary">
-                    <a href="<?php echo esc_url($url); ?>" class="btn"><?php echo esc_html($cta_label); ?></a>
+        <?php if ($url !== '') : ?>
+            <?php
+            $cta_label = $locked
+                ? Account::text('cta_personalise_locked', 'Voir ma personnalisation')
+                : Account::text('cta_personalise', 'Personnaliser ma commande');
+            if ($locked) {
+                $cta_note = Account::text('msg_locked', 'Modifications fermées — contactez notre service client.');
+            } elseif (! empty($dossier['reopened']) && Deadline::isLocked($dossier)) {
+                $cta_note = Account::text('msg_reopened', 'Modifications rouvertes par Lumiboo.');
+            } else {
+                $cta_note = Personalisation::deadlineNote($dossier);
+            }
+            ?>
+            <div class="account-card-actions">
+                <div class="button-container">
+                    <div class="button-background-primary">
+                        <a href="<?php echo esc_url($url); ?>" class="btn"><?php echo esc_html($cta_label); ?></a>
+                    </div>
                 </div>
+                <?php if ($cta_note !== '') : ?>
+                    <p class="account-card-note"><?php echo esc_html($cta_note); ?></p>
+                <?php endif; ?>
             </div>
-            <?php if ($cta_note !== '') : ?>
-                <p class="account-card-note"><?php echo esc_html($cta_note); ?></p>
-            <?php endif; ?>
-        </div>
-    <?php endif; ?>
+        <?php endif; ?>
 
     <?php endif; ?>
 
+    </div>
 </li>

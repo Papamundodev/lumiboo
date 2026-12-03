@@ -14,26 +14,33 @@
 }
 
 .woocommerce-account .section-personalisation-booking {
-  background-color: $tertiary-shade-color;
+  background-color: $white-color;
   color: $primary-color;
   padding: $spacer-xl;
+  max-width: 100%;
+
   @include border-squircle(100px, $border-radius-square);
 
   @media (width >= $breakpoint-md) {
     padding: $spacer-xxl;
+    max-width: 900px;
+    margin-inline: auto;
   }
 
   .perso-booking-header {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: $spacer-sm $spacer-xl;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $spacer-xl;
   }
 
   .perso-booking-title {
     @include heading-lg;
     text-transform: uppercase;
     color: $primary-color;
+    text-align: center;
+    max-width: 20ch;
   }
 
   .perso-booking-date {
@@ -149,7 +156,7 @@
   .perso-text input[type="text"] {
     @include input-default;
     @include text-default;
-    max-width: 420px;
+    width: 350px;
     background-color: $white-color;
   }
 
@@ -192,6 +199,54 @@
       text-transform: uppercase;
       text-align: center;
       color: $primary-color;
+    }
+  }
+
+  .perso-custom-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: $spacer-xl;
+    margin-block-end: $spacer-xxl;
+
+    .perso-text-box {
+      .section-title {
+        margin-block-start: 0;
+      }
+    }
+
+    .perso-logo-box,
+    .perso-text-box {
+      display: flex;
+      flex-direction: column;
+      gap: $spacer-md;
+    }
+
+    .perso-logo-title,
+    .perso-text-title {
+      @include heading-md;
+      font-weight: $font-weight-bold;
+      text-transform: uppercase;
+      color: $primary-color;
+      margin: 0;
+    }
+
+    .perso-logo-formats {
+      @include text-xs;
+      width: fit-content;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .section-content {
+      display: flex;
+      flex-direction: column;
+      gap: $spacer-xl;
+      padding-inline: $spacer-xl;
+      @media (width >= $breakpoint-md) {
+        display: grid;
+        grid-template-columns: 50% 1fr;
+        align-items: end;
+      }
     }
   }
 

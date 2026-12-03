@@ -11,12 +11,10 @@
   padding-block: $spacer-xxl;
   .section-title {
     text-align: center;
-    margin-inline: auto;
     margin-block-end: $spacer-xl;
   }
   .content-wysiwyg {
     max-width: 120ch;
-    margin-inline: auto;
     color: $default-color;
   }
 }
@@ -120,6 +118,24 @@
         }
       }
     }
+    .inner-container {
+      position: relative;
+    }
+    .badge-swiss {
+      position: absolute;
+      left: 2vw;
+      top: calc($spacer-xl * -1);
+      bottom: auto;
+      max-width: 140px;
+      img {
+        border-radius: $border-radius-circle;
+      }
+      @media (width >= $breakpoint-md) {
+        left: calc($spacer-xxl * -1);
+        bottom: calc($spacer-lg * -1);
+        top: auto;
+      }
+    }
   }
   .section-left-right-content {
     @media (width >= $breakpoint-md) {
@@ -157,9 +173,6 @@
   background-color: $secondary-shade-color;
   .section-title {
     margin-block-end: $spacer-xl;
-    &::after {
-      display: none;
-    }
   }
   .section-authors-container {
     display: flex;
@@ -173,10 +186,16 @@
     }
   }
   .section-authors-card {
-    display: grid;
-    grid-row: span 4;
-    grid-template-rows: subgrid;
-    place-items: start center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    @media (width >= $breakpoint-xl) {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      place-items: start center;
+    }
     background-color: $secondary-color;
     height: fit-content;
     padding: $spacer-xl;

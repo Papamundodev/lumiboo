@@ -62,7 +62,7 @@ $down_chevron = get_field('down_chevron', 'option') ?? null;
         </label>
     </div>
 
-    <div class="form-row">
+    <div class="cf-row">
         <?php if (!empty($lp_pages)): ?>
             <div class="form-group dropdown">
                 <label for="cf_event_type">
@@ -101,7 +101,7 @@ $down_chevron = get_field('down_chevron', 'option') ?? null;
         </div>
     </div>
 
-    <div class="form-row">
+    <div class="cf-row">
         <div class="form-group name">
             <label for="cf_name">
                 <span class="visually-hidden"><?= esc_html__('Nom ou nom de l\'entreprise', 'theme_base'); ?></span>

@@ -1,10 +1,11 @@
 {
   "name": "lumiboo",
   "private": true,
+  "//": "Fonts: the .woff2 files in resources/fonts are committed. After changing a .ttf in resources/fonts-src, run `npm run fonts:build` once (needs woff2_compress: `brew install woff2`). To compress on every build again, set build to \"npm run fonts:build && vite build\".",
   "scripts": {
     "dev": "vite",
     "fonts:build": "mkdir -p resources/fonts && for f in resources/fonts-src/*.ttf; do [ -f \"$f\" ] || continue; woff2_compress \"$f\" && mv \"${f%.ttf}.woff2\" resources/fonts/; done",
-    "build": "npm run fonts:build && vite build"
+    "build": "vite build"
   },
   "devDependencies": {
     "sass": "^1.69.0",

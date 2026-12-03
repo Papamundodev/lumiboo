@@ -185,11 +185,11 @@ class OrderBookings
             );
         }
 
-        $family_label = $family === 'studio'
+        $family_label = $family === Family::STUDIO
             ? __('Studio', 'theme_base')
-            : ($family === 'premium'
+            : ($family === Family::PREMIUM
                 ? __('Premium', 'theme_base')
-                : __('Famille inconnue', 'theme_base'));
+                : __('Aucun profil', 'theme_base'));
 
         $edit_booking_url = admin_url('post.php?post=' . $booking_id . '&action=edit');
 
@@ -241,7 +241,7 @@ class OrderBookings
 
         if ($family === null) {
             echo '<p class="notice notice-warning inline"><span>';
-            esc_html_e('Ressource inconnue : impossible de déterminer la famille (Premium ou Studio). Ouvrez la fiche booking pour corriger la ressource.', 'theme_base');
+            esc_html_e('Aucun profil de personnalisation Lumiboo (Premium ou Studio) n’est configuré sur ce produit.', 'theme_base');
             echo '</span></p>';
             return;
         }

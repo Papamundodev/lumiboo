@@ -11,19 +11,21 @@
   --primary-tint-color: #d04b7b;
   --primary-shade-color: #7d203f;
   --primary-shade-2-color: #7d203f;
-  --error-color: var(--primary-color);
 
   --secondary-color: #ffebc8;
   --secondary-tint-color: #fff9f6;
-  --secondary-tint-2-color: #fff9f6;
-  --secondary-tint-3-color: #fff9f6;
+  --secondary-tint-2-color: #faeedf;
   --secondary-shade-color: #edd6ae;
 
   --tertiary-color: #cf9ac5;
-  --tertiary-tint-color: #e9dde9;
-  --tertiary-shade-color: #e9dde9;
+  --tertiary-tint-color: #fff2fd;
+  --tertiary-tint-2-color: #ffeef8;
+  --tertiary-shade-color: #e9dce9;
+  --tertiary-shade-2-color: #e4cfe4;
 
-  --success-color: #059500;
+  --error-color: var(--primary-color);
+  --success-color: #417a35;
+  --info-color: var(--secondary-shade-color);
 
   --button-primary-background-color: var(--primary-color);
   --button-primary-text-color: var(--white-color);
@@ -35,10 +37,10 @@
   --background-hover-secondary-color: var(--tertiary-shade-color);
   --button-secondary-hover-text-color: var(--primary-color);
 
-  --button-tertiary-background-color: var(--primary-color);
-  --button-tertiary-text-color: var(--secondary-tint-2-color);
-  --background-hover-tertiary-color: var(--gray-color);
-  --button-tertiary-hover-text-color: var(--primary-color);
+  --button-tertiary-background-color: var(--tertiary-shade-color);
+  --button-tertiary-text-color: var(--primary-color);
+  --background-hover-tertiary-color: var(--primary-color);
+  --button-tertiary-hover-text-color: var(--white-color);
 
   --button-quaternary-text-color: var(--primary-color);
   --button-quaternary-border-color: var(--primary-color);
@@ -53,12 +55,12 @@
   --button-slider-border-color: var(--primary-color);
   --button-slider-svg-color: var(--primary-color);
 
-  --button-slider-background-hover-color: var(--gray-color);
-  --button-slider-hover-border-color: var(--gray-color);
+  --button-slider-background-hover-color: var(--tertiary-tint-color);
+  --button-slider-hover-border-color: var(--background-color);
   --button-slider-hover-svg-color: var(--primary-color);
 
-  --button-slider-disabled-background-color: var(--secondary-tint-3-color);
-  --button-slider-disabled-border-color: var(--secondary-tint-3-color);
+  --button-slider-disabled-background-color: var(--tertiary-shade-2-color);
+  --button-slider-disabled-border-color: var(--tertiary-shade-2-color);
   --button-slider-disabled-svg-color: var(--background-color);
 }
 
@@ -85,6 +87,7 @@ $tertiary-shade-color: var(--tertiary-shade-color);
 
 $success-color: var(--success-color);
 $error-color: var(--error-color);
+$info-color: var(--info-color);
 
 $button-quaternary-text-color: var(--button-quaternary-text-color);
 $button-quaternary-border-color: var(--button-quaternary-border-color);

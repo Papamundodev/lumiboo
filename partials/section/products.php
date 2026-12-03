@@ -1,6 +1,5 @@
 <?php
 $title = $args['title'] ?? '';
-$heading = ($args['heading'] ?? 'h2') === 'h1' ? 'h1' : 'h2';
 $description = $args['description'] ?? '';
 $empty_message = $args['empty_message'] ?? '';
 $products = $args['products'] ?? \Theme_base\Woocommerce::getVisibleProductsQuery()->posts;
@@ -11,16 +10,17 @@ $has_products = is_array($products) && count($products) > 0;
     <section id="section-products" aria-labelledby="section-products-title" class="section-products">
         <div class="container">
             <div class="section-content">
-                <?php if (!empty($title)) : ?>
-                    <div class="section-header">
-                        <<?= $heading; ?> id="section-products-title" class="section-title"><?= strip_tags($title, '<strong>'); ?></<?= $heading; ?>>
-                        <?php if (!empty($description)) : ?>
-                            <div class="content-wysiwyg">
-                                <?= wpautop($description); ?>
-                            </div>
-                        <?php endif; ?>
-                    </div>
-                <?php endif; ?>
+                <div class="section-header">
+                    <?php if (!empty($title)) : ?>
+                        <h2 id="section-products-title" class="section-title"><?= strip_tags($title, '<strong>'); ?></h2>
+                    <?php endif; ?>
+                    <?php if (!empty($description)) : ?>
+                        <div class="content-wysiwyg">
+                            <?= wpautop($description); ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
+
 
                 <?php if ($has_products) : ?>
                     <?php get_template_part('partials/woocommerce/products/products', null, ['products' => $products]); ?>

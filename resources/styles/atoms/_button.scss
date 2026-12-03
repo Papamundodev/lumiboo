@@ -1,5 +1,6 @@
 @use "../mixins" as *;
 @use "../design-tokens/colors" as *;
+@use "../design-tokens/fonts" as *;
 @use "../design-tokens/tokens" as *;
 @use "../utilities/spacer" as *;
 /* ------- BUTTONS  ------- */
@@ -21,6 +22,11 @@
     $color: $secondary-color,
     $inset-color: $primary-color
   );
+}
+
+.button-background-tertiary {
+  @include button-background-tertiary;
+  @include button-shadow($color: $tertiary-color, $inset-color: $primary-color);
 }
 
 .button-tag {
@@ -45,6 +51,47 @@
     a {
       color: $contrast-color;
     }
+  }
+}
+
+.button-pill-primary {
+  display: flex;
+  align-items: center;
+  gap: $spacer-sm;
+  padding: $spacer-xs $spacer-lg;
+  border: 1.5px solid $primary-color;
+  border-radius: $border-radius-pill;
+  color: $primary-color;
+  text-transform: uppercase;
+  @include text-default;
+  font-weight: $font-weight-semibold;
+  transition:
+    background-color 0.3s ease-in-out,
+    color 0.3s ease-in-out;
+
+  .svg-container {
+    @include svg-container($primary-color);
+    width: $icon-sm;
+    height: $icon-sm;
+  }
+
+  &:hover {
+    background-color: $primary-color;
+    color: $contrast-color;
+
+    .svg-container svg {
+      [fill]:not([fill="none"]) {
+        fill: $contrast-color;
+      }
+      [stroke]:not([stroke="none"]) {
+        stroke: $contrast-color;
+      }
+    }
+  }
+
+  &:focus,
+  &:focus-visible {
+    border-radius: $border-radius-pill;
   }
 }
 

@@ -16,7 +16,7 @@ $megamenu = get_field('megamenu', $theme_location) ?? null;
         <ul class="">
             <?php foreach ($menu_items as $item): ?>
                 <?php if (empty($item['children'])): ?>
-                    <li class="<?= Base::get_parent_active_class($item, $object) ?> nav-item">
+                    <li class="<?= Base::get_parent_active_class($item, $object) ?> sub-nav-item">
                         <a class="nav-link"
                             href="<?= $item['url'] ?>"
                             target="<?= $item['target'] ?>"
@@ -26,7 +26,7 @@ $megamenu = get_field('megamenu', $theme_location) ?? null;
                     <li class="<?= Base::get_parent_active_class($item, $object) ?> nav-item">
                         <ul class="">
                             <?php foreach ($item['children'] as $child): ?>
-                                <li class="<?= Base::get_parent_active_class($child, $object) ?> nav-item">
+                                <li class="<?= Base::get_parent_active_class($child, $object) ?> sub-nav-item">
                                     <a class="nav-link"
                                         href="<?= $child['url'] ?>"
                                         title="<?= $child['title'] ?>"
@@ -38,6 +38,69 @@ $megamenu = get_field('megamenu', $theme_location) ?? null;
                     </li>
                 <?php endif; ?>
             <?php endforeach; ?>
+            <li class="nav-item nav-dropdown">
+                <ul class="">
+                    <li class="<?= Base::get_parent_active_class($child, $object) ?> nav-contact">
+                        <?php
+                        $section_footer = get_field('section_footer', 'option') ?? [];
+                        $phone_icon =  get_field('phone_icon', 'option') ?? [];
+                        $mail_icon =  get_field('mail_icon', 'option') ?? [];
+                        $location_icon =  get_field('location_icon', 'option') ?? [];
+                        $instagram_icon =  get_field('instagram_icon', 'option') ?? [];
+                        ?>
+                        <?php if (!empty($section_footer['contact'])) : ?>
+                            <div class="megamenu-contact">
+                                <div class="megamenu-contact-items">
+                                    <div class="item location">
+                                        <?php if (!empty($location_icon)) : ?>
+                                            <div class="svg-container">
+                                                <?= Base::inline_svg_from_attachment($location_icon) ?? Base::inline_svg('location.svg'); ?>
+                                            </div>
+                                        <?php endif; ?>
+                                        <?php if (!empty($section_footer['contact']['adress'])) : ?>
+                                            <span><?= $section_footer['contact']['adress']; ?></span>
+                                        <?php endif; ?>
+                                        <a href="<?= $section_footer['contact']['map']; ?>"></a>
+                                    </div>
+                                    <div class="item phone">
+                                        <?php if (!empty($phone_icon)) : ?>
+                                            <div class="svg-container">
+                                                <?= Base::inline_svg_from_attachment($phone_icon) ?? Base::inline_svg('phone.svg'); ?>
+                                            </div>
+                                        <?php endif; ?>
+                                        <?php if (!empty($section_footer['contact']['phone'])) : ?>
+                                            <span><?= $section_footer['contact']['phone']; ?></span>
+                                        <?php endif; ?>
+                                        <a href="tel:<?= $section_footer['contact']['phone']; ?>"></a>
+                                    </div>
+                                    <div class="item mail">
+                                        <?php if (!empty($mail_icon)) : ?>
+                                            <div class="svg-container">
+                                                <?= Base::inline_svg_from_attachment($mail_icon) ?? Base::inline_svg('mail.svg'); ?>
+                                            </div>
+                                        <?php endif; ?>
+                                        <?php if (!empty($section_footer['contact']['mail'])) : ?>
+                                            <span><?= $section_footer['contact']['mail']; ?></span>
+                                        <?php endif; ?>
+                                        <a href="mailto:<?= $section_footer['contact']['mail']; ?>"></a>
+                                    </div>
+                                    <div class="item instagram">
+                                        <?php if (!empty($instagram_icon)) : ?>
+                                            <div class="svg-container">
+                                                <?= Base::inline_svg_from_attachment($instagram_icon) ?? Base::inline_svg('instagram.svg'); ?>
+                                            </div>
+                                        <?php endif; ?>
+                                        <?php if (!empty($section_footer['contact']['instagram'])) : ?>
+                                            <span><?= $section_footer['contact']['instagram']; ?></span>
+                                        <?php endif; ?>
+                                        <a href="https://www.instagram.com/<?= $section_footer['contact']['instagram']; ?>"></a>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                    </li>
+                </ul>
+            </li>
         </ul>
     </nav>
 <?php endif; ?>

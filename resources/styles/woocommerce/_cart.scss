@@ -7,10 +7,29 @@
 
 .woocommerce-cart #main-page {
   background-color: $secondary-color;
-  padding-block: $spacer-xxl;
+  padding-block-end: $spacer-xxl;
+
+  @media (width <= $breakpoint-xl) {
+    margin-block-end: $spacer-xxl;
+  }
 
   > div {
     @include container;
+  }
+
+  table.cart td.actions {
+    text-align: start;
+    button[name="update_cart"] {
+      margin-block-start: $spacer-xl;
+    }
+  }
+
+  .section-title {
+    font-weight: $font-weight-bold;
+    margin-block-end: $spacer-xl;
+    @media (width >= $breakpoint-xl) {
+      margin-block: $spacer-xxl $spacer-xl;
+    }
   }
 
   .page-title {
@@ -28,7 +47,6 @@
     @media (width >= $breakpoint-xl) {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
-      column-gap: $spacer-big;
       align-items: start;
 
       > .woocommerce-notices-wrapper {
@@ -115,12 +133,13 @@
         float: none;
         width: 100%;
         padding: $spacer-xxl $spacer-xl;
-        border-radius: $border-radius-lg;
+        border-radius: $border-radius-square;
         background-color: $secondary-shade-color;
 
         h2 {
           @include heading-xl;
           color: $primary-color;
+          font-weight: $font-weight-bold;
           text-transform: uppercase;
           text-align: center;
           margin-block-end: $spacer-xl;
@@ -143,6 +162,8 @@
         a.checkout-button {
           width: fit-content;
           margin: 0;
+          padding: $spacer-sm $spacer-md;
+          color: $white-color;
         }
       }
     }

@@ -16,14 +16,19 @@ form {
   flex-direction: column;
   gap: $spacer-xl;
   accent-color: $primary-color;
-  .form-row {
+  .cf-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: $spacer-xl;
+
+    @media (width >= $breakpoint-xl) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   .client-type {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     gap: $spacer-xxl;
   }
 
@@ -34,6 +39,8 @@ form {
   input[type="text"],
   input[type="email"],
   input[type="tel"],
+  input[type="number"],
+  input[type="date"],
   textarea {
     @include input-default;
   }
@@ -42,6 +49,7 @@ form {
 .form-group {
   height: fit-content;
   width: 100%;
+  min-width: 0;
 
   &:hover {
     cursor: pointer;
@@ -144,6 +152,34 @@ form {
   display: flex;
   flex-direction: column;
   gap: $spacer-sm;
+  .form-message {
+    display: flex;
+    align-items: center;
+    gap: $spacer-sm;
+    border-radius: $border-radius-md;
+    padding: 1rem;
+    background-color: $white-color;
+    p {
+      @include text-sm;
+      color: $default-color;
+      padding-inline-start: $spacer-md;
+    }
+
+    &::before {
+      font-family: text-font;
+      width: $icon-xxs;
+      height: $icon-xxs;
+      border-radius: $border-radius-circle;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: $white-color;
+      padding: $spacer-sm;
+    }
+    &:focus-visible {
+      outline: none;
+    }
+  }
 }
 
 .form-message-content {
@@ -153,70 +189,60 @@ form {
 }
 
 .form-error {
-  background: color-mix(in srgb, $error-color 10%, transparent);
-  padding: 1rem;
-  border: 1px solid $error-color;
-  border-radius: $border-radius-sharp;
+  border-top: 3px solid $error-color;
   color: $error-color;
-  display: flex;
-  align-items: center;
-  gap: $spacer-sm;
 
   p {
-    @include text-default;
-    padding-inline-start: $spacer-md;
     color: $error-color;
   }
 
   &::before {
     content: "!";
-    font-family: text-font;
-    display: block;
-    width: fit-content;
-    min-width: $icon-md;
-    min-height: $icon-md;
-    color: $contrast-color;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    color: $error-color;
     background-color: $error-color;
-    border-radius: $border-radius-sharp;
   }
 }
 
 .form-success {
-  background: color-mix(in srgb, $success-color 10%, transparent);
-  padding: 1rem;
-  border: 1px solid $success-color;
-  border-radius: $border-radius-sharp;
+  border-top: 3px solid $success-color;
   color: $success-color;
-  display: flex;
-  align-items: center;
-  gap: $spacer-sm;
 
   p {
-    @include text-default;
-    padding-inline-start: $spacer-md;
     color: $success-color;
   }
 
   &::before {
     content: "✓";
-    font-family: text-font;
-    display: block;
-    width: fit-content;
-    min-width: $icon-md;
-    min-height: $icon-md;
-    color: $contrast-color;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    color: $success-color;
     background-color: $success-color;
-    border-radius: $border-radius-sharp;
   }
 }
 
 input::placeholder,
 textarea::placeholder {
   color: color-mix(in srgb, $primary-color 70%, $background-color 40%);
+}
+
+#special-request-form {
+  select {
+    padding-block: calc($spacer-xs * 1.5);
+    background-color: $white-color;
+  }
+  label {
+    @include text-sm;
+    font-weight: $font-weight-semibold;
+    color: $primary-color;
+    line-height: 1.4;
+    & > span {
+      padding-inline-start: $spacer-sm;
+    }
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="date"],
+  textarea {
+    background-color: $white-color;
+  }
 }

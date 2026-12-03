@@ -11,6 +11,7 @@
 @use "atoms/faq" as *;
 @use "atoms/dropdown" as *;
 @use "molecules/navmenu" as *;
+@use "molecules/megamenu" as *;
 @use "molecules/pagination" as *;
 @use "molecules/breadcrumbs" as *;
 @use "molecules/author-preview" as *;
@@ -20,6 +21,7 @@
 @use "organisms/footer" as *;
 @use "organisms/form" as *;
 @use "organisms/reviews" as *;
+@use "organisms/banner" as *;
 @use "organisms/product-preview-featured" as *;
 @use "utilities/container" as *;
 @use "utilities/spacer" as *;
@@ -51,17 +53,23 @@ body {
   color: $default-color;
 }
 
-.design-system {
-  .design-system-buttons-container {
-    display: flex;
-    gap: $spacer-md;
-    margin-block: $spacer-xl;
-  }
+.page-content {
+  padding-block-end: $spacer-xxl;
 }
 
 .content-wysiwyg {
-  section:not(#section-contact-form) {
+  section {
     margin-block: 0 $spacer-xxl;
+  }
+
+  strong {
+    font-weight: $font-weight-bold;
+  }
+
+  h1 {
+    margin-block-end: $spacer-xxl;
+    @include heading-bg;
+    font-weight: $font-weight-bold;
   }
 
   h2 {
@@ -76,16 +84,19 @@ body {
 
   p {
     margin-block-end: $spacer-lg;
+    color: $default-color;
     @include text-md;
   }
 
   ul,
   ol {
     @include list;
+    color: $default-color;
   }
 
   figure {
     margin-block-end: $spacer-xl;
+    color: $default-color;
   }
 
   img {

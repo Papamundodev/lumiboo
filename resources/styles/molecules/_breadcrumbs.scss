@@ -12,7 +12,7 @@
   gap: $spacer-xs;
   padding: 0;
   padding-inline: $spacer-xl;
-  margin-block: $spacer-xxl;
+  margin-block: 0 $spacer-xxl;
   list-style: none;
   @include text-sm-md;
 
@@ -37,6 +37,12 @@
     object-fit: cover;
   }
 
+  .svg-container.home-icon {
+    @include svg-container-force($color: $primary-color);
+    width: $icon-sm;
+    height: $icon-sm;
+  }
+
   .svg-container {
     display: flex;
     align-items: center;
@@ -44,8 +50,8 @@
   }
 
   .svg-container.separator-icon {
-    width: $icon-sm;
-    height: $icon-sm;
+    width: $icon-xs;
+    height: $icon-xs;
     color: $default-color;
     align-self: center;
     @include text-default;

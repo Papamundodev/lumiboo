@@ -3,18 +3,26 @@
 use Theme_base\Base;
 
 $section = $args['section_carrousel_left'] ?? [];
-$items = array_values(array_filter($section['items'] ?? [], fn($item) => !empty($item['image']['url'])));
+$items_field = $section['items'] ?? [];
+if ($items_field) {
+    $items = array_values(array_filter($items_field ?? [], fn($item) => !empty($item['image']['url'])));
+}
 $content = $section['content'] ?? [];
 $left_arrow = get_field('left_arrow', 'option');
 $right_arrow = get_field('right_arrow', 'option');
 ?>
 
-<?php if (!empty($section)) : ?>
+<?php if (!empty($items_field)) : ?>
     <section class="section-carrousel-left" aria-labelledby="section-carrousel-left-title">
         <div class="container">
             <?php if (!empty($section['title'])) : ?>
                 <div class="section-header">
-                    <h2 id="section-carrousel-left-title" class="section-title"><?= strip_tags($section['title'], '<strong>'); ?></h2>
+                    <h2 id="section-carrousel-left-title" class="   "><?= strip_tags($section['title'], '<strong>'); ?></h2>
+                    <?php if (!empty($section['description'])) : ?>
+                        <div class="content-wysiwyg">
+                            <?= wpautop($section['description']); ?>
+                        </div>
+                    <?php endif; ?>
                 </div>
             <?php endif; ?>
             <div class="section-carrousel-left-container">

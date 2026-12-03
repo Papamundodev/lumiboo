@@ -78,14 +78,10 @@ a {
 
 section {
   margin-block-end: $spacer-big;
-  &#section-contact-form {
-    margin-block-end: $spacer-xxl;
-  }
 }
 
 .content-wysiwyg {
   color: $primary-color;
-  text-align: center;
 }
 
 .section-header {
@@ -94,6 +90,19 @@ section {
   align-items: center;
   justify-content: center;
   margin-block-end: $spacer-xxl;
+  &:has(.content-wysiwyg) {
+    .section-title {
+      &:after {
+        content: "";
+        display: block;
+        width: 50px;
+        height: 3px;
+        background-color: $primary-color;
+        margin-block: $spacer-sm $spacer-xs;
+        margin-inline: auto;
+      }
+    }
+  }
 }
 
 .section-title {
@@ -102,15 +111,6 @@ section {
   text-transform: uppercase;
   width: fit-content;
   text-align: center;
-  &:after {
-    content: "";
-    display: block;
-    width: 50px;
-    height: 3px;
-    background-color: $primary-color;
-    margin-block: $spacer-sm $spacer-xs;
-    margin-inline: auto;
-  }
 }
 
 #section-hero-title,

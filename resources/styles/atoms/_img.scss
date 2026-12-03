@@ -1,11 +1,15 @@
 @use "../mixins" as *;
 @use "../design-tokens/colors" as *;
 @use "../design-tokens/tokens" as *;
+@use "../utilities/container" as *;
 @use "../utilities/spacer" as *;
 
 .logo-container {
-  @include img-container($width: $img-lg, $padding: $spacer-xs);
   @include button-focus-within;
+  @include img-container($width: $logo-xl, $padding: $spacer-xs);
+  @media (width >= $breakpoint-md) {
+    @include img-container($width: $img-lg, $padding: $spacer-xs);
+  }
 }
 
 .logo-container.footer-logo {

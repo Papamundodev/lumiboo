@@ -26,12 +26,12 @@
   width: fit-content;
   float: none;
   border: 0;
-  border-radius: $border-radius-pill;
+  border-radius: $border-radius-md;
   background-color: $button-primary-background-color;
   color: $button-primary-text-color;
-  padding: $spacer-md $spacer-xl;
+  padding: $spacer-sm $spacer-md;
   text-transform: uppercase;
-  @include text-button;
+  @include text-sm;
   @include button-shadow;
   transition:
     background-color 0.3s ease-in-out,
@@ -47,60 +47,83 @@
   background-color: $secondary-color;
   padding-block: $spacer-xxl;
 
+  .woocommerce-terms-and-conditions-wrapper {
+    .woocommerce-form__label-for-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      span {
+        @include text-sm;
+        color: $default-color;
+      }
+    }
+  }
+  .woocommerce-form__label-for-checkbox {
+    display: flex;
+    align-items: end;
+    gap: $spacer-xs;
+  }
+
+  .woocommerce-form__input-checkbox {
+    margin-inline-end: $spacer-xs;
+  }
+
   > div {
     @include container;
   }
 
-  .page-title {
-    @include heading-xxl;
-    color: $primary-color;
-    text-transform: uppercase;
-    margin-block-end: $spacer-xl;
+  .section-title {
+    font-weight: $font-weight-bold;
+  }
+
+  #customer_details {
+    @media (width >= $breakpoint-xl) {
+      padding-block-start: $spacer-xxl;
+    }
+  }
+
+  .checkout-form-shipping {
+    padding-block-start: $spacer-xl;
+    .content-wysiwyg p {
+      text-align: start;
+      color: $default-color;
+      @include text-sm;
+    }
+  }
+
+  .checkout-form-footer {
+    background-color: $secondary-tint-color;
+    padding: $spacer-xl;
+    border-radius: $border-radius-md;
+    margin-block-start: $spacer-xl;
+    .content-wysiwyg {
+      text-align: start;
+    }
   }
 
   .woocommerce {
-    .woocommerce-form-coupon-toggle .woocommerce-message,
-    .woocommerce-info,
-    .woocommerce-message,
-    .woocommerce-error {
-      @include text-sm;
-      border-top-color: $primary-color;
-      border-radius: $border-radius-md;
-      background-color: $white-color;
-      color: $default-color;
-
-      &::before {
-        color: $primary-color;
-      }
-    }
-
-    form.checkout_coupon {
+    .lumiboo-coupon {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: $spacer-sm;
-      max-width: 600px;
-      margin: 0 0 $spacer-xl;
-      padding: 0;
-      border: 0;
-
-      .form-row {
-        display: block;
-        float: none;
-        width: auto;
-        margin: 0;
-        padding: 0;
-      }
-
-      .form-row-first {
-        flex: 1 1 220px;
-      }
 
       .input-text {
         @include checkout-input;
+        flex: 1 1 220px;
+        width: auto;
+        text-transform: uppercase;
       }
 
       button.button {
         @include checkout-button;
+        padding-block: $spacer-sm;
+      }
+
+      .coupon-error-notice {
+        @include text-xs;
+        flex-basis: 100%;
+        color: $primary-color;
       }
     }
 
@@ -112,9 +135,17 @@
       @media (width >= $breakpoint-xl) {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        grid-template-rows: auto 1fr;
+        grid-template-rows: auto auto 1fr;
         column-gap: $spacer-big;
         align-items: start;
+      }
+
+      .woocommerce-NoticeGroup {
+        grid-column: 1 / -1;
+
+        @media (width >= $breakpoint-xl) {
+          grid-row: 1;
+        }
       }
     }
 
@@ -123,7 +154,7 @@
 
       @media (width >= $breakpoint-xl) {
         grid-column: 1;
-        grid-row: 1 / span 2;
+        grid-row: 2 / span 2;
         margin-block-end: 0;
       }
 
@@ -177,7 +208,6 @@
 
       label {
         @include text-xs;
-        display: block;
         font-weight: $font-weight-semibold;
         color: $primary-color;
         margin-block-end: $spacer-xs;
@@ -239,22 +269,31 @@
       text-align: center;
       margin: 0;
       padding: $spacer-xxl $spacer-xl $spacer-xl;
-      border-radius: $border-radius-lg $border-radius-lg 0 0;
+      border-radius: $border-radius-square $border-radius-square 0 0;
+      font-weight: $font-weight-bold;
 
       @media (width >= $breakpoint-xl) {
-        grid-row: 1;
+        grid-row: 2;
       }
+    }
+
+    #order_review_heading.pay-order-heading {
+      border-radius: $border-radius-square $border-radius-square 0 0;
+    }
+
+    #place_order {
+      margin-block: $spacer-lg;
     }
 
     #order_review {
       display: flex;
       flex-direction: column;
       gap: $spacer-xl;
-      padding: 0 $spacer-xl $spacer-xxl;
-      border-radius: 0 0 $border-radius-lg $border-radius-lg;
+      padding: 0 $spacer-xxl $spacer-xxl;
+      border-radius: 0 0 $border-radius-square $border-radius-square;
 
       @media (width >= $breakpoint-xl) {
-        grid-row: 2;
+        grid-row: 3;
       }
     }
 
@@ -270,7 +309,7 @@
       td {
         @include text-sm;
         border: 0;
-        padding: $spacer-sm $spacer-lg;
+        padding: $spacer-xs $spacer-lg;
         color: $default-color;
         vertical-align: top;
       }
@@ -300,14 +339,43 @@
         }
       }
 
+      tbody tr:first-child th,
+      tbody tr:first-child td {
+        padding-block-start: $spacer-lg;
+      }
+
+      .lumiboo-summary__row th {
+        text-align: start;
+        display: flex;
+        flex-direction: column;
+        @media (width >= $breakpoint-md) {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: $spacer-xs;
+        }
+      }
+
+      .lumiboo-summary__label,
+      .lumiboo-summary__price {
+        @include text-sm-md;
+        font-weight: $font-weight-bold;
+        white-space: nowrap;
+      }
+
+      .lumiboo-summary__value {
+        @include text-sm-md;
+        font-weight: $font-weight-regular;
+      }
+
       tfoot tr:first-child th,
       tfoot tr:first-child td {
-        padding-block-start: $spacer-lg;
+        padding-block-start: $spacer-xl;
       }
 
       .order-total th,
       .order-total td {
-        @include text-default;
+        @include text-sm-md;
         font-weight: $font-weight-bold;
         color: $primary-color;
         text-transform: uppercase;

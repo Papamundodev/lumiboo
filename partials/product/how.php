@@ -6,7 +6,7 @@ $section = $args['section_how'] ?? [];
 ?>
 
 <?php if (!empty($section['items'])) : ?>
-    <section class="section-product-how" aria-labelledby="section-product-how-title">
+    <section class="section-product-how container-left" aria-labelledby="section-product-how-title">
         <div class="product-how">
             <?php if (!empty($section['image']['url'])) : ?>
                 <div class="product-how-image img-container">
@@ -14,25 +14,48 @@ $section = $args['section_how'] ?? [];
                 </div>
             <?php endif; ?>
             <div class="product-how-content">
-                <?php if (!empty($section['title'])) : ?>
-                    <h2 id="section-product-how-title" class="section-title"><?= strip_tags($section['title'], '<strong>'); ?></h2>
-                <?php endif; ?>
-                <?php if (!empty($section['text'])) : ?>
-                    <div class="content-wysiwyg">
-                        <?= wpautop($section['text']); ?>
-                    </div>
-                <?php endif; ?>
-                <ol class="product-how-steps">
+                <div class="section-header">
+                    <?php if (!empty($section['title'])) : ?>
+                        <h2 id="section-product-how-title" class="section-title"><?= strip_tags($section['title'], '<strong>'); ?></h2>
+                    <?php endif; ?>
+                    <?php if (!empty($section['text'])) : ?>
+                        <div class="content-wysiwyg">
+                            <?= wpautop($section['text']); ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
+                <div class="product-how-steps items">
                     <?php foreach ($section['items'] as $item) : ?>
-                        <li class="product-how-step">
-                            <span class="svg-container"><?= Base::inline_svg_from_attachment($item['image'] ?? null); ?></span>
-                            <span class="product-how-step-text"><?= esc_html($item['text']); ?></span>
-                        </li>
+                        <div class="product-how-step item">
+                            <div class="icon-container-tertiary-lg whimsy">
+                                <div class="icon">
+                                    <?= Base::inline_svg_from_attachment($item['image'] ?? null); ?>
+                                </div>
+                                <div class="deco">
+                                    <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                                </div>
+                                <div class="deco">
+                                    <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                                </div>
+                                <div class="deco">
+                                    <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                                </div>
+                            </div>
+                            <div class="content">
+                                <div class="count"></div>
+                                <div class="title-container">
+                                    <div class="separator">.</div>
+                                    <h3 class="title"><?= esc_html($item['text']); ?></h3>
+                                </div>
+                            </div>
+                        </div>
                     <?php endforeach; ?>
-                </ol>
+                </div>
                 <?php if (!empty($section['button']['url'])) : ?>
-                    <div class="button-background-primary">
-                        <a href="<?= esc_url($section['button']['url']); ?>" class="btn" <?= !empty($section['button']['target']) ? 'target="' . esc_attr($section['button']['target']) . '"' : ''; ?>><?= esc_html($section['button']['title']); ?></a>
+                    <div class="button-container">
+                        <div class="button-background-primary">
+                            <a href="<?= esc_url($section['button']['url']); ?>" class="btn" <?= !empty($section['button']['target']) ? 'target="' . esc_attr($section['button']['target']) . '"' : ''; ?>><?= esc_html($section['button']['title']); ?></a>
+                        </div>
                     </div>
                 <?php endif; ?>
             </div>

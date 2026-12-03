@@ -6,10 +6,11 @@
 @use "../mixins" as *;
 
 @mixin account-panel {
-  background-color: $tertiary-shade-color;
+  background-color: $secondary-color;
+  box-shadow: $box-shadow-default;
   color: $primary-color;
   padding: $spacer-xl;
-  @include border-squircle(100px, $border-radius-square);
+  @include border-squircle(40px, $border-radius-square);
 
   @media (width >= $breakpoint-md) {
     padding: $spacer-xxl;
@@ -30,10 +31,18 @@
     margin-block-end: $spacer-lg;
   }
 
+  .woocommerce-form__label-for-checkbox.woocommerce-form-login__rememberme {
+    margin-block-end: $spacer-lg;
+    &:hover {
+      cursor: pointer;
+    }
+  }
+
   .woocommerce-MyAccount-content form.woocommerce-EditAccountForm,
   .woocommerce-MyAccount-content .woocommerce-address-fields__field-wrapper,
   form.woocommerce-form-login,
-  form.woocommerce-ResetPassword {
+  form.woocommerce-ResetPassword,
+  form.woocommerce-form-register {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: $spacer-lg $spacer-xl;
@@ -58,11 +67,53 @@
 
   .woocommerce-MyAccount-content form.woocommerce-EditAccountForm,
   .woocommerce-MyAccount-content > form,
+  .woocommerce-MyAccount-content .lumiboo-order-shipping-form,
+  .woocommerce-MyAccount-content .lumiboo-order-shipping-readonly,
   form.woocommerce-form-login,
-  form.woocommerce-ResetPassword {
+  form.woocommerce-ResetPassword,
+  form.woocommerce-form-register {
     @include account-panel;
-    max-width: 900px;
-    margin-inline: auto;
+  }
+
+  .section-order-shipping {
+    margin-block-end: $spacer-xxl;
+
+    .section-title {
+      @include heading-lg;
+      text-transform: uppercase;
+      color: $primary-color;
+      margin-block-end: $spacer-lg;
+    }
+
+    .lumiboo-order-shipping-actions {
+      margin-block-start: $spacer-xl;
+    }
+
+    .lumiboo-order-shipping-readonly {
+      display: flex;
+      flex-direction: column;
+      gap: $spacer-md;
+
+      address {
+        @include text-default;
+        font-style: normal;
+        color: $default-color;
+      }
+
+      .lumiboo-order-shipping-note {
+        @include text-default;
+        margin: 0;
+
+        a {
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+      }
+    }
+  }
+
+  button[name="save_address"] {
+    margin-block-start: $spacer-xl;
   }
 
   form .form-row {
@@ -72,7 +123,7 @@
     padding: 0;
 
     label {
-      @include text-sm;
+      @include text-default;
       display: block;
       font-weight: $font-weight-semibold;
       color: $primary-color;
@@ -81,15 +132,16 @@
     }
 
     .input-text,
-    select {
+    select,
+    textarea {
       @include input-default;
       @include text-default;
-      background-color: $white-color;
       padding-block: $spacer-sm;
     }
 
-    em {
-      @include text-xs;
+    em,
+    .description {
+      @include text-default;
       color: $gray-color;
     }
   }
@@ -118,8 +170,6 @@
   }
 
   fieldset {
-    display: grid;
-    gap: $spacer-lg;
     margin: 0;
     padding: 0;
     border: 0;
@@ -143,7 +193,7 @@
 
   .lost_password a,
   .woocommerce-Address .edit {
-    @include text-sm;
+    @include text-default;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -226,9 +276,108 @@
     margin-block-end: $spacer-xl;
   }
 
+  table.shop_table {
+    margin: 0;
+    border-color: $tertiary-shade-color;
+    border-radius: $border-radius-rounded;
+    background-color: $white-color;
+    border-collapse: separate;
+    overflow: hidden;
+
+    th,
+    td {
+      @include text-default;
+      border-color: $tertiary-shade-color;
+      padding: $spacer-sm $spacer-md;
+    }
+
+    thead th {
+      color: $primary-color;
+      text-transform: uppercase;
+      border-block-end: 2px solid $tertiary-shade-color;
+    }
+
+    .product-name a,
+    .booking-id a,
+    .woocommerce-orders-table__cell-order-number a {
+      font-weight: $font-weight-bold;
+      color: $primary-color;
+    }
+
+    .product-quantity {
+      color: $gray-color;
+    }
+
+    .wc-item-meta,
+    .wc-item-meta li,
+    .wc-item-meta strong,
+    .wc-item-meta p,
+    dl.variation,
+    dl.variation dt,
+    dl.variation dd,
+    dl.variation p {
+      @include text-default;
+    }
+
+    .wc-item-meta,
+    dl.variation {
+      margin-block-start: $spacer-xs;
+      padding: 0;
+      list-style: none;
+
+      strong,
+      dt {
+        color: $primary-color;
+        font-weight: $font-weight-semibold;
+      }
+
+      p,
+      dd {
+        display: inline;
+        margin: 0;
+      }
+    }
+
+    .yith-wcbk-booking-actions a,
+    a.button {
+      display: inline-flex;
+      align-items: center;
+      gap: $spacer-sm;
+      width: fit-content;
+      border: 0;
+      border-radius: $border-radius-pill;
+      background-color: $button-primary-background-color;
+      color: $button-primary-text-color;
+      padding: $spacer-xs $spacer-lg;
+      text-transform: uppercase;
+      text-decoration: none;
+      @include text-sm;
+      font-weight: $font-weight-semibold;
+      @include button-shadow;
+      transition:
+        background-color 0.3s ease-in-out,
+        color 0.3s ease-in-out;
+
+      &:hover {
+        background-color: $background-hover-primary-color;
+        color: $button-primary-hover-text-color;
+      }
+    }
+
+    td.booking-actions,
+    td.woocommerce-orders-table__cell-order-actions,
+    th.woocommerce-orders-table__header-order-actions {
+      text-align: end;
+    }
+  }
+
   .woocommerce-order-details,
   .woocommerce-customer-details {
     margin-block-start: $spacer-xxl;
+
+    table.woocommerce-table--order-details.shop_table {
+      margin-block-end: $spacer-xl;
+    }
 
     > h2,
     .woocommerce-column__title {
@@ -238,38 +387,12 @@
       margin-block-end: $spacer-lg;
     }
 
-    table.shop_table {
-      border-color: $tertiary-shade-color;
-      border-radius: $border-radius-rounded;
-      background-color: $white-color;
-
-      th,
-      td {
-        @include text-sm;
-        border-color: $tertiary-shade-color;
-        padding: $spacer-sm $spacer-md;
-      }
-    }
-
     address {
       @include text-default;
-      border-color: $tertiary-shade-color;
       border-radius: $border-radius-rounded;
+      border-color: $tertiary-shade-color;
       background-color: $white-color;
       padding: $spacer-lg;
-    }
-  }
-
-  .woocommerce-message,
-  .woocommerce-info,
-  .woocommerce-error {
-    border-top-color: $primary-color;
-    background-color: $white-color;
-    color: $default-color;
-    border-radius: $border-radius-md;
-
-    &::before {
-      color: $primary-color;
     }
   }
 }

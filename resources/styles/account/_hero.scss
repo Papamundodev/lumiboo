@@ -19,14 +19,23 @@
   }
 
   .section-account-hero {
-    background-color: $tertiary-shade-color;
+    background-color: $secondary-shade-color;
     color: $primary-color;
-    padding: $spacer-xxl $spacer-xl;
+    padding-block-end: $spacer-xxl;
     margin-block-end: $spacer-xxl;
-    @include border-squircle(100px, $border-radius-square);
 
+    .section-header {
+      gap: $spacer-md;
+      .section-title {
+        @include heading-xxl;
+      }
+    }
     .chiffres-wrapper {
+      background-color: $secondary-color;
+      padding: $spacer-xxl $spacer-xl;
       gap: $spacer-xl;
+      margin-block-start: $spacer-xxl;
+      @include border-squircle(80px, $border-radius-square);
 
       @media (width >= $breakpoint-lg) {
         gap: $spacer-big;
@@ -48,6 +57,11 @@
         text-transform: uppercase;
         max-width: 22ch;
       }
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: center;
     }
   }
 }

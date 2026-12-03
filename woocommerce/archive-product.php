@@ -10,4 +10,6 @@ get_header('shop');
     <?php get_template_part('partials/woocommerce/product-taxonomy'); ?>
 <?php endif; ?>
 
+
+
 <?php get_footer('shop'); ?>

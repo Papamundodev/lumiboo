@@ -6,7 +6,9 @@ $section_left_right = $args['section_left_right'] ?? [];
     <section class="section-left-right" aria-labelledby="section-left-right-title">
         <?php if (!empty($section_left_right['title'])) : ?>
             <div class="section-header">
-                <h2 id="section-left-right-title" class="section-title"><?= strip_tags($section_left_right['title'], '<strong>'); ?></h2>
+                <?php if (!empty($section_left_right['title'])) : ?>
+                    <h2 id="section-left-right-title" class="section-title"><?= strip_tags($section_left_right['title'], '<strong>'); ?></h2>
+                <?php endif; ?>
                 <?php if (!empty($section_left_right['description'])) : ?>
                     <div class="content-wysiwyg">
                         <?= wpautop($section_left_right['description']); ?>
@@ -30,6 +32,11 @@ $section_left_right = $args['section_left_right'] ?? [];
                     <div class="img-container">
                         <?php if (!empty($item['image'])) : ?>
                             <img src="<?= esc_url($item['image']['url']); ?>" alt="<?= esc_attr($item['image']['alt']); ?>" loading="lazy">
+                        <?php endif; ?>
+                        <?php if (!empty($item['icon']) && $index % 2 === 1) : ?>
+                            <div class="badge-swiss" aria-label="<?= $item['icon']['title']; ?>">
+                                <img src="<?= $item['icon']['url'] ?? $item['icon']['url']; ?>" fetchpriority="high" alt="<?= $item['icon']['alt'] ?? $item['icon']['alt']; ?>">
+                            </div>
                         <?php endif; ?>
                     </div>
                 </div>

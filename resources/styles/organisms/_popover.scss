@@ -2,20 +2,22 @@
 @use "../utilities/_spacer" as *;
 @use "../mixins" as *;
 @use "../design-tokens/tokens" as *;
+@use "../design-tokens/colors" as *;
 
 .popover {
   position: fixed;
-  top: $header-height;
   left: 0;
   z-index: 10;
-  overflow: auto;
-  height: 100vh;
-  margin-block: 0;
+  height: 80vh;
+  margin-block: auto;
+  border-color: $primary-color;
+  border-radius: $border-radius-square;
+  background-color: $background-color;
+  padding-inline: $spacer-xl;
   /* Final state when closed — exit animation ends here */
   opacity: 0;
   display: none;
   flex-direction: column;
-  margin-inline-end: auto;
   transition:
     opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
     overlay 0.5s allow-discrete,
@@ -24,21 +26,35 @@
   .popover-header {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     width: 100%;
     button {
-      @include img-container($padding: 0, $width: $icon-md, $height: $icon-md);
-      padding-inline-start: $spacer-md;
+      @include svg-container-force($color: $primary-color);
+      width: $icon-lg;
+      height: $icon-lg;
       cursor: pointer;
+      margin-inline-end: $spacer-xl;
     }
   }
 
   .popover-content {
     transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
     opacity: 0;
+    height: auto;
+    overflow-y: auto; // only the menu scrolls if its links are too long
+    overscroll-behavior: contain;
+    overflow: auto;
+    max-height: none;
+    max-width: 90ch;
+    padding-inline: $spacer-xxl;
+    .content-wysiwyg {
+      color: $default-color;
+    }
   }
 }
 
-.popover:popover-open {
+.popover:popover-open,
+.popover[open] {
   opacity: 1;
   display: flex;
   flex-direction: column;
@@ -48,7 +64,13 @@
 }
 /* Entry animation — starting values when popover opens */
 @starting-style {
-  .popover:popover-open {
+  .popover:popover-open,
+  .popover[open] {
     opacity: 0;
   }
+}
+
+.modal-trigger {
+  cursor: pointer;
+  text-decoration: underline;
 }

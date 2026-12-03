@@ -6,70 +6,12 @@
 @use "../mixins" as *;
 
 #main-single-product {
-  .lumiboo-gamme-studio .hero-container {
-    background-color: $secondary-color;
-  }
-
-  .section-product-reassurance {
-    background-color: $white-color;
-    padding-block: $spacer-xl;
-    margin-block-end: 0;
-
-    .reassurance-list {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: $spacer-lg $spacer-big;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .reassurance-link {
-      display: inline-flex;
-      align-items: center;
-      gap: $spacer-sm;
-      padding: $spacer-xs $spacer-lg;
-      border: 1.5px solid $primary-color;
-      border-radius: $border-radius-pill;
-      color: $primary-color;
-      text-transform: uppercase;
-      @include text-xs;
-      font-weight: $font-weight-semibold;
-      transition:
-        background-color 0.3s ease-in-out,
-        color 0.3s ease-in-out;
-
-      .svg-container {
-        @include svg-container($primary-color);
-        width: $icon-xs;
-        height: $icon-xs;
-      }
-
-      &:hover {
-        background-color: $primary-color;
-        color: $contrast-color;
-
-        .svg-container svg {
-          [fill]:not([fill="none"]) {
-            fill: $contrast-color;
-          }
-          [stroke]:not([stroke="none"]) {
-            stroke: $contrast-color;
-          }
-        }
-      }
-    }
-  }
-
   .section-product-features {
-    padding-block: $spacer-big;
-
+    padding-block-start: $spacer-xxl;
     .product-features {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: $spacer-xxl;
+      gap: $spacer-lg $spacer-xl;
       margin: 0;
       padding: 0;
       list-style: none;
@@ -83,19 +25,27 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: $spacer-md;
       text-align: center;
+      gap: $spacer-md;
+      @media (width >= $breakpoint-md) {
+        display: grid;
+        grid-row: span 3;
+        gap: 0;
+        grid-template-rows: subgrid;
+        place-items: start center;
+      }
 
       .product-feature-title {
         @include text-default;
         font-weight: $font-weight-bold;
         color: $primary-color;
         text-transform: uppercase;
+        margin-block-start: $spacer-xl;
       }
 
       .content-wysiwyg {
         max-width: 32ch;
-        color: $default-color;
+        color: $primary-color;
 
         p {
           @include text-sm;
@@ -107,9 +57,9 @@
   .section-product-how {
     .product-how {
       display: flex;
-      flex-direction: column;
+      flex-direction: column-reverse;
 
-      @media (width >= $breakpoint-lg) {
+      @media (width >= $breakpoint-xl) {
         display: grid;
         grid-template-columns: 40% minmax(0, 1fr);
         align-items: stretch;
@@ -117,7 +67,9 @@
     }
 
     .product-how-image {
-      min-height: 320px;
+      @media (width >= $breakpoint-xl) {
+        min-height: 550px;
+      }
 
       img {
         width: 100%;
@@ -125,8 +77,8 @@
         object-fit: cover;
       }
 
-      @media (width >= $breakpoint-lg) {
-        border-radius: 0 $border-radius-lg $border-radius-lg 0;
+      @media (width >= $breakpoint-xl) {
+        border-radius: $border-radius-lg $border-radius-lg 0 0;
         overflow: hidden;
       }
     }
@@ -135,130 +87,513 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: $spacer-xl;
-      padding: $spacer-xxl $spacer-xl;
+      gap: $spacer-sm;
+      padding: $spacer-xl $spacer-xxl;
       background-color: $tertiary-shade-color;
+      align-self: end;
+      width: 100%;
 
-      @media (width >= $breakpoint-lg) {
-        padding: $spacer-big;
-        margin-block: $spacer-xxl;
-        border-radius: 0 $border-radius-lg $border-radius-lg 0;
+      @media (width >= $breakpoint-xl) {
+        height: calc(100% - 75px);
+        padding: $spacer-xl $spacer-xxl $spacer-xxl $spacer-big;
       }
 
-      .section-title {
-        text-align: start;
+      .section-header {
+        align-items: flex-start;
+        margin-block-end: 0;
+        .section-title {
+          text-align: start;
 
-        &::after {
-          margin-inline: 0;
+          &::after {
+            margin-inline: 0;
+          }
+        }
+
+        .content-wysiwyg {
+          color: $primary-color;
+          text-align: start;
+          margin-block-end: $spacer-xxl;
         }
       }
+    }
 
-      .content-wysiwyg {
-        color: $default-color;
-        text-align: start;
+    .items {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      justify-content: center;
+      gap: $spacer-xxl;
+      @media (width >= $breakpoint-sm) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(250px, 1fr));
+        gap: $spacer-xl;
+      }
+      .item {
+        display: flex;
+        counter-increment: methode;
+        align-items: center;
+        gap: $spacer-lg;
+        @media (width >= $breakpoint-xl) {
+          margin-block-end: $spacer-xl;
+          gap: $spacer-sm;
+        }
+        .whimsy {
+          position: relative;
+        }
+        &:nth-child(1) .icon-container-tertiary-lg {
+          &.whimsy .deco:nth-child(1 of .deco) {
+            --distance: -38%;
+            --gap: -8px;
+            --size: 7px;
+            --rotate: 21deg;
+            svg {
+              [fill]:not([fill="none"]) {
+                fill: $primary-color;
+              }
+              [stroke]:not([stroke="none"]) {
+                stroke: $primary-color;
+              }
+            }
+          }
+          &.whimsy .deco:nth-child(2 of .deco) {
+            --distance: -22%;
+            --gap: -12px;
+            --size: 10px;
+            --rotate: 55deg;
+            svg {
+              [fill]:not([fill="none"]) {
+                fill: $tertiary-color;
+              }
+              [stroke]:not([stroke="none"]) {
+                stroke: $tertiary-color;
+              }
+            }
+          }
+          &.whimsy .deco:nth-child(3 of .deco) {
+            --distance: -28%;
+            --gap: -23px;
+            --size: 10px;
+            --rotate: 60deg;
+            svg {
+              [fill]:not([fill="none"]) {
+                fill: $contrast-color;
+              }
+              [stroke]:not([stroke="none"]) {
+                stroke: $contrast-color;
+              }
+            }
+          }
+        }
+
+        &:nth-child(2) {
+          @media (width >= $breakpoint-xl) {
+            .count {
+              margin-inline-start: $spacer-sm;
+            }
+          }
+          .icon-container-tertiary-lg {
+            &.whimsy .deco:nth-child(1 of .deco) {
+              --distance: 17%;
+              --gap: -15px;
+              --size: 7px;
+              --rotate: 0deg;
+              svg {
+                [fill]:not([fill="none"]) {
+                  fill: $primary-color;
+                }
+                [stroke]:not([stroke="none"]) {
+                  stroke: $primary-color;
+                }
+              }
+            }
+            &.whimsy .deco:nth-child(2 of .deco) {
+              --distance: 25%;
+              --gap: -2px;
+              --size: 10px;
+              --rotate: -10deg;
+              svg {
+                [fill]:not([fill="none"]) {
+                  fill: $contrast-color;
+                }
+                [stroke]:not([stroke="none"]) {
+                  stroke: $contrast-color;
+                }
+              }
+            }
+            &.whimsy .deco:nth-child(3 of .deco) {
+              --distance: 5%;
+              --gap: -5px;
+              --size: 12px;
+              --rotate: 34deg;
+              svg {
+                [fill]:not([fill="none"]) {
+                  fill: $tertiary-color;
+                }
+                [stroke]:not([stroke="none"]) {
+                  stroke: $tertiary-color;
+                }
+              }
+            }
+          }
+        }
+
+        &:nth-child(3) .icon-container-tertiary-lg {
+          &.whimsy .deco:nth-child(1 of .deco) {
+            --distance: 78%;
+            --gap: -4px;
+            --size: 5px;
+            --rotate: 10deg;
+            svg {
+              [fill]:not([fill="none"]) {
+                fill: $primary-color;
+              }
+              [stroke]:not([stroke="none"]) {
+                stroke: $primary-color;
+              }
+            }
+          }
+          &.whimsy .deco:nth-child(2 of .deco) {
+            --distance: 90%;
+            --gap: -15px;
+            --size: 8px;
+            --rotate: 10deg;
+            svg {
+              [fill]:not([fill="none"]) {
+                fill: $contrast-color;
+              }
+              [stroke]:not([stroke="none"]) {
+                stroke: $contrast-color;
+              }
+            }
+          }
+          &.whimsy .deco:nth-child(3 of .deco) {
+            --distance: 98%;
+            --gap: -10px;
+            --size: 8px;
+            --rotate: 10deg;
+            svg {
+              [fill]:not([fill="none"]) {
+                fill: $tertiary-color;
+              }
+              [stroke]:not([stroke="none"]) {
+                stroke: $tertiary-color;
+              }
+            }
+          }
+        }
+
+        &:nth-child(4) {
+          @media (width >= $breakpoint-xl) {
+            .count {
+              margin-inline-start: $spacer-sm;
+            }
+          }
+          .icon-container-tertiary-lg {
+            &.whimsy .deco:nth-child(1 of .deco) {
+              --distance: 45%;
+              --gap: -20px;
+              --size: 7px;
+              --rotate: 5deg;
+              svg {
+                [fill]:not([fill="none"]) {
+                  fill: $primary-color;
+                }
+                [stroke]:not([stroke="none"]) {
+                  stroke: $primary-color;
+                }
+              }
+            }
+            &.whimsy .deco:nth-child(2 of .deco) {
+              --distance: 45%;
+              --gap: -8px;
+              --size: 8px;
+              --rotate: 5deg;
+              svg {
+                [fill]:not([fill="none"]) {
+                  fill: $contrast-color;
+                }
+                [stroke]:not([stroke="none"]) {
+                  stroke: $contrast-color;
+                }
+              }
+            }
+            &.whimsy .deco:nth-child(3 of .deco) {
+              --distance: 35%;
+              --gap: -13px;
+              --size: 10px;
+              --rotate: 5deg;
+              svg {
+                [fill]:not([fill="none"]) {
+                  fill: $tertiary-color;
+                }
+                [stroke]:not([stroke="none"]) {
+                  stroke: $tertiary-color;
+                }
+              }
+            }
+          }
+        }
+
+        .count {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-block-end: 1px;
+
+          &::before {
+            content: counter(methode, decimal);
+            color: $primary-color;
+            font-size: $font-size-md-lg;
+            font-weight: $font-weight-bold;
+            line-height: 1;
+            font-family: $heading-font;
+          }
+        }
+        .icon-container-tertiary-lg {
+          .icon {
+            width: $icon-lg;
+            height: $icon-lg;
+            padding: 0;
+          }
+          &.whimsy {
+            .deco {
+              --size: 10px;
+              --distance: 0%;
+              --gap: 0px; // negative = outside the border, positive = inside
+              position: absolute;
+              offset-path: inset(var(--gap) round 50%);
+              offset-distance: var(--distance);
+              offset-rotate: var(--rotate);
+              width: var(--size);
+              aspect-ratio: 1;
+              &:nth-child(1 of .deco) {
+                --distance: 18%;
+                --gap: -30px;
+                --size: 7px;
+                --rotate: 0deg;
+                svg {
+                  [fill]:not([fill="none"]) {
+                    fill: $primary-color;
+                  }
+                  [stroke]:not([stroke="none"]) {
+                    stroke: $primary-color;
+                  }
+                }
+              }
+              &:nth-child(2 of .deco) {
+                --distance: 20%;
+                --gap: -10px;
+                --size: 12px;
+                --rotate: -10deg;
+                svg {
+                  [fill]:not([fill="none"]) {
+                    fill: $secondary-shade-color;
+                  }
+                  [stroke]:not([stroke="none"]) {
+                    stroke: $secondary-shade-color;
+                  }
+                }
+              }
+              &:nth-child(3 of .deco) {
+                --distance: 10%;
+                --gap: -10px;
+                --size: 15px;
+                --rotate: 10deg;
+                svg {
+                  [fill]:not([fill="none"]) {
+                    fill: $tertiary-color;
+                  }
+                  [stroke]:not([stroke="none"]) {
+                    stroke: $tertiary-color;
+                  }
+                }
+              }
+              &:nth-child(4 of .deco) {
+                --distance: 60%;
+                --gap: -8px;
+                --size: 6px;
+                --rotate: -10deg;
+                svg {
+                  [fill]:not([fill="none"]) {
+                    fill: $primary-color;
+                  }
+                  [stroke]:not([stroke="none"]) {
+                    stroke: $primary-color;
+                  }
+                }
+              }
+              &:nth-child(5 of .deco) {
+                --distance: 67%;
+                --gap: -25px;
+                --size: 12px;
+                --rotate: 20deg;
+                svg {
+                  [fill]:not([fill="none"]) {
+                    fill: $secondary-color;
+                  }
+                  [stroke]:not([stroke="none"]) {
+                    stroke: $secondary-color;
+                  }
+                }
+              }
+              &:nth-child(6 of .deco) {
+                --distance: 70%;
+                --gap: -10px;
+                --size: 15px;
+                --rotate: -10deg;
+                svg {
+                  [fill]:not([fill="none"]) {
+                    fill: $tertiary-color;
+                  }
+                  [stroke]:not([stroke="none"]) {
+                    stroke: $tertiary-color;
+                  }
+                }
+              }
+              svg {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+                [fill]:not([fill="none"]) {
+                  transition: fill 0.3s ease-in-out;
+                }
+                [stroke]:not([stroke="none"]) {
+                  transition: stroke 0.3s ease-in-out;
+                }
+              }
+            }
+          }
+        }
+        .content {
+          display: flex;
+          align-items: end;
+          justify-content: center;
+
+          .title-container {
+            display: flex;
+            align-items: end;
+            justify-content: center;
+            gap: $spacer-xs;
+          }
+
+          .title,
+          .separator {
+            @include heading-md-lg;
+            color: $primary-color;
+            width: fit-content;
+          }
+        }
       }
     }
-
-    .product-how-steps {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: $spacer-xl $spacer-xxl;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      counter-reset: product-step;
-    }
-
-    .product-how-step {
+    .button-container {
       display: flex;
       align-items: center;
-      gap: $spacer-md;
-      counter-increment: product-step;
-
-      .svg-container {
-        @include svg-container($primary-color);
-        flex: 0 0 auto;
-        width: $icon-lg;
-        height: $icon-lg;
-      }
-
-      .product-how-step-text {
-        @include text-md;
-        font-weight: $font-weight-semibold;
-        color: $primary-color;
-
-        &::before {
-          content: counter(product-step) ". ";
-        }
+      justify-content: center;
+      margin-block-start: $spacer-xxl;
+      @media (width >= $breakpoint-xl) {
+        margin-block-start: auto;
       }
     }
   }
 
   .section-product-events {
-    padding-block: $spacer-big;
+    padding-block: $spacer-xl;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacer-xl;
+
+    .section-header {
+      max-width: 90ch;
+    }
 
     .product-events {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: $spacer-xl $spacer-xxl;
+      flex-direction: column;
+      gap: $spacer-xxl;
       margin: 0;
       padding: 0;
       list-style: none;
+      @media (width >= $breakpoint-xl) {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 220px));
+        gap: $spacer-xl;
+      }
     }
 
-    .product-event-inner {
+    .product-event {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: $spacer-md;
       color: $primary-color;
-      text-decoration: none;
-    }
-
-    .product-event-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 110px;
-      height: 110px;
-      padding: 28px;
-      border-radius: $border-radius-circle;
-      background-color: $tertiary-shade-color;
-      transition: background-color 0.3s ease-in-out;
-
-      svg {
-        width: 100%;
-        height: 100%;
-
-        [fill]:not([fill="none"]) {
-          fill: $primary-color;
-          transition: fill 0.3s ease-in-out;
-        }
-        [stroke]:not([stroke="none"]) {
-          stroke: $primary-color;
-          transition: stroke 0.3s ease-in-out;
+      .product-event-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: $border-radius-circle;
+        background-color: $tertiary-shade-color;
+        transition: background-color 0.3s ease-in-out;
+        @include svg-container($primary-color);
+        width: $logo-xl;
+        height: $logo-xl;
+        padding: calc($spacer-xl * 1.5);
+      }
+      &:hover {
+        .product-event-icon {
+          background-color: $primary-color;
+          transition: background-color 0.3s ease-in-out;
+          svg {
+            [fill]:not([fill="none"]) {
+              fill: $contrast-color;
+            }
+            [stroke]:not([stroke="none"]) {
+              stroke: $contrast-color;
+            }
+            transition:
+              fill 0.3s ease-in-out,
+              stroke 0.3s ease-in-out;
+          }
         }
       }
     }
 
     .product-event-text {
-      @include text-sm;
+      @include text-md;
       font-weight: $font-weight-bold;
       text-transform: uppercase;
+      text-align: center;
     }
 
-    a.product-event-inner:hover .product-event-icon {
-      background-color: $primary-color;
+    .product-event-link {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
 
-      svg {
-        [fill]:not([fill="none"]) {
-          fill: $contrast-color;
-        }
-        [stroke]:not([stroke="none"]) {
-          stroke: $contrast-color;
-        }
-      }
+.section-product-reassurance {
+  background-color: $white-color;
+  padding-block: $spacer-xxl;
+  margin-block-end: 0;
+
+  .reassurance-list {
+    display: flex;
+    flex-direction: column;
+    gap: $spacer-xxl $spacer-big;
+    align-items: center;
+    margin: 0;
+    padding: 0 0 $spacer-lg 0;
+    list-style: none;
+    @media (width >= $breakpoint-md) {
+      flex-direction: row;
+      gap: $spacer-lg $spacer-big;
+      justify-content: center;
     }
   }
 }

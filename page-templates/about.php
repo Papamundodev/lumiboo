@@ -24,7 +24,7 @@ $content = get_the_content();
     $section_title_description = get_field('section_title_description', $object->ID) ?: [];
     if (!empty($section_title_description)) : ?>
         <section class="section-title-description" aria-labelledby="section-title-description-title">
-            <div class="container">
+            <div class="container section-header">
                 <?php if (!empty($section_title_description['title'])) : ?>
                     <h2 id="section-title-description-title" class="section-title"><?= $section_title_description['title']; ?></h2>
                 <?php endif; ?>
@@ -47,7 +47,9 @@ $content = get_the_content();
         <section class="section-chiffre" aria-labelledby="section-chiffres-title">
             <div class="container">
                 <?php if (!empty($section_chiffres['title'])) : ?>
-                    <h2 id="section-chiffres-title"><?= $section_chiffres['title']; ?></h2>
+                    <div class="section-header">
+                        <h2 id="section-chiffres-title" class="section-title"><?= $section_chiffres['title']; ?></h2>
+                    </div>
                 <?php endif; ?>
                 <div class="chiffres-wrapper">
                     <?php do_action('theme_odometer_render'); ?>

@@ -8,14 +8,14 @@ $chevron = Base::inline_svg_from_attachment($down_chevron) ?: Base::inline_svg('
 ?>
 
 <?php if (!empty($section['items'])) : ?>
-    <section class="section-product-accordion" aria-label="<?= esc_attr__('Détails du photobooth', 'theme_base'); ?>">
+    <section class="section-product-accordion section-faq" aria-label="<?= esc_attr__('Détails du photobooth', 'theme_base'); ?>">
         <div class="container">
             <div class="product-accordion">
                 <?php foreach ($section['items'] as $index => $item) : ?>
                     <details class="product-accordion-item dropdown-details" name="product-accordion" <?= $index === 0 ? 'open' : ''; ?>>
                         <summary>
                             <span class="product-accordion-title dropdown-title"><?= esc_html($item['title']); ?></span>
-                            <span class="svg-container"><?= $chevron; ?></span>
+                            <div class="plusminus-button"></div>
                         </summary>
                         <div class="product-accordion-content<?= !empty($item['image']['url']) ? ' has-image' : ''; ?>">
                             <?php if (!empty($item['image']['url'])) : ?>

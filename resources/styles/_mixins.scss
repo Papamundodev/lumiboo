@@ -90,7 +90,9 @@
   li {
     position: relative;
     margin-block-end: $spacer-sm;
-    padding-inline-start: $spacer-xl; // controls marker-to-text spacing
+    padding-inline-start: calc(
+      $spacer-xl * 1.5
+    ); // controls marker-to-text spacing
   }
 
   li::before {
@@ -134,7 +136,7 @@
   line-height: $line-height-heading;
   letter-spacing: $letter-spacing-heading;
   word-break: keep-all;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 @mixin heading-big {
@@ -183,6 +185,12 @@
   @include heading-base;
 }
 
+@mixin heading-md-lg {
+  font-size: $font-size-md-lg;
+  font-weight: $font-weight-regular;
+  @include heading-base;
+}
+
 @mixin heading-md {
   font-size: $font-size-md;
   font-weight: $font-weight-regular;
@@ -202,6 +210,7 @@
 
 @mixin list {
   & {
+    @include text-md;
     padding-inline: $spacer-sm;
     padding-block-end: $spacer-xxl;
 
@@ -265,7 +274,6 @@
   &:focus-visible {
     outline: 2px solid $focus-within-color;
     outline-offset: $spacer-xs;
-    border-radius: $border-radius-sm;
   }
   &:focus:not(:focus-visible) {
     outline: none;
@@ -454,6 +462,37 @@
     }
     [stroke]:not([stroke="none"]) {
       stroke: $color;
+      transition: stroke 0.3s ease-in-out;
+    }
+  }
+}
+
+@mixin svg-container-force($color: $primary-color) {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  > svg {
+    width: 100%;
+    height: 100%;
+    color: $color;
+    transition:
+      fill 0.3s ease-in-out,
+      stroke 0.3s ease-in-out,
+      color 0.3s ease-in-out;
+    &:not([fill="none"]) {
+      fill: $color;
+    }
+    :is(path, circle, rect, ellipse, polygon, polyline, text, use):not(
+        [fill="none"]
+      ):not([stroke]),
+    [fill]:not([fill="none"]) {
+      fill: $color !important;
+      transition: fill 0.3s ease-in-out;
+    }
+    &[stroke]:not([stroke="none"]),
+    [stroke]:not([stroke="none"]) {
+      stroke: $color !important;
       transition: stroke 0.3s ease-in-out;
     }
   }
@@ -800,9 +839,6 @@
     max-width: 100%;
     height: fit-content;
     background-color: transparent;
-    li {
-      height: 0;
-    }
   }
   &:hover {
     overflow: initial;
@@ -827,24 +863,7 @@
       width: 100%;
       transition: 0;
       border-block-start: none;
-      padding-block-start: calc((#{$header-height} / 2) - #{$spacer-md});
-
-      & > ul {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: $spacer-xl;
-        width: 100%;
-        height: fit-content;
-        padding: $spacer-xl;
-        background-color: $gray-color;
-        border-block-end: 2px solid $gray-color;
-        overflow: hidden;
-        list-style: none;
-
-        li {
-          height: fit-content;
-        }
-      }
+      padding-block-start: $spacer-lg;
     }
   }
 }

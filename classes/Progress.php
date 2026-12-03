@@ -34,7 +34,7 @@ class Progress
             ),
         ];
 
-        if ((string) ($dossier['gamme'] ?? '') === Gamme::STUDIO && ! empty($dossier['has_studio_option'])) {
+        if ((string) ($dossier['workflow'] ?? '') === Family::STUDIO && ! empty($dossier['has_studio_option'])) {
             $steps['welcome'] = self::modeDone(
                 (string) ($dossier['welcome_mode'] ?? ''),
                 (int) ($dossier['welcome'] ?? 0) > 0

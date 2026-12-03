@@ -36,6 +36,31 @@
   animation: fade-out 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+@keyframes arrow-animation-right {
+  0% {
+    transform: translateX(0);
+  }
+
+  25% {
+    opacity: 0;
+  }
+
+  50% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  75% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
 @mixin flying-img-container(
   $color: $primary-color,
   $animation: circle-primary,
@@ -113,6 +138,27 @@
 
     svg {
       animation: rotate-shift-tertiary 130s linear infinite;
+    }
+  }
+
+  // Must stay after the `animation` shorthands above, which reset play-state
+  .flying-img-container-primary,
+  .flying-img-container-secondary,
+  .flying-img-container-tertiary {
+    &,
+    svg {
+      animation-play-state: paused;
+    }
+  }
+
+  &.is-in-view {
+    .flying-img-container-primary,
+    .flying-img-container-secondary,
+    .flying-img-container-tertiary {
+      &,
+      svg {
+        animation-play-state: running;
+      }
     }
   }
 }

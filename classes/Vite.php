@@ -14,6 +14,7 @@ class Vite
         'main' => 'resources/scripts/main.js',
         'popover' => 'resources/scripts/popover.js',
         'slider' => 'resources/scripts/slider.js',
+        'banner' => 'resources/scripts/banner.js',
     ];
 
     private array $lazyJsEntries = [

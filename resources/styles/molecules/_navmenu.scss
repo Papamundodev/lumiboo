@@ -2,6 +2,11 @@
 @use "../utilities/_spacer" as *;
 @use "../design-tokens/colors" as *;
 @use "../design-tokens/tokens" as *;
+@use "../mixins" as *;
+
+html:has(.navmenu-mobile:popover-open) {
+  overflow: hidden;
+}
 
 .navmenu {
   & > ul {
@@ -18,15 +23,22 @@
   position: fixed;
   left: 0;
   right: 0;
+  bottom: 0;
   z-index: 10;
-  overflow: auto;
-  height: 100vh;
   margin-block: 0;
+  height: auto;
+  overflow-y: auto; // only the menu scrolls if its links are too long
+  overscroll-behavior: contain;
+  overflow: auto;
+  max-height: none;
+  max-width: none;
+  z-index: 10;
   /* Final state when closed — exit animation ends here */
   opacity: 0;
   display: none;
   align-items: start;
-  background-color: $gray-color;
+  background-color: $background-color;
+  padding-block: $spacer-xl;
   transition:
     opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
     transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
@@ -34,7 +46,7 @@
     display 0.4s allow-discrete;
 
   & > ul {
-    padding-block: $spacer-lg;
+    gap: 0;
   }
 
   ul {
@@ -42,9 +54,58 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    justify-content: start;
+    justify-content: center;
     align-items: start;
-    gap: $spacer-md;
+    width: 100%;
+    .nav-contact {
+      width: 100%;
+      .megamenu-contact-items {
+        display: grid;
+        flex-direction: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: $spacer-md;
+        padding-block-start: $spacer-xl;
+        @media (width >= $breakpoint-lg) {
+          grid-template-columns: repeat(4, 1fr);
+          grid-template-rows: repeat(1, 1fr);
+        }
+        .item {
+          display: flex;
+          flex-direction: column;
+          gap: $spacer-md;
+          align-items: center;
+          justify-content: start;
+          position: relative;
+          margin-block-end: $spacer-xl;
+          .svg-container {
+            @include svg-container($color: $primary-color);
+            width: $icon-lg;
+            height: $icon-lg;
+          }
+          span {
+            text-align: center;
+            max-width: 20ch;
+            color: $default-color;
+            @include text-sm-md;
+          }
+          a {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+          }
+        }
+      }
+      .button-container {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
   }
 }
 
