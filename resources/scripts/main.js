@@ -60,3 +60,98 @@ if (animatedBoxes.length) {
 
   animatedBoxes.forEach((box) => animationObserver.observe(box));
 }
+
+const desktopNav = document.querySelector(".navmenu-desktop");
+
+if (desktopNav) {
+  const dropdowns = Array.from(desktopNav.querySelectorAll(".dropdown-nav"))
+    .map((el) => {
+      const trigger = el.querySelector(".dropdown-title[aria-controls]");
+      const panel = trigger
+        ? document.getElementById(trigger.getAttribute("aria-controls"))
+        : null;
+      return trigger && panel
+        ? { el, trigger, panel, hoverBlocked: false, closeTimer: null }
+        : null;
+    })
+    .filter(Boolean);
+
+  const closeDropdown = (
+    item,
+    { restoreFocus = false, blockHover = false } = {}
+  ) => {
+    clearTimeout(item.closeTimer);
+    if (blockHover) item.hoverBlocked = true;
+    if (item.panel.hidden && !item.el.classList.contains("is-open")) return;
+    item.el.classList.remove("is-open");
+    item.trigger.setAttribute("aria-expanded", "false");
+    item.panel.hidden = true;
+    if (restoreFocus) item.trigger.focus();
+  };
+
+  const openDropdown = (item) => {
+    clearTimeout(item.closeTimer);
+    dropdowns.forEach((other) => {
+      if (other !== item) closeDropdown(other);
+    });
+    item.panel.hidden = false;
+    item.trigger.setAttribute("aria-expanded", "true");
+    item.el.classList.add("is-open");
+  };
+
+  dropdowns.forEach((item) => {
+    item.trigger.addEventListener("click", () => {
+      const isOpen = item.trigger.getAttribute("aria-expanded") === "true";
+      if (isOpen) {
+        closeDropdown(item, { blockHover: true });
+      } else {
+        item.hoverBlocked = false;
+        openDropdown(item);
+      }
+    });
+
+    item.el.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse") return;
+      clearTimeout(item.closeTimer);
+      if (!item.hoverBlocked) openDropdown(item);
+    });
+
+    item.el.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse") return;
+      item.hoverBlocked = false;
+      if (item.el.contains(document.activeElement)) return;
+      item.closeTimer = setTimeout(() => {
+        if (!item.el.contains(document.activeElement)) closeDropdown(item);
+      }, 120);
+    });
+
+    item.el.addEventListener("focusout", (e) => {
+      if (e.relatedTarget && !item.el.contains(e.relatedTarget)) {
+        closeDropdown(item);
+      }
+    });
+
+    item.panel.addEventListener("click", (e) => {
+      const link = e.target.closest("a[href]");
+      if (link && link.hash && link.pathname === window.location.pathname) {
+        closeDropdown(item, { blockHover: true });
+      }
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    dropdowns.forEach((item) => {
+      if (item.trigger.getAttribute("aria-expanded") === "true") {
+        const focusInside = item.el.contains(document.activeElement);
+        closeDropdown(item, { restoreFocus: focusInside, blockHover: true });
+      }
+    });
+  });
+
+  document.addEventListener("pointerdown", (e) => {
+    dropdowns.forEach((item) => {
+      if (!item.el.contains(e.target)) closeDropdown(item);
+    });
+  });
+}

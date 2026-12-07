@@ -75,7 +75,7 @@ $content = get_the_content();
                         <div class="section-authors-card">
                             <?php if (!empty($item['image'])) : ?>
                                 <div class="img-container">
-                                    <img src="<?= $item['image']['url']; ?>" alt="<?= $item['image']['alt']; ?>">
+                                    <img src="<?= esc_url($item['image']['sizes']['square-large'] ?? $item['image']['url']); ?>" alt="<?= esc_attr($item['image']['alt'] ?? ''); ?>">
                                 </div>
                             <?php endif; ?>
                             <?php if (!empty($item['name'])) : ?>

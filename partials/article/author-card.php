@@ -8,7 +8,7 @@ if (! $author) {
 $author_data = get_field('author_data', 'user_' . $author_id);
 $author_data = is_array($author_data) ? $author_data : [];
 $author_bio = get_the_author_meta('description', $author_id);
-$picture_url = $author_data['picture']['sizes']['large'] ?? ($author_data['picture']['url'] ?? get_avatar_url($author_id, ['size' => 400]));
+$picture_url = $author_data['picture']['sizes']['portrait-medium'] ?? ($author_data['picture']['url'] ?? get_avatar_url($author_id, ['size' => 400]));
 $picture_alt = $author_data['picture']['alt'] ?? '';
 ?>
 

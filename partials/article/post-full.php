@@ -13,7 +13,7 @@ $section_intro['title'] = !empty($section_intro['title']) ? $section_intro['titl
 $section_intro['wysiwyg'] = !empty($section_intro['wysiwyg']) ? $section_intro['wysiwyg'] : wp_trim_words(get_the_excerpt(), 50, '...');
 if (empty($section_intro['image']) && $featured_image_id) {
     $section_intro['image'] = [
-        'url' => get_the_post_thumbnail_url($post, 'large'),
+        'url' => get_the_post_thumbnail_url($post, 'section-hero-image') ?: get_the_post_thumbnail_url($post, 'full'),
         'alt' => get_post_meta($featured_image_id, '_wp_attachment_image_alt', true),
     ];
 }

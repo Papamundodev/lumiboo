@@ -74,15 +74,18 @@
 }
 
 .section-event-gallery,
-.section-product-gallery {
+section.section-product-gallery {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: $spacer-xxl;
   padding-block-start: $spacer-xxl;
-  @media (width >= $breakpoint-xl) {
-    margin-block-end: calc($spacer-xxl);
+  &:not(:has(a)) {
+    margin-block-end: 0;
+    .product-gallery {
+      margin-block-end: xxl;
+    }
   }
   .section-title {
     text-align: center;
@@ -100,7 +103,9 @@
     width: 100%;
     max-width: 400px;
     position: relative;
-    margin-block-end: $spacer-big;
+    @media (width >= $breakpoint-xl) {
+      margin-block-end: $spacer-big;
+    }
     .img-title {
       @include heading-lg;
       color: $primary-color;

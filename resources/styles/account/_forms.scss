@@ -369,6 +369,10 @@
     th.woocommerce-orders-table__header-order-actions {
       text-align: end;
     }
+
+    td.booking-actions::before {
+      display: none;
+    }
   }
 
   .woocommerce-order-details,

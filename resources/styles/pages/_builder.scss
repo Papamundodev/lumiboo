@@ -12,6 +12,33 @@
   .builder-section {
     min-width: 0;
   }
+
+  section {
+    margin-block-end: $spacer-big;
+  }
+
+  .section-wysiwyg {
+    max-width: 110ch;
+    margin-inline: auto;
+  }
+
+  .section-intro {
+    .section-intro-content {
+      .content-wysiwyg {
+        margin-block-end: $spacer-xl;
+      }
+    }
+  }
+
+  .section-left-right {
+    .content-wysiwyg {
+      @media (width <= $breakpoint-lg) {
+        padding-inline: $spacer-xl;
+      }
+      max-width: 110ch;
+      margin-block-end: $spacer-xxl;
+    }
+  }
 }
 
 .section-product-accordion {

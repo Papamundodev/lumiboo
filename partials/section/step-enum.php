@@ -20,13 +20,15 @@ $deco = file_get_contents(get_template_directory() . '/resources/images/decoX.sv
                 <?php endif; ?>
             </div>
             <?php if (!empty($section_step_enum['items'])) : ?>
-                <div class="items">
+                <div class="items" data-col="<?= !empty($section_step_enum['columns']) ? $section_step_enum['columns'] : 3 ?>">
                     <?php foreach ($section_step_enum['items'] as $item) : ?>
                         <div class="item">
                             <div class="icon-container-tertiary-xl whimsy">
-                                <div class="icon">
-                                    <?= Base::inline_svg_from_attachment($item['image'] ?? null); ?>
-                                </div>
+                                <?php if (!empty($item['image'])) : ?>
+                                    <div class="icon">
+                                        <?= Base::inline_svg_from_attachment($item['image'] ?? null); ?>
+                                    </div>
+                                <?php endif; ?>
                                 <?php for ($i = 0; $i < 6; $i++) : ?>
                                     <div class="deco"><?= $deco; ?></div>
                                 <?php endfor; ?>

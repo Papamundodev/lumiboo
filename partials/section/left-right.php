@@ -31,11 +31,11 @@ $section_left_right = $args['section_left_right'] ?? [];
                     </div>
                     <div class="img-container">
                         <?php if (!empty($item['image'])) : ?>
-                            <img src="<?= esc_url($item['image']['url']); ?>" alt="<?= esc_attr($item['image']['alt']); ?>" loading="lazy">
+                            <img src="<?= esc_url($item['image']['sizes']['portrait-medium'] ?? $item['image']['url'] ?? ''); ?>" alt="<?= esc_attr($item['image']['alt'] ?? ''); ?>" loading="lazy">
                         <?php endif; ?>
                         <?php if (!empty($item['icon']) && $index % 2 === 1) : ?>
                             <div class="badge-swiss" aria-label="<?= $item['icon']['title']; ?>">
-                                <img src="<?= $item['icon']['url'] ?? $item['icon']['url']; ?>" fetchpriority="high" alt="<?= $item['icon']['alt'] ?? $item['icon']['alt']; ?>">
+                                <img src="<?= esc_url($item['icon']['sizes']['logo-medium'] ?? $item['icon']['url'] ?? ''); ?>" fetchpriority="high" alt="<?= esc_attr($item['icon']['alt'] ?? ''); ?>">
                             </div>
                         <?php endif; ?>
                     </div>

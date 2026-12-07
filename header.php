@@ -25,7 +25,7 @@
             ?>
             <?php if ($logo) : ?>
                 <a class="logo-container" href="<?= home_url(); ?>">
-                    <img src="<?= $logo['url']; ?>" alt="<?= $logo['alt'] ?? 'Logo'; ?>">
+                    <img src="<?= esc_url($logo['sizes']['logo-medium'] ?? $logo['url']); ?>" alt="<?= esc_attr($logo['alt'] ?? 'Logo'); ?>">
                 </a>
             <?php endif; ?>
 

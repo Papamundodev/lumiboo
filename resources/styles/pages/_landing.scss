@@ -137,6 +137,7 @@
 
     .section-title {
       text-align: start;
+      color: $primary-color;
 
       &::after {
         margin-inline: 0;
@@ -171,8 +172,11 @@
     .image-right {
       overflow: hidden;
       border-radius: 85px;
-      width: 160px;
+      width: 100%;
       height: 270px;
+      @media (width >= $breakpoint-xl) {
+        width: 160px;
+      }
       img {
         width: 100%;
         height: 100%;
@@ -183,8 +187,11 @@
     .image-left {
       overflow: hidden;
       border-radius: 140px;
-      width: 275px;
+      width: 100%;
       height: 470px;
+      @media (width >= $breakpoint-xl) {
+        width: 275px;
+      }
       img {
         width: 100%;
         height: 100%;

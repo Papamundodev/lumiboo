@@ -28,11 +28,21 @@ class Base
 
             add_theme_support('lazy-loading-images');
 
-            add_image_size('logo', 60, 60, true);
-            add_image_size('post-preview-image', 400, 350, true);
+            add_image_size('section-hero-image', 700, 1050, ['center', 'bottom']);
+            add_image_size('portrait-small', 230, 390, ['center', 'bottom']);
+            add_image_size('portrait-medium', 400, 680, ['center', 'bottom']);
+            add_image_size('product-hero-image', 1200, 1440, ['center', 'bottom']);
+            add_image_size('event-gallery-image', 560, 740, ['center', 'bottom']);
 
-            add_image_size('section-hero-image', 400, 600, true);
-            add_image_size('product-hero-image', 850, 850, true);
+            add_image_size('square-large', 630, 630, true);
+            add_image_size('featured-product-image', 375, 450, true);
+
+            add_image_size('section-wide-image', 1600, 0, false);
+
+            add_image_size('template-thumbnail', 384, 216, true);
+            add_image_size('template-preview', 1120, 630, true);
+
+            add_image_size('logo-medium', 350, 0, false);
             add_image_size('partner_logo', 280, 150, false);
 
             add_theme_support('woocommerce');

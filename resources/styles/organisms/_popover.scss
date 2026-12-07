@@ -46,7 +46,10 @@
     overflow: auto;
     max-height: none;
     max-width: 90ch;
-    padding-inline: $spacer-xxl;
+    padding-inline: $spacer-lg;
+    @media (width >= $breakpoint-xl) {
+      padding-inline: $spacer-xxl;
+    }
     .content-wysiwyg {
       color: $default-color;
     }

@@ -17,7 +17,7 @@ $right_arrow = get_field('right_arrow', 'option');
         <div class="container">
             <?php if (!empty($section['title'])) : ?>
                 <div class="section-header">
-                    <h2 id="section-carrousel-left-title" class="   "><?= strip_tags($section['title'], '<strong>'); ?></h2>
+                    <h2 id="section-carrousel-left-title" class="section-title"><?= strip_tags($section['title'], '<strong>'); ?></h2>
                     <?php if (!empty($section['description'])) : ?>
                         <div class="content-wysiwyg">
                             <?= wpautop($section['description']); ?>
@@ -32,7 +32,7 @@ $right_arrow = get_field('right_arrow', 'option');
                             <?php foreach ($items as $item) : ?>
                                 <div class="slide">
                                     <div class="img-container">
-                                        <img src="<?= esc_url($item['image']['url']); ?>" alt="<?= esc_attr($item['image']['alt']); ?>" loading="lazy">
+                                        <img src="<?= esc_url($item['image']['sizes']['square-large'] ?? $item['image']['url']); ?>" alt="<?= esc_attr($item['image']['alt'] ?? ''); ?>" loading="lazy">
                                     </div>
                                 </div>
                             <?php endforeach; ?>

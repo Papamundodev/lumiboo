@@ -24,12 +24,16 @@
   gap: $spacer-xl;
   max-width: 500px;
   margin-inline: auto;
+  padding-inline: $spacer-xl;
   @media (width >= $breakpoint-xl) {
     display: grid;
-    grid-template-columns: repeat(3, minmax(300px, 410px));
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
     gap: $spacer-lg;
-    max-width: none;
-    margin-inline: none;
+    max-width: 1300px;
+    justify-items: center;
+  }
+  @media (width >= $breakpoint-xxl) {
+    padding-inline: 0;
   }
   .product-preview-featured {
     display: grid;
@@ -38,7 +42,8 @@
     place-items: start center;
     counter-increment: methode;
     padding: $spacer-xl 30px;
-    margin-block-end: $spacer-xxl;
+    width: 100%;
+    max-width: 600px;
     @include text-sm;
     @include border-squircle(100px);
     background-color: var(--product-color, $tertiary-shade-color);
@@ -146,12 +151,18 @@
       }
 
       .product-preview-featured-footer-image {
-        float: right;
         display: flex;
+        justify-content: center;
         height: 300px;
-        aspect-ratio: 1 / 1.8;
+        margin-block-end: $spacer-lg;
+        aspect-ratio: 1 /1.2;
+        margin-inline: auto;
         @media (width >= $breakpoint-xxl) {
+          aspect-ratio: 1 / 1.8;
+          float: right;
           height: 330px;
+          margin-block-end: 0;
+          margin-inline: 0;
         }
         img {
           height: 100%;
@@ -161,19 +172,26 @@
         }
       }
       .product-preview-featured-footer-options {
-        float: right;
         aspect-ratio: 1;
         display: flex;
         flex-direction: column;
         justify-content: center;
+        align-items: center;
         padding: $spacer-sm;
         position: relative;
         z-index: 2;
+        max-width: 180px;
+        margin-inline: auto;
+        margin-block-end: $spacer-xl;
         border-radius: $border-radius-circle;
         shape-outside: circle(50%);
-        margin: 0 0 $spacer-md $spacer-md;
+        border: 1px solid $primary-color;
+        @include button-shadow;
         @media (width >= $breakpoint-xxl) {
-          margin-block-end: calc($spacer-xl * -1);
+          float: right;
+          margin: 0 0 calc($spacer-xl * -1) $spacer-md;
+          max-width: 100%;
+          margin-inline: 0;
         }
         h3 {
           @include text-sm;
@@ -241,7 +259,6 @@
   justify-content: center;
   align-items: center;
   gap: $spacer-md;
-  padding: $spacer-sm;
   h3 {
     @include heading-xl;
     text-transform: uppercase;

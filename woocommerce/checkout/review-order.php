@@ -31,9 +31,7 @@ defined( 'ABSPATH' ) || exit;
 						<span class="lumiboo-summary__label"><?php echo esc_html( $line['label'] ); ?> :</span>
 						<span class="lumiboo-summary__value"><?php echo esc_html( $line['value'] ); ?></span>
 					</th>
-					<td class="lumiboo-summary__price">
-						<?php echo null !== $line['price'] ? wp_kses_post( wc_price( $line['price'] ) ) : ''; ?>
-					</td>
+					<td class="lumiboo-summary__price"><?php echo null !== $line['price'] ? wp_kses_post( wc_price( $line['price'] ) ) : ''; ?></td>
 				</tr>
 				<?php
 			}

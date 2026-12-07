@@ -154,7 +154,14 @@
       margin-inline: auto;
     }
     .section-title {
-      text-align: start;
+      text-align: center;
+    }
+    @media (width >= $breakpoint-xl) {
+      &:has(.content-wysiwyg) {
+        .section-title {
+          text-align: start;
+        }
+      }
     }
     .section-values-images {
       display: flex;
@@ -265,6 +272,9 @@
 }
 
 .section-step-enum {
+  .section-header {
+    margin-block-end: calc($spacer-xxl * 1.5);
+  }
   .items {
     display: flex;
     flex-direction: column;
@@ -274,7 +284,11 @@
     @media (width >= $breakpoint-xl) {
       display: grid;
       grid-template-columns: repeat(3, minmax(250px, 1fr));
-      gap: $spacer-xl;
+      grid-template-columns: repeat(
+        attr(data-col #{"type(<integer>)"}, 3),
+        minmax(250px, 1fr)
+      );
+      gap: $spacer-xxl $spacer-xl;
     }
     .item {
       display: grid;
@@ -283,7 +297,7 @@
       place-items: start center;
       counter-increment: methode;
       gap: $spacer-sm;
-      margin-block-end: $spacer-xxl;
+
       &:nth-child(1) .icon-container-tertiary-xl,
       &:nth-child(5) .icon-container-tertiary-xl {
         .count {
@@ -438,8 +452,8 @@
           }
         }
         &.whimsy .deco:nth-child(5 of .deco) {
-          --distance: 85%;
-          --gap: -10px;
+          --distance: 84%;
+          --gap: -15px;
           --size: 12px;
           --rotate: 20deg;
           svg {
@@ -453,7 +467,7 @@
         }
         &.whimsy .deco:nth-child(6 of .deco) {
           --distance: 88%;
-          --gap: 15px;
+          --gap: -5px;
           --size: 15px;
           --rotate: -10deg;
           svg {
@@ -783,12 +797,17 @@
         }
       }
 
+      &:not(:has(.icon)) .icon-container-tertiary-xl .count {
+        position: relative;
+        inset: 0;
+      }
       .title {
         @include heading-xl;
         color: $primary-color;
         width: fit-content;
         font-weight: $font-weight-bold;
         text-align: center;
+        max-width: 12ch;
       }
       .content-wysiwyg {
         max-width: 35ch;
@@ -800,6 +819,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-block-start: $spacer-xxl;
   }
 }
 

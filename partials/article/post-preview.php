@@ -13,7 +13,7 @@ if (empty($excerpt)) {
     $excerpt = $preview_post->post_content;
 }
 $content = wp_trim_words($excerpt, 15, '...');
-$featured_image = get_the_post_thumbnail_url($preview_post, 'post-preview-image');
+$featured_image = get_the_post_thumbnail_url($preview_post, 'square-large') ?: get_the_post_thumbnail_url($preview_post, 'full');
 $alt_text = get_post_meta(get_post_thumbnail_id($preview_post), '_wp_attachment_image_alt', true);
 $post_terms = get_the_terms($preview_post, 'post_tag');
 $post_terms = (! $post_terms || is_wp_error($post_terms)) ? [] : $post_terms;

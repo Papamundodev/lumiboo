@@ -17,7 +17,7 @@ $section = $args['section_products_table'] ?? [];
             </div>
             <?php if (!empty($section['image']['url'])) : ?>
                 <div class="section-products-table-image">
-                    <img src="<?= esc_url($section['image']['url']); ?>" alt="<?= esc_attr($section['image']['alt']); ?>" loading="lazy">
+                    <img src="<?= esc_url($section['image']['sizes']['section-wide-image'] ?? $section['image']['url']); ?>" alt="<?= esc_attr($section['image']['alt'] ?? ''); ?>" loading="lazy">
                 </div>
             <?php endif; ?>
             <?php if (!is_shop()) : ?>

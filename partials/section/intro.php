@@ -28,8 +28,17 @@ $meta = $args['meta'] ?? '';
                         <?= wpautop($section_intro['wysiwyg']); ?>
                     </div>
                 <?php endif; ?>
+                <?php if (!empty($section_intro['items'])) : ?>
+                    <div>
+                        <ul class="bullet-list">
+                            <?php foreach ($section_intro['items'] as $item) : ?>
+                                <li><?= $item['text']; ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
             </div>
-            <?php if (!empty($section_intro['image']['section-intro-image']) || !empty($section_intro['image']['url'])) : ?>
+            <?php if (!empty($section_intro['image']['url'])) : ?>
                 <div class="section-intro-image-container">
                     <div class="section-img animation-moving">
                         <div class="flying-img-container-primary">
@@ -42,9 +51,9 @@ $meta = $args['meta'] ?? '';
                             <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
                         </div>
                     </div>
-                    <?php if (!empty($section_intro['image']['section-intro-image']) || !empty($section_intro['image']['url'])) : ?>
+                    <?php if (!empty($section_intro['image']['url'])) : ?>
                         <div class="section-intro-image">
-                            <img src="<?= $section_intro['image']['section-intro-image']['url'] ?? $section_intro['image']['url']; ?>" fetchpriority="high" alt="<?= $section_intro['image']['section-intro-image']['alt'] ?? $section_intro['image']['alt']; ?>">
+                            <img src="<?= esc_url($section_intro['image']['sizes']['section-hero-image'] ?? $section_intro['image']['url']); ?>" fetchpriority="high" alt="<?= esc_attr($section_intro['image']['alt'] ?? ''); ?>">
                         </div>
                     <?php endif; ?>
                 </div>

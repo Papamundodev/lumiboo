@@ -29,25 +29,14 @@ $section = $args['section_image_left_builder'] ?? [];
             </div>
             <?php if (!empty($section['image_left']['url']) || !empty($section['image_right']['url'])) : ?>
                 <div class="section-image-builder-image">
-                    <div class="section-img animation-moving">
-                        <div class="flying-img-container-primary">
-                            <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
-                        </div>
-                        <div class="flying-img-container-secondary">
-                            <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
-                        </div>
-                        <div class="flying-img-container-tertiary">
-                            <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
-                        </div>
-                    </div>
                     <?php if (!empty($section['image_left']['url'])) : ?>
                         <div class="img-container image-left">
-                            <img src="<?= $section['image_left']['url']; ?>" alt="<?= $section['image_left']['alt']; ?>">
+                            <img src="<?= esc_url($section['image_left']['sizes']['portrait-medium'] ?? $section['image_left']['url']); ?>" alt="<?= esc_attr($section['image_left']['alt'] ?? ''); ?>">
                         </div>
                     <?php endif; ?>
                     <?php if (!empty($section['image_right']['url'])) : ?>
                         <div class="img-container image-right">
-                            <img src="<?= $section['image_right']['url']; ?>" alt="<?= $section['image_right']['alt']; ?>">
+                            <img src="<?= esc_url($section['image_right']['sizes']['portrait-small'] ?? $section['image_right']['url']); ?>" alt="<?= esc_attr($section['image_right']['alt'] ?? ''); ?>">
                         </div>
                     <?php endif; ?>
                 </div>

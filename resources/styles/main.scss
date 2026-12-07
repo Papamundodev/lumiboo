@@ -67,9 +67,10 @@ body {
   }
 
   h1 {
-    margin-block-end: $spacer-xxl;
     @include heading-bg;
-    font-weight: $font-weight-bold;
+    margin-block-end: $spacer-xl;
+    text-align: center;
+    text-transform: uppercase;
   }
 
   h2 {

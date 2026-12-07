@@ -20,7 +20,7 @@ $chevron = Base::inline_svg_from_attachment($down_chevron) ?: Base::inline_svg('
                         <div class="product-accordion-content<?= !empty($item['image']['url']) ? ' has-image' : ''; ?>">
                             <?php if (!empty($item['image']['url'])) : ?>
                                 <div class="img-container">
-                                    <img src="<?= esc_url($item['image']['url']); ?>" alt="<?= esc_attr($item['image']['alt']); ?>" loading="lazy">
+                                    <img src="<?= esc_url($item['image']['sizes']['medium_large'] ?? $item['image']['url']); ?>" alt="<?= esc_attr($item['image']['alt'] ?? ''); ?>" loading="lazy">
                                 </div>
                             <?php endif; ?>
                             <?php if (!empty($item['wysiwyg'])) : ?>

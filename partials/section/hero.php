@@ -46,10 +46,10 @@ $badge_swiss = get_field('badge_swiss', 'option');
                 </div>
                 <?php if (!empty($section_hero['image']['url'])) : ?>
                     <div class="section-intro-image">
-                        <img src="<?= $section_hero['image']['url']; ?>" fetchpriority="high" alt="<?= $section_hero['image']['alt']; ?>">
+                        <img src="<?= esc_url($section_hero['image']['sizes']['section-hero-image'] ?? $section_hero['image']['url']); ?>" fetchpriority="high" alt="<?= esc_attr($section_hero['image']['alt'] ?? ''); ?>">
                         <?php if (!empty($badge_swiss)) : ?>
-                            <div class="badge-swiss" aria-label="<?= $badge_swiss['title']; ?>">
-                                <img src="<?= $badge_swiss['img']['url']; ?>" alt="<?= $badge_swiss['img']['alt']; ?>">
+                            <div class="badge-swiss" aria-label="<?= esc_attr($badge_swiss['title'] ?? ''); ?>">
+                                <img src="<?= esc_url($badge_swiss['img']['sizes']['logo-medium'] ?? $badge_swiss['img']['url']); ?>" alt="<?= esc_attr($badge_swiss['img']['alt'] ?? ''); ?>">
                             </div>
                         <?php endif; ?>
                     </div>

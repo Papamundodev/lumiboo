@@ -54,12 +54,12 @@ $theme_template_name = basename(__FILE__, ".php");
                             <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
                         </div>
                     </div>
-                    <?php if (!empty($section_hero['image']['section-hero-image']) || !empty($section_hero['image']['url'])) : ?>
+                    <?php if (!empty($section_hero['image']['url'])) : ?>
                         <div class="section-intro-image">
-                            <img src="<?= $section_hero['image']['section-hero-image']['url'] ?? $section_hero['image']['url']; ?>" fetchpriority="high" alt="<?= $section_hero['image']['section-hero-image']['alt'] ?? $section_hero['image']['alt']; ?>">
+                            <img src="<?= esc_url($section_hero['image']['sizes']['section-hero-image'] ?? $section_hero['image']['url']); ?>" fetchpriority="high" alt="<?= esc_attr($section_hero['image']['alt'] ?? ''); ?>">
                             <?php if (!empty($badge_swiss)) : ?>
                                 <div class="badge-swiss" aria-label="<?= $badge_swiss['title']; ?>">
-                                    <img src="<?= $badge_swiss['img']['url'] ?? $badge_swiss['img']['url']; ?>" fetchpriority="high" alt="<?= $badge_swiss['img']['alt'] ?? $badge_swiss['img']['alt']; ?>">
+                                    <img src="<?= esc_url($badge_swiss['img']['sizes']['logo-medium'] ?? $badge_swiss['img']['url']); ?>" fetchpriority="high" alt="<?= esc_attr($badge_swiss['img']['alt'] ?? ''); ?>">
                                 </div>
                             <?php endif; ?>
                         </div>
@@ -83,12 +83,12 @@ $theme_template_name = basename(__FILE__, ".php");
                     <div class="section-values-images">
                         <?php if (!empty($section_values['image_left']['url'])) : ?>
                             <div class="img-container image-left">
-                                <img src="<?= $section_values['image_left']['url']; ?>" alt="<?= $section_values['image_left']['alt']; ?>">
+                                <img src="<?= esc_url($section_values['image_left']['sizes']['portrait-medium'] ?? $section_values['image_left']['url']); ?>" alt="<?= esc_attr($section_values['image_left']['alt'] ?? ''); ?>">
                             </div>
                         <?php endif; ?>
                         <?php if (!empty($section_values['image_right']['url'])) : ?>
                             <div class="img-container image-right">
-                                <img src="<?= $section_values['image_right']['url']; ?>" alt="<?= $section_values['image_right']['alt']; ?>">
+                                <img src="<?= esc_url($section_values['image_right']['sizes']['portrait-small'] ?? $section_values['image_right']['url']); ?>" alt="<?= esc_attr($section_values['image_right']['alt'] ?? ''); ?>">
                             </div>
                         <?php endif; ?>
                     </div>

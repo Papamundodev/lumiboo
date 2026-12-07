@@ -19,10 +19,10 @@ $image_alt  = $label;
 
 if ($partial === '') {
     if (is_array($image)) {
-        $image_url = (string) ($image['url'] ?? '');
+        $image_url = (string) ($image['sizes']['section-wide-image'] ?? $image['url'] ?? '');
         $image_alt = (string) ($image['alt'] ?? $label);
     } elseif (is_numeric($image)) {
-        $image_url = (string) wp_get_attachment_image_url((int) $image, 'full');
+        $image_url = (string) (wp_get_attachment_image_url((int) $image, 'section-wide-image') ?: wp_get_attachment_image_url((int) $image, 'full'));
         $image_alt = (string) get_post_meta((int) $image, '_wp_attachment_image_alt', true) ?: $label;
     } elseif (is_string($image)) {
         $image_url = $image;

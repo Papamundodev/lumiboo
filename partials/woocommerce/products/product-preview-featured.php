@@ -83,7 +83,7 @@ $preview_print_badge_color = $preview_print_badge['color'] ?? '';
         <?php endif; ?>
         <?php if ($preview_image) : ?>
             <div class="product-preview-featured-footer-image">
-                <img src="<?= $preview_image['url']; ?>" alt="<?= $preview_image['alt']; ?>">
+                <img src="<?= esc_url($preview_image['sizes']['featured-product-image'] ?? $preview_image['url']); ?>" alt="<?= esc_attr($preview_image['alt'] ?? ''); ?>">
             </div>
         <?php endif; ?>
         <div class="product-preview-featured-footer-content">

@@ -20,7 +20,7 @@ $section_products = get_field('section_products', (int) get_option('page_for_pos
                     'target' => '_blank',
                 ],
                 'image' => $is_image ? [
-                    'url' => wp_get_attachment_image_url($attachment_id, 'large'),
+                    'url' => wp_get_attachment_image_url($attachment_id, 'section-hero-image') ?: wp_get_attachment_image_url($attachment_id, 'full'),
                     'alt' => get_post_meta($attachment_id, '_wp_attachment_image_alt', true),
                 ] : null,
             ],

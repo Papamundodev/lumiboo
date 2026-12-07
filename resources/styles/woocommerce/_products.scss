@@ -105,6 +105,10 @@
     }
     .content-wysiwyg {
       align-self: center;
+      text-align: center;
+      @media (width >= $breakpoint-xl) {
+        text-align: start;
+      }
     }
     .product-preview-featured-price {
       .product-price-container {

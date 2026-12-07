@@ -172,7 +172,7 @@ $text_mode    = (string) ($dossier['text_mode'] ?? Progress::MODE_NOT_ANSWERED);
                                     <label class="account-template">
                                         <input type="radio" name="template" value="<?= esc_attr($key); ?>" <?php checked($template, $key); ?>>
                                         <?php if ($image > 0) : ?>
-                                            <span class="img-container"><?= wp_get_attachment_image($image, 'medium', false, ['alt' => $label]); ?></span>
+                                            <span class="img-container"><?= wp_get_attachment_image($image, 'template-thumbnail', false, ['alt' => $label]) ?: wp_get_attachment_image($image, 'full', false, ['alt' => $label]); ?></span>
                                         <?php endif; ?>
                                         <span class="account-template-label"><?= esc_html($label); ?></span>
                                     </label>
@@ -182,7 +182,7 @@ $text_mode    = (string) ($dossier['text_mode'] ?? Progress::MODE_NOT_ANSWERED);
 
                         <?php if ($preview > 0) : ?>
                             <div class="perso-preview img-container">
-                                <?= wp_get_attachment_image($preview, 'large'); ?>
+                                <?= wp_get_attachment_image($preview, 'template-preview') ?: wp_get_attachment_image($preview, 'full'); ?>
                             </div>
                         <?php endif; ?>
 
@@ -266,7 +266,7 @@ $text_mode    = (string) ($dossier['text_mode'] ?? Progress::MODE_NOT_ANSWERED);
                         <div class="perso-option-row">
                             <?php if ((int) $config['example'] > 0) : ?>
                                 <div class="perso-option-example img-container">
-                                    <?= wp_get_attachment_image((int) $config['example'], 'large'); ?>
+                                    <?= wp_get_attachment_image((int) $config['example'], 'template-preview') ?: wp_get_attachment_image((int) $config['example'], 'full'); ?>
                                 </div>
                             <?php endif; ?>
                             <?php $render_file_field($field, $config); ?>

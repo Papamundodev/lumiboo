@@ -289,10 +289,11 @@
       display: flex;
       flex-direction: column;
       gap: $spacer-xl;
-      padding: 0 $spacer-xxl $spacer-xxl;
+      padding: 0 $spacer-lg $spacer-lg;
       border-radius: 0 0 $border-radius-square $border-radius-square;
 
       @media (width >= $breakpoint-xl) {
+        padding: 0 $spacer-xxl $spacer-xxl;
         grid-row: 3;
       }
     }
@@ -314,14 +315,65 @@
         vertical-align: top;
       }
 
-      thead th {
-        font-weight: $font-weight-bold;
-        padding-block-start: $spacer-lg;
-      }
-
       .product-total,
       td:last-child {
         text-align: end;
+      }
+
+      &.lumiboo-summary {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+
+        tbody,
+        tfoot {
+          display: block;
+          width: 100%;
+        }
+
+        tr {
+          display: flex;
+          flex-direction: column;
+        }
+
+        th,
+        td {
+          display: block;
+          width: 100%;
+          text-align: start;
+        }
+
+        @media (width >= $breakpoint-md) {
+          display: table;
+
+          tbody {
+            display: table-row-group;
+          }
+
+          tfoot {
+            display: table-footer-group;
+          }
+
+          tr {
+            display: table-row;
+          }
+
+          th,
+          td {
+            display: table-cell;
+            width: auto;
+          }
+
+          .product-total,
+          td:last-child {
+            text-align: end;
+          }
+        }
+      }
+
+      thead th {
+        font-weight: $font-weight-bold;
+        padding-block-start: $spacer-lg;
       }
 
       dl.variation,
@@ -341,7 +393,9 @@
 
       tbody tr:first-child th,
       tbody tr:first-child td {
-        padding-block-start: $spacer-lg;
+        @media (width >= $breakpoint-md) {
+          padding-block-start: $spacer-lg;
+        }
       }
 
       .lumiboo-summary__row th {
@@ -360,7 +414,26 @@
       .lumiboo-summary__price {
         @include text-sm-md;
         font-weight: $font-weight-bold;
-        white-space: nowrap;
+        white-space: normal;
+
+        @media (width >= $breakpoint-md) {
+          white-space: nowrap;
+        }
+      }
+
+      .lumiboo-summary__price {
+        color: $primary-color;
+        @media (width <= $breakpoint-sm) {
+          padding-block: 0;
+        }
+      }
+
+      td.lumiboo-summary__price:empty {
+        display: none;
+
+        @media (width >= $breakpoint-md) {
+          display: table-cell;
+        }
       }
 
       .lumiboo-summary__value {
@@ -370,7 +443,14 @@
 
       tfoot tr:first-child th,
       tfoot tr:first-child td {
-        padding-block-start: $spacer-xl;
+        @media (width >= $breakpoint-sm) {
+          padding-block-start: $spacer-xl;
+        }
+      }
+      tfoot tr:first-child th {
+        @media (width <= $breakpoint-sm) {
+          padding-block-end: 0;
+        }
       }
 
       .order-total th,

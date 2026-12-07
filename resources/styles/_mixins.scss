@@ -145,7 +145,7 @@
   @include heading-base;
 
   @media (width <=$breakpoint-md) {
-    font-size: 2.3rem;
+    font-size: $font-size-bg;
   }
 }
 
@@ -155,7 +155,7 @@
   @include heading-base;
 
   @media (width <=$breakpoint-md) {
-    font-size: 2.3rem;
+    font-size: $font-size-xxl;
   }
 }
 
@@ -804,21 +804,6 @@
 }
 
 @mixin dropdown-custom-hover-open($color: $default-color) {
-  overflow: hidden;
-
-  //hover and focus states
-  &:focus-visible {
-    @include button-focus-within;
-  }
-
-  &:focus-within:has(.nav-link:focus-visible) {
-    outline: $spacer-xs solid $focus-within-color;
-
-    .dropdown-menu {
-      outline: none;
-    }
-  }
-
   .dropdown-link {
     border-radius: $border-radius-md;
     transition:
@@ -827,7 +812,6 @@
   }
 
   .dropdown-menu {
-    //position absolute
     position: absolute;
     z-index: 20;
     opacity: 0;
@@ -835,14 +819,19 @@
     top: calc((#{$header-height} / 2) + #{$spacer-lg} * 2);
     visibility: hidden;
     pointer-events: none;
-    width: fit-content;
+    width: 100%;
     max-width: 100%;
     height: fit-content;
     background-color: transparent;
-  }
-  &:hover {
-    overflow: initial;
+    border-block-start: none;
+    padding-block-start: $spacer-lg;
 
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &.is-open {
     .dropdown-link {
       cursor: pointer;
       background-color: $secondary-color;
@@ -853,17 +842,16 @@
     }
 
     .dropdown-menu {
-      // animation
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
       transition:
         opacity 0.3s ease-in-out,
         visibility 0.3s ease-in-out;
-      width: 100%;
-      transition: 0;
-      border-block-start: none;
-      padding-block-start: $spacer-lg;
+
+      @starting-style {
+        opacity: 0;
+      }
     }
   }
 }

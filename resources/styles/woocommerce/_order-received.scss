@@ -108,7 +108,7 @@
     padding: $spacer-xl;
     background-color: $primary-color;
     color: $contrast-color;
-    @include border-squircle(100px, $border-radius-lg);
+    @include border-squircle(100px, $border-radius-square);
     box-shadow: $box-shadow-default;
 
     .lumiboo-account-card__title {
@@ -250,19 +250,26 @@
 
     td.booking-actions {
       text-align: end;
+
+      &::before {
+        display: none;
+      }
     }
   }
 
   .woocommerce-customer-details address {
     @include text-default;
     margin: 0;
-    padding: $spacer-lg $spacer-xl;
     border: 0;
     border-inline-start: 4px solid $primary-color;
     border-radius: $border-radius-rounded;
     background-color: $white-color;
     color: $default-color;
     font-style: normal;
+    padding: $spacer-md;
+    @media (width >= $breakpoint-sm) {
+      padding: $spacer-lg $spacer-md;
+    }
 
     p {
       margin: 0;

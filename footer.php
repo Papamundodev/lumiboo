@@ -76,7 +76,7 @@ do_action('theme_faq_render');
 <?php if (!(function_exists('is_checkout') && is_checkout()) && !is_page_template('page-templates/special-request.php')) :
     $form_title = function_exists('get_field') ? get_field('form_title', 'option') : '';
     $form_image = function_exists('get_field') ? get_field('form_preview_image', 'option') : null;
-    $form_image_url = is_array($form_image) ? ($form_image['url'] ?? '') : '';
+    $form_image_url = is_array($form_image) ? ($form_image['sizes']['section-hero-image'] ?? $form_image['url'] ?? '') : '';
     $form_image_alt = is_array($form_image) ? ($form_image['alt'] ?? '') : '';
 ?>
     <section id="section-contact-form" aria-labelledby="section-form-title" class="section-contact-form container-right">
@@ -113,7 +113,7 @@ if (!empty($section_event_gallery)) :
                 <?php foreach ($section_event_gallery['gallery_links'] as $image) : ?>
                     <div class="img-container-wrapper">
                         <div class="img-container">
-                            <img src="<?= $image['image']['url'] ?>" alt="<?= $image['image']['alt'] ?>">
+                            <img src="<?= esc_url($image['image']['sizes']['event-gallery-image'] ?? $image['image']['url'] ?? ''); ?>" alt="<?= esc_attr($image['image']['alt'] ?? ''); ?>">
                         </div>
 
                         <div class="img-title"><?= $image['link']['title'] ?></div>
@@ -137,7 +137,7 @@ if (!empty($section_event_gallery)) :
                         <div class="footer-content">
                             <?php if (!empty($section_footer['content']['logo'])) : ?>
                                 <div class="footer-logo logo-container">
-                                    <img src="<?= $section_footer['content']['logo']['url'] ?>" alt="<?= $section_footer['content']['logo']['alt'] ?? 'Logo' ?>">
+                                    <img src="<?= esc_url($section_footer['content']['logo']['sizes']['logo-medium'] ?? $section_footer['content']['logo']['url'] ?? ''); ?>" alt="<?= esc_attr($section_footer['content']['logo']['alt'] ?? 'Logo'); ?>">
                                 </div>
                             <?php endif; ?>
                             <div class="content-wysiwyg">
@@ -213,17 +213,16 @@ if (!empty($section_event_gallery)) :
                                     <h3><?= $section_footer['contact']['title']; ?></h3>
                                 <?php endif; ?>
                                 <div class="footer-contact-items">
-                                    <div class="item phone">
-                                        <?php if (!empty($phone_icon)) : ?>
-                                            <div class="svg-container">
-                                                <?= Base::inline_svg_from_attachment($phone_icon) ?? Base::inline_svg('phone.svg'); ?>
-                                            </div>
-                                        <?php endif; ?>
-                                        <?php if (!empty($section_footer['contact']['phone'])) : ?>
-                                            <span><?= $section_footer['contact']['phone']; ?></span>
-                                        <?php endif; ?>
-                                        <a href="tel:<?= $section_footer['contact']['phone']; ?>"></a>
-                                    </div>
+                                    <?php if (!empty($section_footer['contact']['phone'])) : ?>
+                                        <a class="item phone" href="<?= esc_url('tel:' . preg_replace('/\s+/u', '', $section_footer['contact']['phone'])); ?>">
+                                            <?php if (!empty($phone_icon)) : ?>
+                                                <div class="svg-container" aria-hidden="true">
+                                                    <?= Base::inline_svg_from_attachment($phone_icon) ?? Base::inline_svg('phone.svg'); ?>
+                                                </div>
+                                            <?php endif; ?>
+                                            <span><?= esc_html($section_footer['contact']['phone']); ?></span>
+                                        </a>
+                                    <?php endif; ?>
                                     <div class="item mail">
                                         <?php if (!empty($mail_icon)) : ?>
                                             <div class="svg-container">

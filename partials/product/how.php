@@ -10,7 +10,7 @@ $section = $args['section_how'] ?? [];
         <div class="product-how">
             <?php if (!empty($section['image']['url'])) : ?>
                 <div class="product-how-image img-container">
-                    <img src="<?= esc_url($section['image']['url']); ?>" alt="<?= esc_attr($section['image']['alt']); ?>" loading="lazy">
+                    <img src="<?= esc_url($section['image']['sizes']['section-wide-image'] ?? $section['image']['url']); ?>" alt="<?= esc_attr($section['image']['alt'] ?? ''); ?>" loading="lazy">
                 </div>
             <?php endif; ?>
             <div class="product-how-content">

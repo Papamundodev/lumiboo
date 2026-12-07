@@ -1,7 +1,9 @@
 @use "../mixins" as *;
 @use "../design-tokens/colors" as *;
+@use "../design-tokens/fonts" as *;
+@use "../design-tokens/tokens" as *;
 @use "../utilities/spacer" as *;
-
+@use "../utilities/container" as *;
 p {
   @include text-default;
 }
@@ -36,7 +38,7 @@ p {
 
 // LINKS
 
-a:not(.btn):not(.nav-link) {
+a:not(.btn):not(.nav-link) :not(.button-pill-primary) {
   @include link;
 }
 
@@ -90,6 +92,10 @@ section {
   align-items: center;
   justify-content: center;
   margin-block-end: $spacer-xxl;
+  padding-inline: $spacer-md;
+  @media (width >= $breakpoint-xl) {
+    padding-inline: 0;
+  }
   &:has(.content-wysiwyg) {
     .section-title {
       &:after {

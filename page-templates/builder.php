@@ -9,10 +9,9 @@ get_header();
 $object = get_queried_object();
 $theme_template_name = basename(__FILE__, ".php");
 
-$section_intro = get_field('section_intro', $object->ID) ?: [];
-
 /** partial (partials/section/…) => champ ACF du groupe "Builder — sections" */
 $builder_sections = [
+    'intro'             => 'section_intro',
     'values'            => 'section_values',
     'products-featured' => 'section_products',
     'step-enum'         => 'section_step_enum',
@@ -20,7 +19,6 @@ $builder_sections = [
     'left-right'        => 'section_left_right',
     'accordion'         => 'section_accordion',
     'gallery'           => 'section_gallery',
-    'carrousel-left'    => 'section_carrousel_left',
 ];
 
 $sections = [];
@@ -35,18 +33,27 @@ foreach ($builder_sections as $partial => $field_name) {
     }
 }
 
+foreach (get_field('wysiwyg_group', $object->ID) ?: [] as $row) {
+    $wysiwyg = $row['section_wysiwyg'] ?? [];
+    if (Base::has_content($wysiwyg)) {
+        $sections[] = [
+            'partial' => 'wysiwyg',
+            'args'    => ['section_wysiwyg' => $wysiwyg],
+            'order'   => (int) ($wysiwyg['order'] ?? 0),
+        ];
+    }
+}
+
 /** Chiffres rendus par le mu-plugin odometer. `section_chiffres` est un répéteur : l'ordre de la section est celui de la première ligne. */
 if (class_exists('\OdometerPlugin\Odometer') && \OdometerPlugin\Odometer::shouldRender()) {
     $section_chiffres = get_field('section_chiffres', $object->ID) ?: [];
     $sections[] = ['partial' => 'chiffres', 'args' => [], 'order' => (int) ($section_chiffres[0]['order'] ?? 0)];
 }
+
+usort($sections, fn($a, $b) => $a['order'] <=> $b['order']);
 ?>
 
 <main id="main-<?= $theme_template_name ?>" class="main" role="main">
-
-    <?php if (Base::has_content($section_intro)) : ?>
-        <?php get_template_part('partials/section/intro', null, ['section_intro' => $section_intro]); ?>
-    <?php endif; ?>
 
     <?php if (!empty($sections)) : ?>
         <div class="builder">

@@ -1,6 +1,7 @@
 @use "../design-tokens/colors" as *;
 @use "../design-tokens/tokens" as *;
 @use "../design-tokens/fonts" as *;
+@use "../utilities/spacer" as *;
 @use "../mixins" as *;
 
 .section-faq {
@@ -11,9 +12,52 @@
       font-weight: $font-weight-semibold;
       @include text-md;
     }
+
+    .plusminus-button {
+      position: relative;
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+
+      &:before,
+      &:after {
+        content: "";
+        display: block;
+        background-color: $primary-color;
+        position: absolute;
+        top: 50%;
+        left: 0;
+        transition: 0.35s;
+        width: 100%;
+        height: 2px;
+      }
+
+      &:before {
+        transform: translatey(-50%);
+      }
+
+      &:after {
+        transform: translatey(-50%) rotate(90deg);
+      }
+    }
   }
 
   .dropdown-details {
+    &[open] {
+      padding-block-end: $spacer-xs;
+
+      .plusminus-button {
+        &:before {
+          transform: translatey(-50%) rotate(-90deg);
+          opacity: 0;
+        }
+
+        &:after {
+          transform: translatey(-50%) rotate(0);
+        }
+      }
+    }
+
     .content-wysiwyg {
       color: $default-color;
       p {

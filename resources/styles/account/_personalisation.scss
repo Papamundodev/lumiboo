@@ -156,8 +156,11 @@
   .perso-text input[type="text"] {
     @include input-default;
     @include text-default;
-    width: 350px;
+    width: 100%;
     background-color: $white-color;
+    @media (width >= $breakpoint-md) {
+      width: 350px;
+    }
   }
 
   .perso-without {
@@ -241,10 +244,11 @@
       display: flex;
       flex-direction: column;
       gap: $spacer-xl;
-      padding-inline: $spacer-xl;
+      padding-inline: $spacer-md;
       @media (width >= $breakpoint-md) {
         display: grid;
         grid-template-columns: 50% 1fr;
+        padding-inline: $spacer-xl;
         align-items: end;
       }
     }
