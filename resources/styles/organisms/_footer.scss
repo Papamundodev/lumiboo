@@ -36,7 +36,7 @@
         width: $icon-lg;
         height: $icon-lg;
         padding: $spacer-sm;
-        border: 1.5px solid $button-slider-border-color;
+        border: $border-width solid $button-slider-border-color;
         border-radius: $border-radius-circle;
         background-color: $button-slider-background-color;
         transition: background-color 0.3s ease-in-out;
@@ -291,7 +291,7 @@ section.section-product-gallery {
       display: flex;
       flex-wrap: wrap;
       gap: $spacer-xl;
-      border-block-end: 1px solid $tertiary-shade-color;
+      border-block-end: $border-width solid $tertiary-shade-color;
       justify-content: space-between;
       padding-block-end: $spacer-xxl;
       @media (width >= $breakpoint-md) {
@@ -396,10 +396,15 @@ section.section-product-gallery {
           @include text-default;
           font-weight: $font-weight-semibold;
           text-transform: uppercase;
+          color: $primary-color;
         }
         @media (width >= $breakpoint-xl) {
           text-align: start;
         }
+      }
+      .title {
+        @include text-default;
+        font-weight: $font-weight-regular;
       }
       .items {
         display: flex;
@@ -477,7 +482,7 @@ section.section-product-gallery {
         color: $default-color;
         transition: color 0.3s ease-in-out;
         @media (width >= $breakpoint-xl) {
-          border-inline-end: 1px solid $default-color;
+          border-inline-end: $border-width solid $default-color;
           padding-inline-end: $spacer-md;
         }
         &:hover {

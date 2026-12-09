@@ -112,7 +112,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        border: 1.5px solid $primary-color;
+        border: $border-width solid $primary-color;
         padding: $spacer-xs $spacer-sm;
         border-radius: $border-radius-md;
         width: fit-content;
@@ -185,8 +185,17 @@
         margin-block-end: $spacer-xl;
         border-radius: $border-radius-circle;
         shape-outside: circle(50%);
-        border: 1px solid $primary-color;
-        @include button-shadow;
+        border: $border-width solid $primary-color;
+        box-shadow: $box-shadow-primary;
+        transition: box-shadow 0.3s ease-in-out;
+        &:hover {
+          box-shadow: $box-shadow-hover;
+          transition: box-shadow 0.3s ease-in-out;
+        }
+        &:active {
+          box-shadow: $box-shadow-active;
+          transition: box-shadow 0.3s ease-in-out;
+        }
         @media (width >= $breakpoint-xxl) {
           float: right;
           margin: 0 0 calc($spacer-xl * -1) $spacer-md;

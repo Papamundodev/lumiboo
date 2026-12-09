@@ -38,7 +38,7 @@
   }
 
   .lumiboo-options-desc {
-    border: 1.5px solid $primary-color;
+    border: $border-width solid $primary-color;
     width: fit-content;
     padding: $spacer-md $spacer-md $spacer-md $spacer-xl;
     border-radius: $border-radius-md;
@@ -83,7 +83,7 @@
     .yith-wapo-option-value {
       appearance: none;
       width: fit-content;
-      border: 2px solid $primary-color;
+      border: $border-width solid $primary-color;
       border-radius: $border-radius-md;
       color: $primary-color;
       padding-block: $spacer-xs;
@@ -167,20 +167,23 @@
         justify-content: start;
         align-items: center;
         flex-direction: column;
-        border: 1px solid $primary-color;
+        border: $border-width solid $primary-color;
         width: fit-content;
         min-width: 100px;
         border-radius: $border-radius-md;
         padding-inline: $spacer-xs;
         padding-block: $spacer-md $spacer-lg;
         margin-block-end: $spacer-xl;
-        box-shadow: $box-shadow-default;
+        box-shadow: $box-shadow-primary;
         transition:
           background-color 0.4s ease-in-out,
+          color 0.4s ease-in-out,
           box-shadow 0.4s ease-in-out;
         &:hover {
           background-color: $secondary-tint-color;
-          transition: background-color 0.4s ease-in-out;
+          transition:
+            background-color 0.4s ease-in-out,
+            color 0.4s ease-in-out;
         }
         @media (width >= $breakpoint-md) {
           min-width: 130px;

@@ -7,7 +7,7 @@
 
 @mixin account-panel {
   background-color: $secondary-color;
-  box-shadow: $box-shadow-default;
+  box-shadow: $box-shadow-primary;
   color: $primary-color;
   padding: $spacer-xl;
   @include border-squircle(40px, $border-radius-square);
@@ -151,7 +151,7 @@
     align-items: center;
     height: auto;
     min-height: 40px;
-    border: 2px solid $primary-color;
+    border: $border-width solid $primary-color;
     border-radius: $border-radius-pill;
     background-color: $white-color;
     padding-inline: $spacer-md;
@@ -206,14 +206,17 @@
     color: $button-primary-text-color;
     padding: $spacer-md $spacer-lg;
     @include text-button;
-    @include button-shadow;
+    box-shadow: $box-shadow-primary;
     transition:
       background-color 0.3s ease-in-out,
-      color 0.3s ease-in-out;
+      color 0.3s ease-in-out,
+      box-shadow 0.3s ease-in-out;
 
     &:hover {
       background-color: $background-hover-primary-color;
       color: $button-primary-hover-text-color;
+      box-shadow: $box-shadow-hover;
+      transition: box-shadow 0.3s ease-in-out;
     }
   }
 
@@ -294,7 +297,7 @@
     thead th {
       color: $primary-color;
       text-transform: uppercase;
-      border-block-end: 2px solid $tertiary-shade-color;
+      border-block-end: $border-width solid $tertiary-shade-color;
     }
 
     .product-name a,
@@ -353,14 +356,17 @@
       text-decoration: none;
       @include text-sm;
       font-weight: $font-weight-semibold;
-      @include button-shadow;
+      box-shadow: $box-shadow-primary;
       transition:
         background-color 0.3s ease-in-out,
-        color 0.3s ease-in-out;
+        color 0.3s ease-in-out,
+        box-shadow 0.3s ease-in-out;
 
       &:hover {
         background-color: $background-hover-primary-color;
         color: $button-primary-hover-text-color;
+        box-shadow: $box-shadow-hover;
+        transition: box-shadow 0.3s ease-in-out;
       }
     }
 

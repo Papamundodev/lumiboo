@@ -8,8 +8,14 @@
   color: $default-color;
 
   summary {
+    transition: box-shadow 0.3s ease-in-out;
+    &:hover {
+      box-shadow: $box-shadow-primary;
+      transition: box-shadow 0.3s ease-in-out;
+    }
     .dropdown-title {
       font-weight: $font-weight-semibold;
+      padding-inline-start: $spacer-sm;
       @include text-md;
     }
 

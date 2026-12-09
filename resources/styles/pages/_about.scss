@@ -254,6 +254,12 @@
     max-width: 120ch;
     margin-inline: auto;
     margin-block-end: $spacer-xl;
+    text-align: center;
+    p {
+      @include text-md;
+      font-weight: $font-weight-regular;
+      color: $primary-color;
+    }
   }
   .items {
     display: flex;

@@ -84,7 +84,7 @@
       display: block;
       overflow: hidden;
       aspect-ratio: 16 / 9;
-      border: 3px solid transparent;
+      border: $border-width solid transparent;
       border-radius: $border-radius-rounded;
       background-color: $white-color;
       transition: border-color 0.3s ease-in-out;

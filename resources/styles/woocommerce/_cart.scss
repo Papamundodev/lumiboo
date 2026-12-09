@@ -119,7 +119,7 @@
             min-width: 200px;
             min-height: 42px;
             padding: $spacer-sm $spacer-md;
-            border: 2px solid $tertiary-shade-color;
+            border: $border-width solid $tertiary-shade-color;
             border-radius: $border-radius-md;
           }
         }
@@ -178,13 +178,21 @@
       padding: $spacer-md $spacer-xl;
       text-transform: uppercase;
       @include text-button;
-      @include button-shadow;
-
+      box-shadow: $box-shadow-primary;
+      transition: box-shadow 0.3s ease-in-out;
       &:hover {
+        box-shadow: $box-shadow-hover;
         background-color: $background-hover-primary-color;
         color: $button-primary-hover-text-color;
+        transition:
+          box-shadow 0.3s ease-in-out,
+          background-color 0.3s ease-in-out,
+          color 0.3s ease-in-out;
       }
-
+      &:active {
+        box-shadow: $box-shadow-active;
+        transition: box-shadow 0.3s ease-in-out;
+      }
       &:disabled {
         opacity: 0.5;
         cursor: not-allowed;

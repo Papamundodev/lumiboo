@@ -148,7 +148,7 @@
 
   .review-reply {
     padding-inline-start: $spacer-md;
-    border-inline-start: 2px solid $primary-color;
+    border-inline-start: $border-width solid $primary-color;
 
     p {
       @include text-sm;

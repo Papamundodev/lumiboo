@@ -13,20 +13,35 @@
 
 .button-background-primary {
   @include button-background-primary;
-  @include button-shadow;
+  box-shadow: $box-shadow-primary;
+  &:hover {
+    box-shadow: $box-shadow-hover;
+  }
+  &:active {
+    box-shadow: $box-shadow-active;
+  }
 }
 
 .button-background-secondary {
   @include button-background-secondary;
-  @include button-shadow(
-    $color: $secondary-color,
-    $inset-color: $primary-color
-  );
+  box-shadow: $box-shadow-secondary;
+  &:hover {
+    box-shadow: $box-shadow-hover-secondary;
+  }
+  &:active {
+    box-shadow: $box-shadow-active;
+  }
 }
 
 .button-background-tertiary {
   @include button-background-tertiary;
-  @include button-shadow($color: $tertiary-color, $inset-color: $primary-color);
+  box-shadow: $box-shadow-primary;
+  &:hover {
+    box-shadow: $box-shadow-hover;
+  }
+  &:active {
+    box-shadow: $box-shadow-active;
+  }
 }
 
 .button-tag {
@@ -59,7 +74,7 @@
   align-items: center;
   gap: $spacer-sm;
   padding: $spacer-xs $spacer-lg;
-  border: 1.5px solid $primary-color;
+  border: $border-width solid $primary-color;
   border-radius: $border-radius-pill;
   color: $primary-color;
   text-transform: uppercase;

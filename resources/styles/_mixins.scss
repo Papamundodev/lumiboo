@@ -299,22 +299,12 @@
   @include button-focus-within;
 }
 
-@mixin button-shadow($color: $primary-color, $inset-color: $default-color) {
-  box-shadow:
-    inset 0 -2px 0 $inset-color,
-    0 1px 2px $inset-color,
-    0 5px 12px -3px color-mix(in srgb, $color 60%, transparent);
-
-  &:active {
-    translate: 0 1px;
-    box-shadow: inset 0 2px 4px $inset-color;
-  }
-}
-
 @mixin button-background-primary {
   width: fit-content;
   background-color: $button-primary-background-color;
-  transition: background-color 0.3s ease-in-out;
+  transition:
+    background-color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
   border-radius: $border-radius-pill;
   button,
   a,
@@ -328,7 +318,9 @@
     @include text-button;
   }
   &:hover {
-    transition: background-color 0.3s ease-in-out;
+    transition:
+      background-color 0.3s ease-in-out,
+      box-shadow 0.3s ease-in-out;
     background-color: $background-hover-primary-color;
     button,
     a,
@@ -343,7 +335,9 @@
 @mixin button-background-secondary {
   width: fit-content;
   background-color: $button-secondary-background-color;
-  transition: background-color 0.3s ease-in-out;
+  transition:
+    background-color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
   border-radius: $border-radius-pill;
   button,
   a,
@@ -357,7 +351,9 @@
     @include text-button;
   }
   &:hover {
-    transition: background-color 0.3s ease-in-out;
+    transition:
+      background-color 0.3s ease-in-out,
+      box-shadow 0.3s ease-in-out;
     background-color: $background-hover-secondary-color;
     button,
     a,
@@ -372,7 +368,9 @@
 @mixin button-background-tertiary {
   width: fit-content;
   background-color: $button-tertiary-background-color;
-  transition: background-color 0.3s ease-in-out;
+  transition:
+    background-color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
   border-radius: $border-radius-pill;
   button,
   a,
@@ -386,7 +384,9 @@
     @include text-button;
   }
   &:hover {
-    transition: background-color 0.3s ease-in-out;
+    transition:
+      background-color 0.3s ease-in-out,
+      box-shadow 0.3s ease-in-out;
     background-color: $background-hover-tertiary-color;
     button,
     a,
@@ -403,9 +403,10 @@
   background-color: $background-color;
   transition:
     background-color 0.3s ease-in-out,
+    color 0.3s ease-in-out,
     border-color 0.3s ease-in-out;
   border-radius: $border-radius-pill;
-  border: 2px solid $button-quaternary-border-color;
+  border: $border-width solid $button-quaternary-border-color;
   button,
   a,
   input[type="submit"] {
@@ -419,6 +420,7 @@
   &:hover {
     transition:
       background-color 0.3s ease-in-out,
+      color 0.3s ease-in-out,
       border-color 0.3s ease-in-out;
     background-color: $background-hover-quaternary-color;
     border-color: $background-hover-quaternary-color;
@@ -545,7 +547,7 @@
       background-color: $hover-background-color;
       cursor: pointer;
       transition: background-color 0.3s ease-in-out;
-
+      box-shadow: $box-shadow-hover;
       svg {
         [fill]:not([fill="none"]) {
           fill: $hover-color;
@@ -554,22 +556,17 @@
           stroke: $hover-color;
         }
       }
-      box-shadow:
-        inset 0 -2px 0 $primary-color,
-        0 1px 2px $primary-color,
-        0 5px 12px -3px color-mix(in srgb, $primary-color 60%, transparent);
+      box-shadow: $box-shadow-primary;
+      transition: box-shadow 0.3s ease-in-out;
     }
     &:focus-visible,
     &:focus {
       border-radius: $border-radius-circle;
     }
-    box-shadow:
-      inset 0 -2px 0 $primary-color,
-      0 1px 2px $primary-color,
-      0 5px 12px -3px color-mix(in srgb, $primary-color 60%, transparent);
+    box-shadow: $box-shadow-primary;
     &:active {
       translate: 0 1px;
-      box-shadow: inset 0 2px 4px $background-color;
+      box-shadow: $box-shadow-active;
     }
   }
 }
@@ -658,13 +655,15 @@
     align-items: center;
     justify-content: center;
     background-color: $button-slider-background-color;
-    border: 1.5px solid $button-slider-border-color;
+    border: $border-width solid $button-slider-border-color;
+    box-shadow: $box-shadow-primary;
     width: $icon-lg;
     height: $icon-lg;
     opacity: 1;
     transition:
       background-color 0.3s ease-in-out,
-      border-color 0.3s ease-in-out;
+      border-color 0.3s ease-in-out,
+      box-shadow 0.3s ease-in-out;
 
     svg {
       width: 100%;
@@ -681,10 +680,12 @@
     &:hover {
       background-color: $button-slider-background-hover-color;
       border-color: $button-slider-hover-border-color;
+      box-shadow: $box-shadow-hover;
       cursor: pointer;
       transition:
         background-color 0.3s ease-in-out,
-        border-color 0.3s ease-in-out;
+        border-color 0.3s ease-in-out,
+        box-shadow 0.3s ease-in-out;
 
       svg path {
         stroke: $button-slider-hover-svg-color;
@@ -693,6 +694,10 @@
           stroke 0.3s ease-in-out,
           fill 0.3s ease-in-out;
       }
+    }
+    &:active {
+      box-shadow: $box-shadow-active;
+      transition: box-shadow 0.3s ease-in-out;
     }
   }
 }
@@ -899,11 +904,11 @@
 }
 
 @mixin dropdown-details {
-  border-block-end: 2px solid $default-color;
+  border-block-end: $border-width solid $default-color;
   scroll-margin-top: calc(var(--header-height, 0px) + 16px);
 
   &:first-of-type {
-    border-block-start: 2px solid $default-color;
+    border-block-start: $border-width solid $default-color;
   }
 
   &::marker {
@@ -1000,12 +1005,15 @@
 
 @mixin input-default {
   width: 100%;
-  border: 2px solid $primary-color;
+  border: $border-width solid $primary-color;
   color: $primary-color;
   border-radius: $border-radius-pill;
   appearance: none;
   padding-inline: $spacer-md;
   padding-block: $spacer-sm;
+  &[placeholder] {
+    @include text-sm;
+  }
   &:is(textarea) {
     border-radius: $border-radius-rounded;
     padding-block: $spacer-md;

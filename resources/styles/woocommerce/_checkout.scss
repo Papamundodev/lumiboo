@@ -10,7 +10,7 @@
   width: 100%;
   min-height: 42px;
   padding: $spacer-sm $spacer-md;
-  border: 2px solid transparent;
+  border: $border-width solid transparent;
   border-radius: $border-radius-md;
   background-color: $white-color;
   color: $default-color;
@@ -32,15 +32,21 @@
   padding: $spacer-sm $spacer-md;
   text-transform: uppercase;
   @include text-sm;
-  @include button-shadow;
-  transition:
-    background-color 0.3s ease-in-out,
-    color 0.3s ease-in-out;
-
+  box-shadow: $box-shadow-primary;
   &:hover {
+    box-shadow: $box-shadow-hover;
     background-color: $background-hover-primary-color;
     color: $button-primary-hover-text-color;
+    transition: box-shadow 0.3s ease-in-out;
   }
+  &:active {
+    box-shadow: $box-shadow-active;
+    transition: box-shadow 0.3s ease-in-out;
+  }
+  transition:
+    background-color 0.3s ease-in-out,
+    color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
 }
 
 .woocommerce-checkout #main-page {
@@ -235,7 +241,7 @@
       align-items: center;
       height: auto;
       min-height: 42px;
-      border: 2px solid transparent;
+      border: $border-width solid transparent;
       border-radius: $border-radius-md;
       background-color: $white-color;
       padding-inline: $spacer-md;

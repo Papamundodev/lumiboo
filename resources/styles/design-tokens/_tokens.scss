@@ -31,6 +31,8 @@ $img-sizes: (
   "default": $img-default,
 );
 
+$border-width: 1.5px;
+
 /* ------- border-radius ------- */
 
 $border-radius-sharp: 0.02em;
@@ -69,4 +71,19 @@ $box-shadow-default:
   0 0.5px 1px $tertiary-shade-color,
   0 2px 6px -2px color-mix(in srgb, $tertiary-shade-color 60%, transparent);
 
-$box-shadow-active: inset 0 2px 4px $background-color;
+$box-shadow-primary:
+  0 3px 6px 0 color-mix(in srgb, $primary-color 20%, transparent),
+  inset 0 -3px 4px 0 color-mix(in srgb, black 35%, transparent);
+
+$box-shadow-secondary:
+  0 3px 6px 0 color-mix(in srgb, $secondary-shade-color 40%, transparent),
+  inset 0 -3px 4px 0 color-mix(in srgb, black 10%, transparent);
+
+$box-shadow-hover: 0 2px 4px 0
+  color-mix(in srgb, $primary-color 30%, transparent);
+
+$box-shadow-hover-secondary: 0 2px -2px 0
+  color-mix(in srgb, $primary-color 30%, transparent);
+
+$box-shadow-active: inset 0 4px 4px 0
+  color-mix(in srgb, $primary-color 20%, transparent);
