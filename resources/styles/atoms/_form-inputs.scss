@@ -84,6 +84,7 @@ form {
     option {
       background-color: $tertiary-shade-color;
       color: $primary-color;
+      text-transform: capitalize;
       &:hover {
         background-color: $secondary-color;
         color: $primary-color;
@@ -109,15 +110,15 @@ form {
       }
 
       &::picker(select) {
-        background-color: $tertiary-shade-color;
-        border: $border-width solid $tertiary-color;
+        background-color: $contrast-color;
+        border: $border-width solid $contrast-color;
         border-radius: $border-radius-rounded;
         color: $primary-color;
         cursor: pointer;
       }
 
       option {
-        background-color: $tertiary-shade-color;
+        background-color: $contrast-color;
         color: $primary-color;
         padding: $spacer-xs $spacer-sm;
 
@@ -221,7 +222,7 @@ form {
 
 input::placeholder,
 textarea::placeholder {
-  color: color-mix(in srgb, $primary-color 70%, $background-color 40%);
+  color: color-mix(in srgb, $secondary-shade-color 70%, $default-color 40%);
 }
 
 #special-request-form {

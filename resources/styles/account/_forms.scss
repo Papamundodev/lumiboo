@@ -10,6 +10,8 @@
   box-shadow: $box-shadow-primary;
   color: $primary-color;
   padding: $spacer-xl;
+  max-width: 800px;
+  margin-inline: auto;
   @include border-squircle(40px, $border-radius-square);
 
   @media (width >= $breakpoint-md) {

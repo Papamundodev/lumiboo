@@ -38,7 +38,7 @@ p {
 
 // LINKS
 
-a:not(.btn):not(.nav-link) :not(.button-pill-primary) {
+a:not(.btn):not(.nav-link):not(.button-pill-primary) {
   @include link;
 }
 
@@ -108,6 +108,9 @@ section {
         margin-inline: auto;
       }
     }
+  }
+  .content-wysiwyg p {
+    color: $primary-color;
   }
 }
 

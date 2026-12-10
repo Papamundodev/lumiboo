@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Booking product add to cart template.
  *
@@ -7,10 +8,10 @@
  * @package YITH\Booking\Templates
  */
 
-defined( 'YITH_WCBK' ) || exit;
+defined('YITH_WCBK') || exit;
 global $product;
 
-if ( ! $product->is_purchasable() ) {
+if (! $product->is_purchasable()) {
 	return;
 }
 /**
@@ -22,31 +23,31 @@ if ( ! $product->is_purchasable() ) {
  *
  * @return int
  */
-if ( ! apply_filters( 'yith_wcbk_show_booking_form', true ) ) {
+if (! apply_filters('yith_wcbk_show_booking_form', true)) {
 	return;
 }
 
 $form_action         = ! $product->is_confirmation_required() ? 'add-to-cart' : 'booking-request-confirmation';
-$add_to_cart_classes = array( 'yith-wcbk-add-to-cart-button', 'single_add_to_cart_button', 'button', 'alt' );
+$add_to_cart_classes = array('yith-wcbk-add-to-cart-button', 'single_add_to_cart_button', 'button', 'alt');
 
-if ( $product->is_confirmation_required() ) {
+if ($product->is_confirmation_required()) {
 	$add_to_cart_classes[] = 'yith-wcbk-add-to-cart-button--confirmation-required';
 }
-$add_to_cart_classes = implode( ' ', array_filter( $add_to_cart_classes ) );
+$add_to_cart_classes = implode(' ', array_filter($add_to_cart_classes));
 
 ?>
-<?php do_action( 'woocommerce_before_add_to_cart_form' ); ?>
+<?php do_action('woocommerce_before_add_to_cart_form'); ?>
 
 <form class="cart" method="post" enctype='multipart/form-data'>
 
-	<input type="hidden" name="<?php echo esc_attr( $form_action ); ?>" value="<?php echo esc_attr( $product->get_id() ); ?>"/>
+	<input type="hidden" name="<?php echo esc_attr($form_action); ?>" value="<?php echo esc_attr($product->get_id()); ?>" />
 
 	<?php
 	/**
 	 * DO_ACTION: yith_wcbk_before_booking_form
 	 * Hook to output something before the booking form.
 	 */
-	do_action( 'yith_wcbk_before_booking_form' );
+	do_action('yith_wcbk_before_booking_form');
 
 	/**
 	 * DO_ACTION: yith_wcbk_booking_form_start
@@ -56,7 +57,7 @@ $add_to_cart_classes = implode( ' ', array_filter( $add_to_cart_classes ) );
 	 *
 	 * @param WC_Product_Booking $product The bookable product.
 	 */
-	do_action( 'yith_wcbk_booking_form_start', $product );
+	do_action('yith_wcbk_booking_form_start', $product);
 
 	/**
 	 * DO_ACTION: yith_wcbk_booking_form_meta
@@ -66,7 +67,7 @@ $add_to_cart_classes = implode( ' ', array_filter( $add_to_cart_classes ) );
 	 *
 	 * @param WC_Product_Booking $product The bookable product.
 	 */
-	do_action( 'yith_wcbk_booking_form_meta', $product );
+	do_action('yith_wcbk_booking_form_meta', $product);
 
 	// 1. Date de l'événement
 	/**
@@ -77,7 +78,7 @@ $add_to_cart_classes = implode( ' ', array_filter( $add_to_cart_classes ) );
 	 *
 	 * @param WC_Product_Booking $product The bookable product.
 	 */
-	do_action( 'yith_wcbk_booking_form_content', $product );
+	do_action('yith_wcbk_booking_form_content', $product);
 
 	/**
 	 * DO_ACTION: yith_wcbk_booking_form_message
@@ -87,7 +88,7 @@ $add_to_cart_classes = implode( ' ', array_filter( $add_to_cart_classes ) );
 	 *
 	 * @param WC_Product_Booking $product The bookable product.
 	 */
-	do_action( 'yith_wcbk_booking_form_message', $product );
+	do_action('yith_wcbk_booking_form_message', $product);
 
 	/**
 	 * DO_ACTION: yith_wcbk_booking_form_end
@@ -97,28 +98,30 @@ $add_to_cart_classes = implode( ' ', array_filter( $add_to_cart_classes ) );
 	 *
 	 * @param WC_Product_Booking $product The bookable product.
 	 */
-	do_action( 'yith_wcbk_booking_form_end', $product );
+	do_action('yith_wcbk_booking_form_end', $product);
 	?>
 
-	<?php // 2. Formule + 3. Mode de retrait (WAPO options) + Texte inclus (Woocommerce::renderIncludedText) ?>
-	<?php do_action( 'woocommerce_before_add_to_cart_button' ); ?>
+	<?php // 2. Formule + 3. Mode de retrait (WAPO options) + Texte inclus (Woocommerce::renderIncludedText) 
+	?>
+	<?php do_action('woocommerce_before_add_to_cart_button'); ?>
 
 	<?php
 	/**
 	 * DO_ACTION: yith_wcbk_booking_before_add_to_cart_button
 	 * Hook to output something before the add-to-cart button in the booking form.
 	 */
-	do_action( 'yith_wcbk_booking_before_add_to_cart_button' );
+	do_action('yith_wcbk_booking_before_add_to_cart_button');
 	?>
 
-	<?php // WAPO JS fills #wapo-total-order-price; the booking JS toggles `disabled` on button[type=submit] in this form ?>
+	<?php // WAPO JS fills #wapo-total-order-price; the booking JS toggles `disabled` on button[type=submit] in this form 
+	?>
 	<div class="lumiboo-booking-total">
 		<div id="wapo-total-price-table" class="lumiboo-booking-total__price">
-			<span class="lumiboo-booking-total__label"><?php esc_html_e( 'Total estimé', 'theme_base' ); ?></span>
-			<span id="wapo-total-order-price" class="lumiboo-booking-total__amount"><?php echo wp_kses_post( wc_price( (float) $product->get_price() ) ); ?></span>
+			<span class="lumiboo-booking-total__label"><?php esc_html_e('Total', 'theme_base'); ?></span>
+			<span id="wapo-total-order-price" class="lumiboo-booking-total__amount"><?php echo wp_kses_post(wc_price((float) $product->get_price())); ?></span>
 		</div>
-		<button type="submit" class="<?php echo esc_attr( $add_to_cart_classes ); ?>"
-			disabled><?php esc_html_e( 'Réserver', 'theme_base' ); ?></button>
+		<button type="submit" class="<?php echo esc_attr($add_to_cart_classes); ?>"
+			disabled><?php esc_html_e('Réserver', 'theme_base'); ?></button>
 	</div>
 
 	<?php
@@ -127,10 +130,10 @@ $add_to_cart_classes = implode( ' ', array_filter( $add_to_cart_classes ) );
 	 * DO_ACTION: yith_wcbk_booking_after_add_to_cart_button
 	 * Hook to output something after the add-to-cart button in the booking form.
 	 */
-	do_action( 'yith_wcbk_booking_after_add_to_cart_button' );
+	do_action('yith_wcbk_booking_after_add_to_cart_button');
 	?>
 
-	<?php do_action( 'woocommerce_after_add_to_cart_button' ); ?>
+	<?php do_action('woocommerce_after_add_to_cart_button'); ?>
 </form>
 
-<?php do_action( 'woocommerce_after_add_to_cart_form' ); ?>
+<?php do_action('woocommerce_after_add_to_cart_form'); ?>

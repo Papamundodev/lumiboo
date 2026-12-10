@@ -66,10 +66,10 @@ $down_chevron = get_field('down_chevron', 'option') ?? null;
         <?php if (!empty($lp_pages)): ?>
             <div class="form-group dropdown">
                 <label for="cf_event_type">
-                    <span class="visually-hidden"><?= esc_html__('Type d\'évènement', 'theme_base'); ?></span>
+                    <span class="visually-hidden"><?= esc_html__('Type d\'événement', 'theme_base'); ?></span>
                     <select name="cf_event_type" id="cf_event_type">
                         <option value="" <?= $selected_event_type ? '' : 'selected'; ?>>
-                            <?= esc_html__('Type d\'évènement', 'theme_base'); ?>
+                            <?= esc_html__('Type d\'événement', 'theme_base'); ?>
                         </option>
                         <?php foreach ($lp_pages as $page):
                             $page_id = $page instanceof WP_Post ? (int) $page->ID : (int) ($page['ID'] ?? 0);

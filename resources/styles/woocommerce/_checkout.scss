@@ -91,7 +91,6 @@
   .checkout-form-shipping {
     padding-block-start: $spacer-xl;
     .content-wysiwyg p {
-      text-align: start;
       color: $default-color;
       @include text-sm;
     }
@@ -102,9 +101,6 @@
     padding: $spacer-xl;
     border-radius: $border-radius-md;
     margin-block-start: $spacer-xl;
-    .content-wysiwyg {
-      text-align: start;
-    }
   }
 
   .woocommerce {

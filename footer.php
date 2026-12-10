@@ -60,12 +60,6 @@ if (!empty($section_faq) && $has_faq) {
                 <?php endif; ?>
             </div>
             <?php do_action('theme_faq_render'); ?>
-            <?php $faq_archive_link = get_post_type_archive_link('faq'); ?>
-            <?php if ($faq_archive_link && !is_post_type_archive('faq')) : ?>
-                <div class="read-more-wrapper">
-                    <a href="<?= esc_url($faq_archive_link); ?>" class="read-more"><?= __('En savoir plus', 'theme_base'); ?></a>
-                </div>
-            <?php endif; ?>
         </div>
     </section>
 <?php }
@@ -107,6 +101,17 @@ if (!empty($section_event_gallery)) :
     <section class="section-event-gallery container">
         <div class="section-event-gallery-header">
             <h2 class="section-title"><?= strip_tags($section_event_gallery['title'], '<strong>'); ?></h2>
+            <div class="section-img animation-moving">
+                <div class="flying-img-container-primary">
+                    <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                </div>
+                <div class="flying-img-container-secondary">
+                    <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                </div>
+                <div class="flying-img-container-tertiary">
+                    <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                </div>
+            </div>
         </div>
         <?php if (!empty($section_event_gallery['gallery_links'])) : ?>
             <div class="section-event-gallery-content">
@@ -131,6 +136,19 @@ if (!empty($section_event_gallery)) :
     ?>
     <?php if (!empty($section_footer)) : ?>
         <section class="section-footer container">
+            <?php if (!empty(is_front_page())) : ?>
+                <div class="section-img animation-moving">
+                    <div class="flying-img-container-primary">
+                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                    </div>
+                    <div class="flying-img-container-secondary">
+                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                    </div>
+                    <div class="flying-img-container-tertiary">
+                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                    </div>
+                </div>
+            <?php endif; ?>
             <div class="section-footer-wrapper">
                 <div class="footer-left">
                     <?php if (!empty($section_footer['content'])) : ?>

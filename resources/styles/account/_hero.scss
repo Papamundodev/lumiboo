@@ -29,6 +29,10 @@
       .section-title {
         @include heading-xxl;
       }
+      .content-wysiwyg {
+        max-width: 90ch;
+        margin-inline: auto;
+      }
     }
     .chiffres-wrapper {
       background-color: $secondary-color;

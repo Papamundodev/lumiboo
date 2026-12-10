@@ -45,9 +45,8 @@
 
       .content-wysiwyg {
         max-width: 32ch;
-        color: $primary-color;
-
         p {
+          color: $primary-color;
           @include text-sm;
         }
       }
@@ -111,7 +110,6 @@
 
         .content-wysiwyg {
           color: $primary-color;
-          text-align: start;
           margin-block-end: $spacer-xxl;
         }
       }

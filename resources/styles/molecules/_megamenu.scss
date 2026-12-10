@@ -198,4 +198,22 @@
       }
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dropdown-menu > ul {
+      .nav-product .nav-link:hover .megamenu-title .arrow-container,
+      .nav-product .nav-link:focus-visible .megamenu-title .arrow-container {
+        animation: none;
+      }
+
+      .nav-product .megamenu-title,
+      .nav-landing .icon-container,
+      .nav-landing .nav-link:hover .icon-container,
+      .nav-landing .nav-link:focus-visible .icon-container,
+      .nav-landing .icon-container svg path,
+      .nav-contact .megamenu-contact-items .item span {
+        transition: none;
+      }
+    }
+  }
 }

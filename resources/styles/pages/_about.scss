@@ -145,12 +145,11 @@
       max-width: 50vw;
     }
     h3 {
-      @include heading-xxl;
+      @include heading-lg;
       margin-block-end: $spacer-xl;
     }
     .content-wysiwyg {
       color: $default-color;
-      text-align: start;
     }
   }
   .img-container {

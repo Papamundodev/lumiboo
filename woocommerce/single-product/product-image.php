@@ -32,7 +32,7 @@ $wrapper_classes   = apply_filters(
 		'images',
 	)
 );
-$product_badge = get_field('product_badge', $product->get_id()) ?? [];
+$badge_swiss_official = get_field('badge_swiss_official', 'option') ?? [];
 ?>
 <div class="<?php echo esc_attr(implode(' ', array_map('sanitize_html_class', $wrapper_classes))); ?>" data-columns="<?php echo esc_attr($columns); ?>" style="opacity: 0; transition: opacity .25s ease-in-out;">
 	<div class="woocommerce-product-gallery__wrapper img-container">
@@ -53,9 +53,9 @@ $product_badge = get_field('product_badge', $product->get_id()) ?? [];
 		do_action('woocommerce_product_thumbnails');
 		?>
 	</div>
-	<?php if ($product_badge) : ?>
-		<div class="badge-swiss" aria-label="<?= $product_badge['title']; ?>">
-			<img src="<?= esc_url($product_badge['sizes']['logo-medium'] ?? $product_badge['url'] ?? ''); ?>" fetchpriority="high" alt="<?= esc_attr($product_badge['alt'] ?? ''); ?>">
+	<?php if ($badge_swiss_official) : ?>
+		<div class="badge-swiss" aria-label="<?= $badge_swiss_official['title']; ?>">
+			<img src="<?= esc_url($badge_swiss_official['sizes']['logo-medium'] ?? $badge_swiss_official['url'] ?? ''); ?>" fetchpriority="high" alt="<?= esc_attr($badge_swiss_official['alt'] ?? ''); ?>">
 		</div>
 	<?php endif; ?>
 </div>

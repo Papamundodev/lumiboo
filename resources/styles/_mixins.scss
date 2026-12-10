@@ -859,6 +859,14 @@
       }
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dropdown-link,
+    &.is-open .dropdown-link,
+    &.is-open .dropdown-menu {
+      transition: none;
+    }
+  }
 }
 
 /* ------- FAQ ------- */
@@ -1013,6 +1021,7 @@
   padding-block: $spacer-sm;
   &[placeholder] {
     @include text-sm;
+    color: color-mix(in srgb, $secondary-shade-color 70%, $default-color 30%);
   }
   &:is(textarea) {
     border-radius: $border-radius-rounded;

@@ -64,6 +64,10 @@ if (animatedBoxes.length) {
 const desktopNav = document.querySelector(".navmenu-desktop");
 
 if (desktopNav) {
+  const OPEN_DELAY = 200;
+  const SWITCH_DELAY = 80;
+  const CLOSE_DELAY = 200;
+
   const dropdowns = Array.from(desktopNav.querySelectorAll(".dropdown-nav"))
     .map((el) => {
       const trigger = el.querySelector(".dropdown-title[aria-controls]");
@@ -71,15 +75,28 @@ if (desktopNav) {
         ? document.getElementById(trigger.getAttribute("aria-controls"))
         : null;
       return trigger && panel
-        ? { el, trigger, panel, hoverBlocked: false, closeTimer: null }
+        ? {
+            el,
+            trigger,
+            panel,
+            hoverBlocked: false,
+            openTimer: null,
+            closeTimer: null,
+          }
         : null;
     })
     .filter(Boolean);
+
+  const hasOpenDropdown = () =>
+    dropdowns.some(
+      (item) => !item.panel.hidden || item.el.classList.contains("is-open")
+    );
 
   const closeDropdown = (
     item,
     { restoreFocus = false, blockHover = false } = {}
   ) => {
+    clearTimeout(item.openTimer);
     clearTimeout(item.closeTimer);
     if (blockHover) item.hoverBlocked = true;
     if (item.panel.hidden && !item.el.classList.contains("is-open")) return;
@@ -90,6 +107,7 @@ if (desktopNav) {
   };
 
   const openDropdown = (item) => {
+    clearTimeout(item.openTimer);
     clearTimeout(item.closeTimer);
     dropdowns.forEach((other) => {
       if (other !== item) closeDropdown(other);
@@ -101,6 +119,7 @@ if (desktopNav) {
 
   dropdowns.forEach((item) => {
     item.trigger.addEventListener("click", () => {
+      clearTimeout(item.openTimer);
       const isOpen = item.trigger.getAttribute("aria-expanded") === "true";
       if (isOpen) {
         closeDropdown(item, { blockHover: true });
@@ -113,16 +132,22 @@ if (desktopNav) {
     item.el.addEventListener("pointerenter", (e) => {
       if (e.pointerType !== "mouse") return;
       clearTimeout(item.closeTimer);
-      if (!item.hoverBlocked) openDropdown(item);
+      if (item.hoverBlocked || item.el.classList.contains("is-open")) return;
+      clearTimeout(item.openTimer);
+      const delay = hasOpenDropdown() ? SWITCH_DELAY : OPEN_DELAY;
+      item.openTimer = setTimeout(() => {
+        if (!item.hoverBlocked) openDropdown(item);
+      }, delay);
     });
 
     item.el.addEventListener("pointerleave", (e) => {
       if (e.pointerType !== "mouse") return;
+      clearTimeout(item.openTimer);
       item.hoverBlocked = false;
       if (item.el.contains(document.activeElement)) return;
       item.closeTimer = setTimeout(() => {
         if (!item.el.contains(document.activeElement)) closeDropdown(item);
-      }, 120);
+      }, CLOSE_DELAY);
     });
 
     item.el.addEventListener("focusout", (e) => {
@@ -142,6 +167,7 @@ if (desktopNav) {
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     dropdowns.forEach((item) => {
+      clearTimeout(item.openTimer);
       if (item.trigger.getAttribute("aria-expanded") === "true") {
         const focusInside = item.el.contains(document.activeElement);
         closeDropdown(item, { restoreFocus: focusInside, blockHover: true });

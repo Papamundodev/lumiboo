@@ -748,7 +748,7 @@ class Form
         $rows .= self::emailRow('Email', sprintf('<a href="mailto:%1$s">%1$s</a>', esc_attr($data['email'])));
         $rows .= self::emailRow('Téléphone', sprintf('<a href="tel:%1$s">%1$s</a>', esc_attr($data['phone'])));
         if ($event_label !== '') {
-            $rows .= self::emailRow('Type d\'évènement', esc_html($event_label));
+            $rows .= self::emailRow('Type d\'événement', esc_html($event_label));
         }
         if ($client_label !== '') {
             $rows .= self::emailRow('Type de client', esc_html($client_label));

@@ -53,13 +53,6 @@
   }
 
   .product-accordion-item {
-    .dropdown-title {
-      @include text-default;
-      font-weight: $font-weight-bold;
-      color: $default-color;
-      text-transform: uppercase;
-    }
-
     &[open] .dropdown-title {
       color: $primary-color;
     }
@@ -68,7 +61,7 @@
   .product-accordion-content {
     display: grid;
     gap: $spacer-xl;
-    padding-block-end: $spacer-xl;
+    padding-block: $spacer-xl;
 
     &.has-image {
       @media (width >= $breakpoint-md) {
@@ -89,7 +82,6 @@
 
     .content-wysiwyg {
       color: $default-color;
-      text-align: start;
       max-width: 70ch;
 
       p {

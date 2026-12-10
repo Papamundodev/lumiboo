@@ -20,7 +20,9 @@
       align-self: center;
     }
     .content-wysiwyg {
-      text-align: start;
+      p {
+        color: $primary-color;
+      }
     }
     .section-intro-actions {
       margin-block-end: $spacer-xxl;
@@ -34,9 +36,6 @@
       .section-intro-actions {
         justify-content: center;
         align-items: center;
-      }
-      .content-wysiwyg {
-        text-align: center;
       }
     }
   }
@@ -156,6 +155,9 @@
     .section-title {
       text-align: center;
     }
+    .content-wysiwyg p {
+      color: $primary-color;
+    }
     @media (width >= $breakpoint-xl) {
       &:has(.content-wysiwyg) {
         .section-title {
@@ -216,10 +218,6 @@
         color: $primary-color;
         margin-block-end: $spacer-xs;
       }
-
-      .content-wysiwyg {
-        text-align: left;
-      }
     }
   }
   .second-row {
@@ -255,9 +253,6 @@
           font-weight: $font-weight-semibold;
           color: $primary-color;
           margin-block-end: $spacer-xs;
-        }
-        .content-wysiwyg {
-          text-align: left;
         }
       }
     }
@@ -812,6 +807,9 @@
       .content-wysiwyg {
         max-width: 35ch;
         text-align: center;
+        p {
+          color: $primary-color;
+        }
       }
     }
   }

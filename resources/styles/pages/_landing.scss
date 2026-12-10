@@ -8,6 +8,38 @@
 #main-landing-page {
   .section-intro {
     margin-block-end: $spacer-big;
+    #section-intro-title {
+      max-width: 20ch;
+    }
+    .section-intro-container {
+      justify-content: start;
+    }
+    .button-background-primary {
+      margin-block-start: $spacer-xl;
+    }
+    .section-intro-image {
+      max-height: 550px;
+    }
+    .badge-swiss {
+      position: absolute;
+      right: calc($spacer-xxl * -0.5);
+      bottom: calc($spacer-xl * -1);
+      max-width: 140px;
+      img {
+        backdrop-filter: blur(10px) brightness(1.2);
+        border-radius: $border-radius-circle;
+      }
+      @media (width >= $breakpoint-md) {
+        left: auto;
+        right: calc($spacer-xxl * -0.5);
+        bottom: calc($spacer-lg * -1);
+      }
+    }
+    .animation-moving {
+      left: calc($spacer-big * 1.5);
+      top: calc($spacer-big * -2);
+      bottom: auto;
+    }
   }
 }
 
@@ -79,7 +111,6 @@
 
     .content-wysiwyg {
       color: $default-color;
-      text-align: start;
       max-width: 60ch;
 
       p {
@@ -146,7 +177,6 @@
 
     .content-wysiwyg {
       color: $default-color;
-      text-align: start;
 
       p {
         @include text-md;
@@ -199,6 +229,11 @@
         object-position: bottom;
       }
     }
+    .animation-moving {
+      right: calc($spacer-big * 2);
+      top: calc($spacer-big * -1);
+      bottom: auto;
+    }
   }
 }
 
@@ -207,8 +242,6 @@
   margin-block-end: $spacer-xxl;
 
   .content-wysiwyg {
-    text-align: start;
-
     h2,
     h3,
     h4 {

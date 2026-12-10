@@ -32,12 +32,14 @@
       &:hover {
         background-color: transparent;
       }
+
       .page-link {
         width: $icon-lg;
         height: $icon-lg;
         padding: $spacer-sm;
         border: $border-width solid $button-slider-border-color;
         border-radius: $border-radius-circle;
+        box-shadow: $box-shadow-primary;
         background-color: $button-slider-background-color;
         transition: background-color 0.3s ease-in-out;
         &:hover {
@@ -49,6 +51,11 @@
         svg path {
           fill: $button-slider-svg-color;
         }
+      }
+    }
+    .page-item:not(:has(.img-container)) {
+      .page-link {
+        @include text-md;
       }
     }
 
@@ -94,6 +101,10 @@ section.section-product-gallery {
     &:after {
       display: none;
     }
+  }
+  .animation-moving {
+    left: calc($spacer-big * -1);
+    bottom: calc($spacer-big * -1);
   }
   .section-event-gallery-content,
   .product-gallery {
@@ -253,8 +264,32 @@ section.section-product-gallery {
   }
 }
 
+#main-single-product {
+  .product-gallery {
+    .animation-moving {
+      left: calc($spacer-big * -1);
+      bottom: calc($spacer-big * -3);
+    }
+  }
+}
+
 .section-footer {
   margin-block: $spacer-xxl 0;
+  position: relative;
+  .animation-moving {
+    place-self: end;
+    left: calc($spacer-big * -1);
+    bottom: $spacer-big;
+    .flying-img-container-primary,
+    .flying-img-container-secondary,
+    .flying-img-container-tertiary {
+      svg {
+        path {
+          fill: $secondary-shade-color;
+        }
+      }
+    }
+  }
   .section-footer-wrapper {
     display: flex;
     flex-direction: column;
@@ -272,7 +307,6 @@ section.section-product-gallery {
       flex-direction: column;
       gap: $spacer-xl;
       .content-wysiwyg {
-        text-align: start;
         max-width: 30ch;
         margin-block-end: $spacer-xl;
         p {

@@ -106,6 +106,19 @@
     }
   }
 
+  .form-group.dropdown,
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="date"],
+  textarea {
+    width: 300px;
+    @media (width >= $breakpoint-md) {
+      width: 400px;
+    }
+  }
+
   .section-content {
     display: flex;
     flex-direction: column;
@@ -114,6 +127,7 @@
     padding: $spacer-xl;
     max-width: 960px;
     margin-inline: auto;
+    width: fit-content;
     @include border-squircle(80px, $border-radius-square);
 
     @media (width >= $breakpoint-md) {
@@ -122,6 +136,8 @@
   }
 
   .special-request-form {
+    width: fit-content;
+    margin-inline: auto;
     .form-group:not(.dropdown) {
       display: flex;
       flex-direction: column;

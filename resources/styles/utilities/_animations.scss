@@ -95,6 +95,9 @@
   position: relative;
   z-index: 0;
   align-self: center;
+  @media (width <= $breakpoint-md) {
+    display: none;
+  }
 
   .flying-img-container-primary {
     @include flying-img-container(

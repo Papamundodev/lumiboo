@@ -40,17 +40,19 @@ $meta = $args['meta'] ?? '';
             </div>
             <?php if (!empty($section_intro['image']['url'])) : ?>
                 <div class="section-intro-image-container">
-                    <div class="section-img animation-moving">
-                        <div class="flying-img-container-primary">
-                            <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                    <?php if (!is_single()) : ?>
+                        <div class="section-img animation-moving">
+                            <div class="flying-img-container-primary">
+                                <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                            </div>
+                            <div class="flying-img-container-secondary">
+                                <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                            </div>
+                            <div class="flying-img-container-tertiary">
+                                <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                            </div>
                         </div>
-                        <div class="flying-img-container-secondary">
-                            <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
-                        </div>
-                        <div class="flying-img-container-tertiary">
-                            <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
-                        </div>
-                    </div>
+                    <?php endif; ?>
                     <?php if (!empty($section_intro['image']['url'])) : ?>
                         <div class="section-intro-image">
                             <img src="<?= esc_url($section_intro['image']['sizes']['section-hero-image'] ?? $section_intro['image']['url']); ?>" fetchpriority="high" alt="<?= esc_attr($section_intro['image']['alt'] ?? ''); ?>">

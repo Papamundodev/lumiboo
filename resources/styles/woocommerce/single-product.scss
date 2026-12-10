@@ -254,6 +254,19 @@
         gap: $spacer-xxl;
         align-items: center;
       }
+      .woocommerce-product-gallery {
+        position: relative;
+        .badge-swiss {
+          position: absolute;
+          bottom: calc($spacer-xl * -0);
+          right: calc($spacer-xl * -0);
+          z-index: 2;
+          max-width: 150px;
+          img {
+            border-radius: $border-radius-circle;
+          }
+        }
+      }
     }
 
     // cancel WooCommerce's float/48% layout

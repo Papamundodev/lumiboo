@@ -8,10 +8,10 @@
   color: $default-color;
 
   summary {
-    transition: box-shadow 0.3s ease-in-out;
+    transition: background-color 0.3s ease-in-out;
     &:hover {
-      box-shadow: $box-shadow-primary;
-      transition: box-shadow 0.3s ease-in-out;
+      background-color: $secondary-color;
+      transition: background-color 0.3s ease-in-out;
     }
     .dropdown-title {
       font-weight: $font-weight-semibold;
@@ -24,6 +24,7 @@
       width: 20px;
       height: 20px;
       cursor: pointer;
+      margin-inline-end: $spacer-lg;
 
       &:before,
       &:after {
@@ -66,6 +67,8 @@
 
     .content-wysiwyg {
       color: $default-color;
+      padding-block-start: $spacer-lg;
+      padding-inline: $spacer-md $spacer-lg;
       p {
         @include text-sm;
         color: $gray-color;
