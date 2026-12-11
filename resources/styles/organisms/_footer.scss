@@ -439,6 +439,7 @@ section.section-product-gallery {
       .title {
         @include text-default;
         font-weight: $font-weight-regular;
+        text-align: center;
       }
       .items {
         display: flex;

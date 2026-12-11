@@ -16,7 +16,7 @@
     .dropdown-title {
       font-weight: $font-weight-semibold;
       padding-inline-start: $spacer-sm;
-      @include text-md;
+      @include heading-md;
     }
 
     .plusminus-button {

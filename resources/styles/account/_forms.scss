@@ -77,6 +77,10 @@
     @include account-panel;
   }
 
+  .woocommerce-MyAccount-content .lumiboo-order-shipping-readonly {
+    margin-inline: 0 auto;
+  }
+
   .section-order-shipping {
     margin-block-end: $spacer-xxl;
 

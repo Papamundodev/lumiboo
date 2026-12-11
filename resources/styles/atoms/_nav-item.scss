@@ -12,7 +12,7 @@ header {
     color: $default-color;
     @include text-sm-md;
     font-weight: $font-weight-regular;
-    text-transform: uppercase;
+    text-transform: capitalize;
     &:hover:not(.nav-dropdown .dropdown-title) {
       color: $primary-color;
     }
@@ -44,21 +44,25 @@ header {
     width: 100%;
   }
   .sub-nav-item {
-    background-color: $background-color;
+    background-color: $secondary-color;
     width: 100%;
     padding-block: $spacer-md;
-    border-bottom: $border-width solid $default-color;
     text-transform: uppercase;
-    color: $primary-color;
-    @include text-md;
-    margin-block-end: $spacer-md;
-    box-shadow: $box-shadow-primary;
+    border-radius: $border-radius-pill;
+    margin-block-end: $spacer-xl;
+    box-shadow: $box-shadow-secondary;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-inline: auto;
+    max-width: 500px;
     &:active {
       translate: 0 1px;
       box-shadow: $box-shadow-active;
     }
     .nav-link {
-      width: 100%;
+      color: $primary-color;
+      @include text-md;
     }
   }
 }

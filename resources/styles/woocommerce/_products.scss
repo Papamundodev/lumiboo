@@ -105,6 +105,9 @@
     }
     .content-wysiwyg {
       align-self: center;
+      p {
+        color: $primary-color;
+      }
     }
     .product-preview-featured-price {
       .product-price-container {

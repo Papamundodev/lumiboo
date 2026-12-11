@@ -65,6 +65,11 @@
         text-transform: uppercase;
         text-wrap: balance;
       }
+      .content-wysiwyg {
+        p {
+          color: $primary-color;
+        }
+      }
       .product-badge-container {
         display: flex;
         align-items: center;

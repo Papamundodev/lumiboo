@@ -309,3 +309,13 @@
     }
   }
 }
+
+#customer_login {
+  h2 {
+    @include heading-lg;
+    color: $primary-color;
+    text-transform: uppercase;
+    margin-block-end: $spacer-lg;
+    padding-inline-start: $spacer-lg;
+  }
+}
