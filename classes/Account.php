@@ -328,7 +328,7 @@ class Account
     {
         $labels = [
             'dashboard'    => self::text('menu_dashboard', 'Mon espace Lumiboo'),
-            'orders'       => self::text('menu_orders', 'Mes réservations'),
+            'orders'       => self::text('menu_orders', 'Mes commandes'),
             'edit-account' => self::text('menu_edit_account', 'Informations personnelles'),
             'edit-address' => self::text('menu_edit_address', 'Adresses'),
         ];

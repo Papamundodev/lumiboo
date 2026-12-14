@@ -28,7 +28,7 @@ $section = $args['section_events'] ?? [];
                         <?= Base::inline_svg_from_attachment($item['image'] ?? null); ?>
                     </div>
                     <div class="product-event-text">
-                        <span><?= esc_html($item['text']); ?></span>
+                        <span><?= esc_html($item['link']['title']); ?></span>
                     </div>
                     <a href="<?= esc_url($url); ?>" class="product-event-link"></a>
                 </li>

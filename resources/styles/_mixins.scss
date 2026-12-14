@@ -557,7 +557,9 @@
         }
       }
       box-shadow: $box-shadow-primary;
-      transition: box-shadow 0.3s ease-in-out;
+      transition:
+        box-shadow 0.3s ease-in-out,
+        background-color 0.3s ease-in-out;
     }
     &:focus-visible,
     &:focus {
@@ -1012,6 +1014,7 @@
 }
 
 @mixin input-default {
+  @include text-sm;
   width: 100%;
   border: $border-width solid $primary-color;
   color: $primary-color;
@@ -1019,9 +1022,8 @@
   appearance: none;
   padding-inline: $spacer-md;
   padding-block: $spacer-sm;
-  &[placeholder] {
-    @include text-sm;
-    color: color-mix(in srgb, $secondary-shade-color 70%, $default-color 30%);
+  &::placeholder {
+    color: #957e56;
   }
   &:is(textarea) {
     border-radius: $border-radius-rounded;

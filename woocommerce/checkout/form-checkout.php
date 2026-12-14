@@ -37,16 +37,6 @@ $object = get_queried_object();
 				<?php do_action('woocommerce_checkout_billing'); ?>
 			</div>
 
-			<?php $checkout_form_shipping = get_field('checkout_form_shipping', $object->ID); ?>
-			<?php if ($checkout_form_shipping): ?>
-				<div class="checkout-form-shipping">
-					<div class="content-wysiwyg">
-						<?= wpautop($checkout_form_shipping); ?>
-					</div>
-				</div>
-			<?php endif; ?>
-
-
 			<div class="col-2">
 				<?php do_action('woocommerce_checkout_shipping'); ?>
 			</div>

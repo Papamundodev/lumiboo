@@ -24,15 +24,11 @@
       position: absolute;
       right: calc($spacer-xxl * -0.5);
       bottom: calc($spacer-xl * -1);
-      max-width: 140px;
-      img {
-        backdrop-filter: blur(10px) brightness(1.2);
-        border-radius: $border-radius-circle;
-      }
+      max-width: 160px;
       @media (width >= $breakpoint-md) {
         left: auto;
-        right: calc($spacer-xxl * -0.5);
-        bottom: calc($spacer-lg * -1);
+        right: calc($spacer-xxl * -1);
+        bottom: calc($spacer-lg * -1.5);
       }
     }
     .animation-moving {

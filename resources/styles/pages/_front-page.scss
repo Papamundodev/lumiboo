@@ -63,7 +63,7 @@
         max-height: 500px;
         border-radius: $border-radius-lg $border-radius-lg 0 0;
         & > img {
-          width: clamp(100%, 30%, 600px);
+          width: clamp(100%, 30%, 500px);
           aspect-ratio: 1/1.5;
           object-fit: cover;
           object-position: bottom;
@@ -71,16 +71,11 @@
       }
       .badge-swiss {
         position: absolute;
-        left: calc($spacer-xxl * -0.5);
+        left: calc($spacer-xxl * -1);
         bottom: calc($spacer-xl * -1);
-        max-width: 140px;
-        img {
-          backdrop-filter: blur(10px) brightness(1.2);
-          border-radius: $border-radius-circle;
-        }
         @media (width >= $breakpoint-md) {
-          left: calc($spacer-xxl * -1);
-          bottom: calc($spacer-lg * -1);
+          left: calc($spacer-xxl * -1.5);
+          bottom: calc($spacer-lg * -1.5);
         }
       }
     }
@@ -94,17 +89,12 @@
         display: flex;
         flex-direction: row;
         align-items: center;
+        max-width: fit-content;
       }
 
       .trustindex {
         .ti-header {
           padding-block: 0;
-        }
-        .ti-name {
-          display: none;
-        }
-        .ti-profile-img {
-          display: none;
         }
         .ti-profile-details {
           display: flex;
@@ -116,6 +106,9 @@
         }
       }
     }
+  }
+  .section-intro-actions {
+    margin-block-start: $spacer-xl;
   }
 }
 
@@ -825,4 +818,7 @@
   background-color: $white-color;
   padding-block: $spacer-xxl;
   margin-block-end: $spacer-xxl;
+  .section-reviews-header {
+    margin-block-end: $spacer-xl;
+  }
 }

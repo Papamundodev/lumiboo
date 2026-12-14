@@ -70,16 +70,19 @@ body {
     margin-block-end: $spacer-xl;
     text-align: center;
     text-transform: uppercase;
+    color: $primary-color;
   }
 
   h2 {
     margin-block-end: $spacer-xl;
     @include heading-lg;
+    color: $primary-color;
   }
 
   h3 {
     margin-block-end: $spacer-lg;
     @include heading-md;
+    color: $primary-color;
   }
 
   p {

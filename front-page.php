@@ -171,6 +171,74 @@ $theme_template_name = basename(__FILE__, ".php");
     <?php endif; ?>
 
     <?php
+    $section_option_entreprise = get_field('section_option_entreprise', $object->ID) ?? [];
+    $option_price = is_array($section_option_entreprise['price'] ?? null) ? $section_option_entreprise['price'] : [];
+    $option_items = is_array($section_option_entreprise['items'] ?? null) ? $section_option_entreprise['items'] : [];
+    $list_validated = get_field('list_validated', 'options') ?? [];
+    $list_icon = Base::inline_svg_from_attachment($list_validated ?: 0);
+    ?>
+    <?php if (!empty($section_option_entreprise['title']) || !empty($section_option_entreprise['text']) || !empty($option_price['value']) || !empty($option_items)) : ?>
+        <section class="section-option-entreprise" aria-labelledby="section-option-entreprise-title">
+            <div class="container">
+                <div class="section-img animation-moving">
+                    <div class="flying-img-container-primary">
+                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                    </div>
+                    <div class="flying-img-container-secondary">
+                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                    </div>
+                    <div class="flying-img-container-tertiary">
+                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                    </div>
+                </div>
+                <div class="section-option-entreprise-card">
+                    <div class="section-header">
+                        <?php if (!empty($section_option_entreprise['title'])) : ?>
+                            <h2 id="section-option-entreprise-title" class="section-title"><?= strip_tags($section_option_entreprise['title'], '<strong>'); ?></h2>
+                        <?php endif; ?>
+                        <?php if (!empty($section_option_entreprise['text'])) : ?>
+                            <div class="content-wysiwyg">
+                                <?= wpautop($section_option_entreprise['text']); ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                    <div class="section-option-entreprise-body">
+                        <?php if (!empty($option_price['value'])) : ?>
+                            <div class="option-entreprise-price">
+                                <div class="option-entreprise-price-container">
+                                    <div class="option-entreprise-price-row">
+                                        <?php if (!empty($option_price['prefix'])) : ?>
+                                            <span class="option-entreprise-price-prefix"><?= esc_html($option_price['prefix']); ?></span>
+                                        <?php endif; ?>
+                                        <span class="option-entreprise-price-value"><?= esc_html($option_price['value']); ?></span>
+                                    </div>
+                                    <?php if (!empty($option_price['suffix'])) : ?>
+                                        <span class="option-entreprise-price-suffix"><?= esc_html($option_price['suffix']); ?></span>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                        <?php if (!empty($option_items)) : ?>
+                            <div class="option-entreprise-content">
+                                <ul class="option-entreprise-items-list">
+                                    <?php foreach ($option_items as $item) : ?>
+                                        <li class="option-entreprise-item">
+                                            <?php if ($list_icon) : ?>
+                                                <span class="bullet-icon" aria-hidden="true"><?= $list_icon; ?></span>
+                                            <?php endif; ?>
+                                            <span class="option-entreprise-item-title"><?= esc_html($item['title'] ?? ''); ?></span>
+                                        </li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+        </section>
+    <?php endif; ?>
+
+    <?php
     $section_step_enum = get_field('section_step_enum', $object->ID) ?? [];
     ?>
     <?php if (!empty($section_step_enum)) : ?>
@@ -250,6 +318,11 @@ $theme_template_name = basename(__FILE__, ".php");
                         </div>
                     <?php endif; ?>
                 </div>
+                <?php if (!empty($section_reviews['shortcode_badge'])) : ?>
+                    <div class="trustindex">
+                        <?= do_shortcode($section_reviews['shortcode_badge']); ?>
+                    </div>
+                <?php endif; ?>
                 <?php if (!empty($section_reviews['shortcode'])) : ?>
                     <div class="trustindex">
                         <?= do_shortcode($section_reviews['shortcode']); ?>

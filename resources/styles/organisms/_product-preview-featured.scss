@@ -323,3 +323,119 @@
     @include bullet-list-custom($primary-color);
   }
 }
+
+.section-option-entreprise {
+  position: relative;
+  margin-block: $spacer-xl $spacer-xxl;
+
+  .container {
+    position: relative;
+  }
+
+  .animation-moving {
+    display: none;
+    @media (width >= $breakpoint-xl) {
+      display: block;
+      position: absolute;
+      left: calc($spacer-xxl * 2);
+      top: 220px;
+      z-index: 10;
+    }
+
+    .flying-img-container-primary,
+    .flying-img-container-secondary,
+    .flying-img-container-tertiary {
+      svg {
+        path {
+          fill: $tertiary-shade-color;
+        }
+      }
+    }
+  }
+
+  .section-option-entreprise-card {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin-inline: auto;
+    padding: $spacer-xl $spacer-lg 0 $spacer-lg;
+    background-color: $secondary-color;
+    @include border-squircle(100px, $border-radius-square);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    @media (width >= $breakpoint-md) {
+      padding: $spacer-xl $spacer-xxl 0 $spacer-xxl;
+    }
+  }
+
+  .section-option-entreprise-body {
+    width: 100%;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+    gap: $spacer-xl;
+    @media (width >= $breakpoint-md) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .option-entreprise-price {
+    flex-shrink: 0;
+
+    .option-entreprise-price-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: $spacer-xs;
+      background-color: $white-color;
+      border-radius: $border-radius-rounded $border-radius-rounded 0 0;
+      padding: $spacer-md $spacer-lg $spacer-xl $spacer-lg;
+      color: $primary-color;
+    }
+
+    .option-entreprise-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: $spacer-xs;
+    }
+
+    .option-entreprise-price-prefix {
+      @include text-sm;
+      text-transform: uppercase;
+      color: $primary-color;
+    }
+
+    .option-entreprise-price-value {
+      @include heading-xxl;
+      display: block;
+      text-box: trim-both cap alphabetic;
+      color: $primary-color;
+    }
+
+    .option-entreprise-price-suffix {
+      @include text-sm;
+      color: $primary-color;
+    }
+  }
+
+  .option-entreprise-content {
+    padding-block-end: $spacer-xl;
+    .option-entreprise-items-list {
+      @include bullet-list-custom($primary-color);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacer-sm $spacer-xl;
+      @media (width >= $breakpoint-md) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      li {
+        margin-block-end: 0;
+      }
+    }
+  }
+}

@@ -23,19 +23,21 @@
   --tertiary-shade-color: #e9dce9;
   --tertiary-shade-2-color: #e4cfe4;
 
-  --error-color: var(--primary-color);
-  --success-color: #417a35;
-  --info-color: var(--secondary-shade-color);
+  --error-color: #d03d7b;
+  --success-color: #81bd75;
+  --info-color: #6698c9;
+
+  --pink-color: #ffeff7;
 
   --button-primary-background-color: var(--primary-color);
   --button-primary-text-color: var(--white-color);
-  --background-hover-primary-color: var(--tertiary-shade-color);
+  --background-hover-primary-color: var(--pink-color);
   --button-primary-hover-text-color: var(--primary-color);
 
   --button-secondary-background-color: var(--secondary-shade-color);
   --button-secondary-text-color: var(--primary-color);
-  --background-hover-secondary-color: var(--tertiary-shade-color);
-  --button-secondary-hover-text-color: var(--primary-color);
+  --background-hover-secondary-color: var(--primary-color);
+  --button-secondary-hover-text-color: var(--secondary-shade-color);
 
   --button-tertiary-background-color: var(--tertiary-shade-color);
   --button-tertiary-text-color: var(--primary-color);

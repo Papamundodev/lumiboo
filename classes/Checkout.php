@@ -11,6 +11,26 @@ class Checkout
         add_filter('woocommerce_ship_to_different_address_checked', '__return_false');
         add_action('woocommerce_checkout_update_customer', [$this, 'preserveCustomerShipping'], 10, 2);
         add_action('before_woocommerce_pay_form', [$this, 'renderOrderPayHeading']);
+        add_action('woocommerce_before_checkout_shipping_form', [$this, 'renderShippingNotice']);
+    }
+
+    public function renderShippingNotice(): void
+    {
+        if (! function_exists('get_field')) {
+            return;
+        }
+
+        $content = get_field('checkout_form_shipping', wc_get_page_id('checkout') ?: get_queried_object_id());
+        if (! $content) {
+            return;
+        }
+?>
+        <div class="checkout-form-shipping">
+            <div class="content-wysiwyg">
+                <?= wpautop($content); ?>
+            </div>
+        </div>
+<?php
     }
 
     public function preserveCustomerShipping(\WC_Customer $customer, array $data): void

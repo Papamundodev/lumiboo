@@ -11,18 +11,6 @@ $meta = $args['meta'] ?? '';
                 <?php if (!empty($section_intro['title'])) : ?>
                     <h1 id="section-intro-title"><?= strip_tags($section_intro['title'], '<strong>');  ?></h1>
                 <?php endif; ?>
-                <?php if (!empty($section_intro['button']) || !empty($meta)) : ?>
-                    <div class="section-intro-actions">
-                        <?php if (!empty($meta)) : ?>
-                            <p class="section-intro-meta"><?= $meta; ?></p>
-                        <?php endif; ?>
-                        <?php if (!empty($section_intro['button']['url'])) : ?>
-                            <div class="button-background-primary">
-                                <a href="<?= $section_intro['button']['url']; ?>" class="btn" <?= !empty($section_intro['button']['target']) ? 'target="' . $section_intro['button']['target'] . '"' : ''; ?>><?= $section_intro['button']['title']; ?></a>
-                            </div>
-                        <?php endif; ?>
-                    </div>
-                <?php endif; ?>
                 <?php if (!empty($section_intro['wysiwyg'])) : ?>
                     <div class="content-wysiwyg">
                         <?= wpautop($section_intro['wysiwyg']); ?>
@@ -35,6 +23,18 @@ $meta = $args['meta'] ?? '';
                                 <li><?= $item['text']; ?></li>
                             <?php endforeach; ?>
                         </ul>
+                    </div>
+                <?php endif; ?>
+                <?php if (!empty($section_intro['button']) || !empty($meta)) : ?>
+                    <div class="section-intro-actions">
+                        <?php if (!empty($meta)) : ?>
+                            <p class="section-intro-meta"><?= $meta; ?></p>
+                        <?php endif; ?>
+                        <?php if (!empty($section_intro['button']['url'])) : ?>
+                            <div class="button-background-primary">
+                                <a href="<?= $section_intro['button']['url']; ?>" class="btn" <?= !empty($section_intro['button']['target']) ? 'target="' . $section_intro['button']['target'] . '"' : ''; ?>><?= $section_intro['button']['title']; ?></a>
+                            </div>
+                        <?php endif; ?>
                     </div>
                 <?php endif; ?>
             </div>

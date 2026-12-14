@@ -10,6 +10,8 @@ $class = $args['class'] ?? '';
                 <?php if (!empty($section['title'])) : ?>
                     <h2 id="section-title-description-title" class="section-title"><?= strip_tags($section['title'], '<strong>'); ?></h2>
                 <?php endif; ?>
+            </div>
+            <div class="section-content-wysiwyg">
                 <?php if (!empty($section['wysiwyg'])) : ?>
                     <div class="content-wysiwyg">
                         <?= wpautop($section['wysiwyg']); ?>

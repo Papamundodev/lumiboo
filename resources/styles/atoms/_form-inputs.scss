@@ -9,6 +9,9 @@
 input[type="radio"] {
   outline: none;
   border: none;
+  &:hover {
+    cursor: pointer;
+  }
 }
 
 form {
@@ -32,8 +35,13 @@ form {
     gap: $spacer-xxl;
   }
 
-  label span {
-    color: $primary-color;
+  label {
+    &:hover {
+      cursor: pointer;
+    }
+    span {
+      color: $primary-color;
+    }
   }
 
   input[type="text"],

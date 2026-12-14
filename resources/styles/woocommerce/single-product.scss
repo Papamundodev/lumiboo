@@ -261,7 +261,7 @@
           bottom: calc($spacer-xl * -0);
           right: calc($spacer-xl * -0);
           z-index: 2;
-          max-width: 150px;
+          max-width: 160px;
           img {
             border-radius: $border-radius-circle;
           }
@@ -289,15 +289,6 @@
         object-fit: cover;
         object-position: bottom;
       }
-    }
-  }
-  .ti-header {
-    .ti-rating-text {
-      color: $primary-color;
-    }
-    .ti-name,
-    .ti-profile-img {
-      display: none;
     }
   }
 

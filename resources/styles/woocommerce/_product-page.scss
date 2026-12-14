@@ -594,4 +594,9 @@
       justify-content: center;
     }
   }
+
+  .ti-fade-container {
+    flex-wrap: wrap;
+    max-width: 100px;
+  }
 }

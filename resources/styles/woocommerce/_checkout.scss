@@ -89,7 +89,7 @@
   }
 
   .checkout-form-shipping {
-    padding-block-start: $spacer-xl;
+    padding-block-end: $spacer-md;
     .content-wysiwyg p {
       color: $default-color;
       @include text-sm;

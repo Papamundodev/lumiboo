@@ -12,10 +12,8 @@ $badge_swiss = get_field('badge_swiss', 'option');
 
                 <?php endif; ?>
                 <div class="section-intro-actions">
-                    <?php if (is_active_sidebar('trustindex')) : ?>
-                        <div id="trustindex">
-                            <?php dynamic_sidebar('trustindex'); ?>
-                        </div>
+                    <?php if (!empty($section_hero['shortcode'])) : ?>
+                        <?= do_shortcode($section_hero['shortcode']); ?>
                     <?php endif; ?>
                 </div>
                 <?php if (!empty($section_hero['items'])) : ?>

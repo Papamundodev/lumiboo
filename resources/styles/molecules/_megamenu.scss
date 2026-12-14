@@ -30,6 +30,21 @@
       gap: $spacer-xl;
     }
 
+    &:has(.nav-product-button) {
+      flex-wrap: wrap;
+
+      .nav-product:not(.nav-product-button) {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+    }
+
+    .nav-product-button {
+      flex: 1 0 100%;
+      display: flex;
+      justify-content: center;
+    }
+
     .nav-product {
       .nav-link {
         display: flex;

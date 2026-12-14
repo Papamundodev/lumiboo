@@ -50,11 +50,13 @@ $is_current_page = static function (array $node) use ($current_post_id): bool {
                                     aria-expanded="false"
                                     aria-controls="<?= esc_attr($panel_id) ?>"><?= $item['title'] ?></button>
                                 <div class="dropdown-menu" id="<?= esc_attr($panel_id) ?>" hidden>
+                                    <?php $has_products = false; ?>
                                     <ul class="">
                                         <?php foreach ($item['children'] as $child): ?>
                                             <?php $type = $child['object']->post_type ?? null; ?>
                                             <?php if (!empty($type) && $type === 'product'): ?>
                                                 <?php
+                                                $has_products = true;
                                                 $product = $child['object'];
                                                 $megamenu_image = get_field('megamenu_image', $product->ID);
                                                 $megamenu_title = get_field('megamenu_title', $product->ID) ?? $child['title'];
@@ -100,6 +102,18 @@ $is_current_page = static function (array $node) use ($current_post_id): bool {
                                                 </li>
                                             <?php endif; ?>
                                         <?php endforeach; ?>
+                                        <?php if ($has_products): ?>
+                                            <li class="nav-product nav-product-button">
+                                                <div class="button-container">
+                                                    <div class="button-background-primary">
+                                                        <a href="<?= esc_url(wc_get_page_permalink('shop')) ?>"
+                                                            class="btn"
+                                                            <?= !empty($megamenu_link['target']) ? 'target="' . esc_attr($megamenu_link['target']) . '"' : ''; ?>
+                                                            <?= ($megamenu_link['target'] ?? '') === '_blank' ? 'rel="noopener"' : ''; ?>><?= __('Voir tous nos photobooths', 'theme_base') ?></a>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        <?php endif; ?>
                                     </ul>
                                 </div>
                             </div>
