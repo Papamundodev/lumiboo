@@ -5,8 +5,8 @@ namespace Theme_base;
 /**
  * Delivery data of one booking, for the account card.
  *
- * Staff override on the booking (ACF `lumiboo_shipping_mode` / `lumiboo_location`)
- * wins; otherwise the customer's product-page choices (WAPO add-ons on the order line).
+ * Mode, pickup point and canton are copied from the order line onto the booking
+ * ACF at creation (editable by staff afterwards); the account only reads the ACF.
  */
 class Delivery
 {
@@ -14,11 +14,7 @@ class Delivery
     public const DELIVERY = 'delivery';
     public const DHL      = 'dhl';
 
-    // WAPO add-ons (wp_yith_wapo_addons): #10 mode, #7 pickup point, #9 canton.
-    private const MODE_ADDON_ID   = 10;
-    private const POINT_ADDON_ID  = 7;
-    private const CANTON_ADDON_ID = 9;
-
+    // Option position in the WAPO mode add-on.
     private const MODE_OPTIONS = [
         0 => self::DELIVERY,
         1 => self::PICKUP,
@@ -33,6 +29,56 @@ class Delivery
         add_action('woocommerce_view_order', [self::class, 'renderOrderAddress'], 7, 1);
         add_action('template_redirect', [self::class, 'handleOrderAddressSave']);
         add_action('wp_enqueue_scripts', [self::class, 'enqueueAddressScripts'], 20);
+        add_action('yith_wcbk_new_booking', [self::class, 'snapshot'], 20, 2);
+    }
+
+    /**
+     * Copies the delivery choice onto the new booking. Values already present
+     * are kept; without a WAPO mode, the product default mode is stored.
+     */
+    public static function snapshot(int $booking_id, \YITH_WCBK_Booking $booking): void
+    {
+        $family = Family::forBooking($booking);
+
+        if ($booking_id <= 0 || $family === null || ! function_exists('update_field')) {
+            return;
+        }
+
+        $pid = 'yith_booking_' . $booking_id;
+
+        if ((string) get_field('lumiboo_shipping_mode', $pid, false) !== '') {
+            return;
+        }
+
+        $order  = wc_get_order((int) $booking->get_order_id());
+        $addons = $order instanceof \WC_Order ? self::addons($booking, $order) : [];
+        $mode   = self::modeFromOption($addons[WapoAddons::id(WapoAddons::MODE)]['option_id'] ?? null);
+
+        if ($mode === '') {
+            $mode = Family::defaultShippingMode((int) $booking->get_product_id());
+        }
+
+        if ($mode === '') {
+            return;
+        }
+
+        update_field('field_lumiboo_shipping_mode_' . $family, $mode, $pid);
+
+        $point  = $addons[WapoAddons::id(WapoAddons::PICKUP_POINT)]['value'] ?? '';
+        $canton = $addons[WapoAddons::id(WapoAddons::CANTON)]['value'] ?? '';
+
+        if ($mode === self::PICKUP && $point !== '' && (string) get_field('lumiboo_location', $pid, false) === '') {
+            update_field('field_lumiboo_location_' . $family, $point, $pid);
+        }
+
+        if ($mode === self::DELIVERY && $family === Family::PREMIUM && $canton !== '' && (string) get_field('lumiboo_delivery_canton', $pid, false) === '') {
+            update_field('field_lumiboo_delivery_canton', $canton, $pid);
+        }
+    }
+
+    public static function modeFromOption(?int $option_id): string
+    {
+        return self::MODE_OPTIONS[$option_id ?? -1] ?? '';
     }
 
     public static function enqueueAddressScripts(): void
@@ -53,22 +99,21 @@ class Delivery
         $pid  = 'yith_booking_' . (int) $booking->get_id();
         $mode = function_exists('get_field') ? (string) (get_field('lumiboo_shipping_mode', $pid) ?: '') : '';
 
-        $addons = self::addons($booking, $order);
-
         if ($mode === '') {
-            $wapo_mode = self::MODE_OPTIONS[$addons[self::MODE_ADDON_ID]['option_id'] ?? -1] ?? '';
-            $mode      = $wapo_mode !== ''
-                ? $wapo_mode
-                : Family::defaultShippingMode((int) $booking->get_product_id());
+            $mode = Family::defaultShippingMode((int) $booking->get_product_id());
         }
 
-        // Order shipping address is source of truth for delivery/dhl; ACF override applies to pickup only.
-        $location = $mode === self::PICKUP && function_exists('get_field')
-            ? trim((string) (get_field('lumiboo_location', $pid) ?: ''))
-            : '';
-
-        if ($location === '') {
-            $location = self::locationFor($mode, $addons, $order);
+        // Order shipping address is source of truth for delivery/dhl; ACF location applies to pickup only.
+        switch ($mode) {
+            case self::PICKUP:
+                $location = function_exists('get_field') ? trim((string) (get_field('lumiboo_location', $pid) ?: '')) : '';
+                break;
+            case self::DELIVERY:
+            case self::DHL:
+                $location = self::address($order);
+                break;
+            default:
+                $location = '';
         }
 
         return ['mode' => $mode, 'location' => $location];
@@ -353,21 +398,6 @@ class Delivery
         unset($field);
 
         return $fields;
-    }
-
-    private static function locationFor(string $mode, array $addons, \WC_Order $order): string
-    {
-        switch ($mode) {
-            case self::PICKUP:
-                return $addons[self::POINT_ADDON_ID]['value'] ?? '';
-            case self::DELIVERY:
-                $canton = $addons[self::CANTON_ADDON_ID]['value'] ?? '';
-                return implode(' – ', array_filter([self::address($order), $canton]));
-            case self::DHL:
-                return self::address($order);
-            default:
-                return '';
-        }
     }
 
     // Shipping address, or billing when the order has none.

@@ -1,4 +1,7 @@
 <?php
+
+use Theme_base\Base;
+
 $section_hero = $args['section_hero'] ?? [];
 $badge_swiss = get_field('badge_swiss', 'option');
 ?>
@@ -32,13 +35,13 @@ $badge_swiss = get_field('badge_swiss', 'option');
                 <?php endif; ?>
                 <div class="section-img animation-moving">
                     <div class="flying-img-container-primary">
-                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                        <?= Base::deco_svg(); ?>
                     </div>
                     <div class="flying-img-container-secondary">
-                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                        <?= Base::deco_svg(); ?>
                     </div>
                     <div class="flying-img-container-tertiary">
-                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                        <?= Base::deco_svg(); ?>
                     </div>
                 </div>
             </div>

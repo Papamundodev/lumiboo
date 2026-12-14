@@ -12,6 +12,7 @@ input[type="radio"] {
   &:hover {
     cursor: pointer;
   }
+  @include button-focus-within;
 }
 
 form {

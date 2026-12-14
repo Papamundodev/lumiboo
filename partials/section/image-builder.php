@@ -1,4 +1,7 @@
 <?php
+
+use Theme_base\Base;
+
 $section = $args['section_image_left_builder'] ?? [];
 ?>
 
@@ -41,13 +44,13 @@ $section = $args['section_image_left_builder'] ?? [];
                     <?php endif; ?>
                     <div class="section-img animation-moving">
                         <div class="flying-img-container-primary">
-                            <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                            <?= Base::deco_svg(); ?>
                         </div>
                         <div class="flying-img-container-secondary">
-                            <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                            <?= Base::deco_svg(); ?>
                         </div>
                         <div class="flying-img-container-tertiary">
-                            <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                            <?= Base::deco_svg(); ?>
                         </div>
                     </div>
                 </div>

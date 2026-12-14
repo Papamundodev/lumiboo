@@ -4,12 +4,25 @@ namespace Theme_base;
 
 class Studio
 {
-
-    private const DEFAULT_ADDON_IDS = [2];
+    private static bool $report_enabled = false;
 
     public static function register(): void
     {
         add_action('yith_wcbk_new_booking', [self::class, 'snapshot'], 20, 2);
+
+        $hide = static fn ($field) => self::$report_enabled ? $field : false;
+        add_filter('acf/prepare_field/key=field_lumiboo_report_link', $hide);
+        add_filter('acf/prepare_field/key=field_lumiboo_account_cta_report', $hide);
+    }
+
+    public static function enableReport(): void
+    {
+        self::$report_enabled = true;
+    }
+
+    public static function isReportEnabled(): bool
+    {
+        return self::$report_enabled;
     }
 
     public static function snapshot(int $booking_id, \YITH_WCBK_Booking $booking): void
@@ -39,7 +52,7 @@ class Studio
 
         $addon_ids = array_map('intval', (array) apply_filters(
             'lumiboo_studio_wapo_addon_ids',
-            self::DEFAULT_ADDON_IDS
+            [WapoAddons::id(WapoAddons::STUDIO_OPTION)]
         ));
 
         $meta = $item->get_meta('_ywapo_meta_data');

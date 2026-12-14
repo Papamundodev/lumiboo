@@ -32,13 +32,13 @@ $section = $args['section_how'] ?? [];
                                     <?= Base::inline_svg_from_attachment($item['image'] ?? null); ?>
                                 </div>
                                 <div class="deco">
-                                    <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                                    <?= Base::deco_svg(); ?>
                                 </div>
                                 <div class="deco">
-                                    <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                                    <?= Base::deco_svg(); ?>
                                 </div>
                                 <div class="deco">
-                                    <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                                    <?= Base::deco_svg(); ?>
                                 </div>
                             </div>
                             <div class="content">

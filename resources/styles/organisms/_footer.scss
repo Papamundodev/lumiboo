@@ -151,7 +151,7 @@ section.section-product-gallery {
         }
         &:hover {
           .img-title {
-            color: $tertiary-color;
+            color: $primary-shade-color;
             transition: color 0.3s ease-in-out;
           }
         }
@@ -374,6 +374,12 @@ section.section-product-gallery {
               color: $default-color;
               transition: color 0.3s ease-in-out;
             }
+            .nav-link {
+              &:focus-visible {
+                outline: 2px solid $focus-within-color;
+                outline-offset: $spacer-xs;
+              }
+            }
           }
         }
       }
@@ -482,16 +488,16 @@ section.section-product-gallery {
             height: $icon-sm;
           }
           &:hover {
-            color: $tertiary-color;
+            color: $primary-shade-color;
             transition: color 0.3s ease-in-out;
             .svg-container {
               & > svg {
                 [fill]:not([fill="none"]) {
-                  fill: $tertiary-color;
+                  fill: $primary-shade-color;
                   transition: fill 0.3s ease-in-out;
                 }
                 [stroke]:not([stroke="none"]) {
-                  stroke: $tertiary-color;
+                  stroke: $primary-shade-color;
                   transition: stroke 0.3s ease-in-out;
                 }
               }
@@ -528,8 +534,12 @@ section.section-product-gallery {
           padding-inline-end: $spacer-md;
         }
         &:hover {
-          color: $tertiary-color;
+          color: $primary-shade-color;
           transition: color 0.3s ease-in-out;
+        }
+        &:focus-visible {
+          outline: 2px solid $focus-within-color;
+          outline-offset: $spacer-xs;
         }
       }
       &:last-child {

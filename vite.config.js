@@ -1,8 +1,10 @@
+import fs from 'fs';
 import path from 'path';
 import { defineConfig } from 'vite';
 
 const ROOT = path.resolve(__dirname, '../../..');
 const BASE = __dirname.replace(ROOT, '').replace(/\\/g, '/');
+const HOT_FILE = path.resolve(__dirname, 'dist/hot');
 
 export default defineConfig(({ command }) => ({
   base: command === 'build' ? `${BASE}/dist/` : '/',
@@ -36,6 +38,25 @@ export default defineConfig(({ command }) => ({
     },
   },
   plugins: [
+    {
+      name: 'hot-file',
+      apply: 'serve',
+      configureServer(server) {
+        const clean = () => fs.rmSync(HOT_FILE, { force: true });
+        server.httpServer?.once('listening', () => {
+          fs.mkdirSync(path.dirname(HOT_FILE), { recursive: true });
+          fs.writeFileSync(HOT_FILE, 'dev');
+        });
+        server.httpServer?.once('close', clean);
+        process.once('exit', clean);
+        ['SIGINT', 'SIGTERM', 'SIGHUP'].forEach((signal) => {
+          process.once(signal, () => {
+            clean();
+            process.exit();
+          });
+        });
+      },
+    },
     {
       name: 'php-reload',
       configureServer(server) {

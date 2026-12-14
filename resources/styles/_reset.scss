@@ -2,8 +2,10 @@
 @use "design-tokens/colors" as *;
 @use "design-tokens/fonts" as *;
 
-@view-transition {
-  navigation: auto;
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 /* Box sizing rules */

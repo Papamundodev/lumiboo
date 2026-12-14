@@ -15,6 +15,14 @@
   }
 }
 
+.woocommerce-product-gallery__image a:focus-visible {
+  outline: none;
+}
+#main-single-product .hero-container .img-container:has(a:focus-visible) {
+  outline: 2px solid $focus-within-color;
+  outline-offset: $spacer-xs;
+}
+
 .section-author-card {
   padding-block: 0 $spacer-xxl;
 

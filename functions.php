@@ -13,6 +13,7 @@ use Theme_base\OrderBookings;
 use Theme_base\Personalisation;
 use Theme_base\Search;
 use Theme_base\Studio;
+use Theme_base\WapoAddons;
 use Theme_base\Woocommerce;
 
 /**
@@ -62,6 +63,7 @@ $base->sidebar_widgets_trustindex_product_studio_init();
 $theme_wc = new Woocommerce();
 $theme_wc->loadWooCommerceStylesOnlyWhenNeeded();
 $theme_wc->loadWcBlocksCssOnlyWhenNeeded();
+$theme_wc->dequeueShopAssetsOnContentPages();
 $theme_wc->deferOrderAttributionOnNonCheckout();
 $theme_wc->dequeueDashiconsForVisitors();
 $theme_wc->fixExpressCheckoutOnClassicCheckout();
@@ -104,9 +106,14 @@ if (! $enable_cart) {
     $checkout->disableCartPage();
 }
 
+// IDs des add-ons YITH lus par le thème (Lumiboo → Réglages) : validation
+// à l'enregistrement et avertissement admin si un ID ne correspond plus.
+WapoAddons::register();
+
 // Fige l'option Studio (+150 CHF) sur la réservation à sa création YITH
 // (checkout et back-office). Contexte ACF : yith_booking_{id}.
 Studio::register();
+// Studio::enableReport();
 
 // Fige le choix d'impressions Premium (400 / 800 / illimité) sur la
 // réservation Premium à sa création. Sans add-on, l'ACF n'est pas écrit.

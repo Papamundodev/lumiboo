@@ -4,9 +4,6 @@ namespace Theme_base;
 
 class Impressions
 {
-
-    private const DEFAULT_ADDON_IDS = [1];
-
     public static function register(): void
     {
         add_action('yith_wcbk_new_booking', [self::class, 'snapshot'], 20, 2);
@@ -28,38 +25,19 @@ class Impressions
     }
 
     /**
-     * Commercial name for a stored prints tier: the WAPO option label (editable
-     * in YITH Add-ons), else the fallback map. Null when the tier is unknown.
+     * Label of a stored prints tier, from the choices of the ACF field
+     * `lumiboo_prints`. Null when the tier is unknown.
      */
     public static function marketingLabel(?string $tier): ?string
     {
-        if ($tier === null || $tier === '') {
+        if ($tier === null || $tier === '' || ! function_exists('acf_get_field')) {
             return null;
         }
 
-        $option_id = array_search($tier, self::OPTION_TO_TIER, true);
+        $field = acf_get_field('field_lumiboo_prints');
+        $label = is_array($field) ? trim((string) ($field['choices'][$tier] ?? '')) : '';
 
-        if ($option_id !== false && function_exists('yith_wapo_get_option_info')) {
-            $label = trim((string) (yith_wapo_get_option_info(self::DEFAULT_ADDON_IDS[0], (int) $option_id)['label'] ?? ''));
-
-            if ($label !== '') {
-                return $label;
-            }
-        }
-
-        $map = apply_filters('lumiboo_impressions_marketing_labels', [
-            '400'       => 'Lite',
-            '800'       => 'Pro',
-            'unlimited' => 'Ultra',
-        ]);
-
-        if (! is_array($map)) {
-            return null;
-        }
-
-        $label = $map[$tier] ?? null;
-
-        return is_string($label) && $label !== '' ? $label : null;
+        return $label !== '' ? $label : null;
     }
 
     public static function detectTier(\YITH_WCBK_Booking $booking): ?string
@@ -76,7 +54,7 @@ class Impressions
 
         $addon_ids = array_map('intval', (array) apply_filters(
             'lumiboo_impressions_wapo_addon_ids',
-            self::DEFAULT_ADDON_IDS
+            [WapoAddons::id(WapoAddons::FORMULA)]
         ));
 
         $meta = $item->get_meta('_ywapo_meta_data');

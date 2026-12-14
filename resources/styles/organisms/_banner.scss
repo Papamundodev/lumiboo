@@ -83,6 +83,22 @@
         width: max-content;
         margin-inline: auto;
       }
+
+      &:hover .scroller-inner,
+      &:focus-within .scroller-inner {
+        animation-play-state: paused;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scroller-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      &[data-infinite-scroll="true"] .scroller-inner {
+        animation: none;
+      }
     }
   }
 }

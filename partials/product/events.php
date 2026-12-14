@@ -22,15 +22,21 @@ $section = $args['section_events'] ?? [];
         <?php endif; ?>
         <ul class="product-events">
             <?php foreach ($section['items'] as $item) : ?>
-                <?php $url = $item['link']['url'] ?? ''; ?>
+                <?php
+                $link  = is_array($item['link'] ?? null) ? $item['link'] : [];
+                $url   = (string) ($link['url'] ?? '');
+                $label = (string) (($link['title'] ?? '') !== '' ? $link['title'] : ($item['text'] ?? ''));
+                ?>
                 <li class="product-event">
                     <div class="product-event-icon">
                         <?= Base::inline_svg_from_attachment($item['image'] ?? null); ?>
                     </div>
                     <div class="product-event-text">
-                        <span><?= esc_html($item['link']['title']); ?></span>
+                        <span><?= esc_html($label); ?></span>
                     </div>
-                    <a href="<?= esc_url($url); ?>" class="product-event-link"></a>
+                    <?php if ($url !== '') : ?>
+                        <a href="<?= esc_url($url); ?>" class="product-event-link" aria-label="<?= esc_attr(sprintf(__('Découvrir : %s', 'theme_base'), wp_strip_all_tags($label))); ?>"></a>
+                    <?php endif; ?>
                 </li>
             <?php endforeach; ?>
         </ul>

@@ -3,7 +3,6 @@
 use Theme_base\Base;
 
 $section_step_enum = $args['section_step_enum'] ?? [];
-$deco = file_get_contents(get_template_directory() . '/resources/images/decoX.svg');
 ?>
 
 <?php if (!empty($section_step_enum)) : ?>
@@ -30,7 +29,7 @@ $deco = file_get_contents(get_template_directory() . '/resources/images/decoX.sv
                                     </div>
                                 <?php endif; ?>
                                 <?php for ($i = 0; $i < 6; $i++) : ?>
-                                    <div class="deco"><?= $deco; ?></div>
+                                    <div class="deco"><?= Base::deco_svg(); ?></div>
                                 <?php endfor; ?>
                                 <div class="count"></div>
                             </div>

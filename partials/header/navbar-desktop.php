@@ -143,7 +143,7 @@ $is_current_page = static function (array $node) use ($current_post_id): bool {
                                     <?php if (!empty($section_footer['contact'])) : ?>
                                         <div class="megamenu-contact">
                                             <div class="megamenu-contact-items">
-                                                <a class="item location" href="<?= esc_url($section_footer['contact']['map'] ?? ''); ?>">
+                                                <a class="item location" href="<?= esc_url($section_footer['contact']['map'] ?? ''); ?>" target="_blank" rel="noopener">
                                                     <?php if (!empty($location_icon)) : ?>
                                                         <div class="svg-container" aria-hidden="true">
                                                             <?= Base::inline_svg_from_attachment($location_icon) ?? Base::inline_svg('location.svg'); ?>
@@ -173,7 +173,7 @@ $is_current_page = static function (array $node) use ($current_post_id): bool {
                                                         <span><?= $section_footer['contact']['mail']; ?></span>
                                                     <?php endif; ?>
                                                 </a>
-                                                <a class="item instagram" href="<?= esc_url('https://www.instagram.com/' . ($section_footer['contact']['instagram'] ?? '')); ?>">
+                                                <a class="item instagram" href="<?= esc_url('https://www.instagram.com/' . ltrim($section_footer['contact']['instagram'] ?? '', '@')); ?>" target="_blank" rel="noopener">
                                                     <?php if (!empty($instagram_icon)) : ?>
                                                         <div class="svg-container" aria-hidden="true">
                                                             <?= Base::inline_svg_from_attachment($instagram_icon) ?? Base::inline_svg('instagram.svg'); ?>

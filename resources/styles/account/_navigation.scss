@@ -32,11 +32,7 @@
         background-color: $primary-color;
         color: $contrast-color;
       }
-      &:focus,
-      &:focus-visible {
-        outline: none;
-        border-radius: $border-radius-pill;
-      }
+      @include button-focus-within;
     }
   }
 

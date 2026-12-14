@@ -4,15 +4,6 @@ namespace Theme_base;
 
 class OrderSummary
 {
-    private const FORMULA_ADDON_ID = 1;
-    private const STUDIO_ADDON_ID  = 2;
-    private const MODE_ADDON_ID    = 10;
-    private const POINT_ADDON_ID   = 7;
-    private const CANTON_ADDON_ID  = 9;
-
-    private const MODE_DELIVERY = 0;
-    private const MODE_PICKUP   = 1;
-
     /**
      * @return array<int, array{label: string, value: string, price: float|null}>
      */
@@ -25,6 +16,10 @@ class OrderSummary
         $workflow   = Family::forProduct($product_id);
         $addons     = self::addons($cart_item);
         $lines      = [];
+        $formula_id = WapoAddons::id(WapoAddons::FORMULA);
+        $studio_id  = WapoAddons::id(WapoAddons::STUDIO_OPTION);
+        $point_id   = WapoAddons::id(WapoAddons::PICKUP_POINT);
+        $canton_id  = WapoAddons::id(WapoAddons::CANTON);
 
         if ($product instanceof \WC_Product) {
             $addons_total = array_sum(array_column($addons, 'price'));
@@ -37,16 +32,16 @@ class OrderSummary
             ];
         }
 
-        if (($workflow === Family::PREMIUM || $workflow === null) && isset($addons[self::FORMULA_ADDON_ID])) {
-            $lines[] = self::line(__('Formule', 'theme_base'), $addons[self::FORMULA_ADDON_ID]);
+        if (($workflow === Family::PREMIUM || $workflow === null) && isset($addons[$formula_id])) {
+            $lines[] = self::line(__('Formule', 'theme_base'), $addons[$formula_id]);
         }
 
         if ($workflow === Family::STUDIO) {
-            $lines[] = isset($addons[self::STUDIO_ADDON_ID])
-                ? self::line(__('Options', 'theme_base'), $addons[self::STUDIO_ADDON_ID])
+            $lines[] = isset($addons[$studio_id])
+                ? self::line(__('Options', 'theme_base'), $addons[$studio_id])
                 : ['label' => __('Options', 'theme_base'), 'value' => __('Non', 'theme_base'), 'price' => null];
-        } elseif (isset($addons[self::STUDIO_ADDON_ID])) {
-            $lines[] = self::line(__('Options', 'theme_base'), $addons[self::STUDIO_ADDON_ID]);
+        } elseif (isset($addons[$studio_id])) {
+            $lines[] = self::line(__('Options', 'theme_base'), $addons[$studio_id]);
         }
 
         $date = self::startDate($cart_item);
@@ -55,21 +50,22 @@ class OrderSummary
             $lines[] = ['label' => __('Date de l’événement', 'theme_base'), 'value' => $date, 'price' => null];
         }
 
-        $mode = $addons[self::MODE_ADDON_ID] ?? null;
+        $mode      = $addons[WapoAddons::id(WapoAddons::MODE)] ?? null;
+        $mode_name = $mode !== null ? Delivery::modeFromOption($mode['option_id']) : '';
 
-        if ($mode !== null && $mode['option_id'] === self::MODE_DELIVERY) {
+        if ($mode_name === Delivery::DELIVERY) {
             $lines[] = ['label' => __('Mode de retrait', 'theme_base'), 'value' => __('Livraison', 'theme_base'), 'price' => $mode['price']];
 
-            if (isset($addons[self::CANTON_ADDON_ID])) {
-                $lines[] = self::line(__('Canton de livraison', 'theme_base'), $addons[self::CANTON_ADDON_ID], false);
+            if (isset($addons[$canton_id])) {
+                $lines[] = self::line(__('Canton de livraison', 'theme_base'), $addons[$canton_id], false);
             }
         }
 
-        if ($mode !== null && $mode['option_id'] === self::MODE_PICKUP) {
+        if ($mode_name === Delivery::PICKUP) {
             $lines[] = ['label' => __('Mode de retrait', 'theme_base'), 'value' => __('Relais', 'theme_base'), 'price' => null];
 
-            if (isset($addons[self::POINT_ADDON_ID])) {
-                $lines[] = self::line(__('Point relais', 'theme_base'), $addons[self::POINT_ADDON_ID], false);
+            if (isset($addons[$point_id])) {
+                $lines[] = self::line(__('Point relais', 'theme_base'), $addons[$point_id], false);
             }
         }
 
@@ -127,7 +123,7 @@ class OrderSummary
                     ? (float) ($sale !== '' ? $sale : ($info['price'] ?? 0))
                     : 0.0;
 
-                $description = $addon_id === self::STUDIO_ADDON_ID && isset($info['addon'])
+                $description = $addon_id === WapoAddons::id(WapoAddons::STUDIO_OPTION) && isset($info['addon'])
                     ? trim((string) $info['addon']->get_option('description', (int) $option_id))
                     : '';
 

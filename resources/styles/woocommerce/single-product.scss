@@ -97,6 +97,10 @@
         transition: background-color 0.4s ease-in-out;
         cursor: pointer;
       }
+      &:focus-visible {
+        outline: 2px solid $focus-within-color;
+        outline-offset: $spacer-xs;
+      }
     }
     @supports (appearance: base-select) {
       .yith-wapo-addon-type-select .yith-wapo-option-value,
@@ -191,6 +195,10 @@
         label.yith-wapo-addon-label {
           @include heading-md;
           text-transform: uppercase;
+          &:focus-visible {
+            outline: 2px solid $focus-within-color;
+            outline-offset: $spacer-xs;
+          }
         }
         .option-price {
           position: absolute;
@@ -211,7 +219,16 @@
           }
         }
         .radiobutton {
-          display: none;
+          position: absolute;
+          inline-size: 1px;
+          block-size: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+        }
+        &:has(input:focus-visible) {
+          outline: 2px solid $focus-within-color;
+          outline-offset: $spacer-xs;
         }
         &.selected {
           background-color: $primary-color;

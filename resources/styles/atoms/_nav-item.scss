@@ -27,7 +27,7 @@ header {
   &.active {
     & > .nav-link,
     & .dropdown-title {
-      color: $tertiary-color;
+      color: $primary-shade-color;
     }
   }
 }

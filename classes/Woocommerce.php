@@ -49,6 +49,54 @@ class Woocommerce
         }, 100);
     }
 
+    /**
+     * WooCommerce, YITH Booking and WAPO assets are not used on the front page,
+     * the blog page and the Builder / Landing templates.
+     */
+    public function dequeueShopAssetsOnContentPages(): void
+    {
+        add_filter('yith_wapo_enqueue_front_scripts', static function ($load) {
+            return $load && ! self::isContentPage();
+        });
+
+        $disable_booking_assets = static function (array $assets, string $context): array {
+            if ($context !== 'frontend' || ! self::isContentPage()) {
+                return $assets;
+            }
+            foreach ($assets as &$asset) {
+                $asset['enqueue'] = false;
+                $asset['frontend_enqueue'] = false;
+                unset($asset['enqueue_cb'], $asset['frontend_enqueue_cb']);
+            }
+            return $assets;
+        };
+        add_filter('yith_wcbk_styles', $disable_booking_assets, 10, 2);
+        add_filter('yith_wcbk_scripts', $disable_booking_assets, 10, 2);
+
+        add_action('wp_enqueue_scripts', static function (): void {
+            if (! self::isContentPage()) {
+                return;
+            }
+            foreach (['woocommerce', 'wc-add-to-cart', 'wc-js-cookie', 'wc-jquery-blockui'] as $handle) {
+                wp_dequeue_script($handle);
+            }
+            wp_dequeue_style('woocommerce-inline');
+        }, 100);
+
+        add_action('wp_print_styles', static function (): void {
+            if (self::isContentPage()) {
+                wp_dequeue_style('wc-blocks-style');
+            }
+        }, 100);
+    }
+
+    private static function isContentPage(): bool
+    {
+        return is_front_page()
+            || is_home()
+            || is_page_template(['page-templates/builder.php', 'page-templates/landing-page.php']);
+    }
+
     public function deferOrderAttributionOnNonCheckout(): void
     {
         add_action('wp_enqueue_scripts', function (): void {
@@ -381,7 +429,13 @@ class Woocommerce
         add_action('yith_wapo_after_addons', [self::class, 'renderIncludedText'], 20);
         add_action('yith_wcbk_booking_after_add_to_cart_button', [self::class, 'renderQuoteButton']);
         add_filter('yith_wcbk_printer_print_field_args', [self::class, 'addDatePlaceholder']);
-        add_filter('yith_wapo_option_1_0_price_html', [self::class, 'renderBasePriceBadge']);
+        add_action('wp', static function (): void {
+            $formula_id = WapoAddons::id(WapoAddons::FORMULA);
+
+            if ($formula_id > 0) {
+                add_filter("yith_wapo_option_{$formula_id}_0_price_html", [self::class, 'renderBasePriceBadge']);
+            }
+        });
     }
 
     public static function renderBasePriceBadge(): string

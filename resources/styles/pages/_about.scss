@@ -295,16 +295,16 @@
         height: $icon-sm;
       }
       &:hover {
-        color: $tertiary-color;
+        color: $primary-shade-color;
         transition: color 0.3s ease-in-out;
         .svg-container {
           & > svg {
             [fill]:not([fill="none"]) {
-              fill: $tertiary-color;
+              fill: $primary-shade-color;
               transition: fill 0.3s ease-in-out;
             }
             [stroke]:not([stroke="none"]) {
-              stroke: $tertiary-color;
+              stroke: $primary-shade-color;
               transition: stroke 0.3s ease-in-out;
             }
           }

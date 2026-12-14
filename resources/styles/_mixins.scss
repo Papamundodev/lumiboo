@@ -248,7 +248,7 @@
   color: $link-color;
   text-decoration: none;
   &:hover {
-    color: $link-hover-color;
+    color: $primary-shade-color;
     transition: color 0.3s ease-in-out;
   }
   &:focus-within,
@@ -274,9 +274,6 @@
   &:focus-visible {
     outline: 2px solid $focus-within-color;
     outline-offset: $spacer-xs;
-  }
-  &:focus:not(:focus-visible) {
-    outline: none;
   }
   &[hidden]:focus-within,
   &[hidden]:focus-visible,
@@ -314,6 +311,7 @@
     padding-inline: $spacer-lg;
     display: inline-block;
     text-decoration: none;
+    border-radius: $border-radius-pill;
     transition: color 0.3s ease-in-out;
     @include text-button;
   }
@@ -347,6 +345,7 @@
     padding-inline: $spacer-lg;
     display: inline-block;
     text-decoration: none;
+    border-radius: $border-radius-pill;
     transition: color 0.3s ease-in-out;
     @include text-button;
   }
@@ -380,6 +379,7 @@
     padding-inline: $spacer-lg;
     display: inline-block;
     text-decoration: none;
+    border-radius: $border-radius-pill;
     transition: color 0.3s ease-in-out;
     @include text-button;
   }
@@ -415,6 +415,7 @@
     padding-inline: $spacer-lg;
     display: inline-block;
     text-decoration: none;
+    border-radius: $border-radius-pill;
     @include text-button;
   }
   &:hover {
@@ -979,13 +980,13 @@
 
   summary:focus-visible,
   a:focus-visible {
-    outline: $spacer-xs solid $secondary-color;
+    outline: $spacer-xs solid $focus-within-color;
     padding-inline: $spacer-xs;
   }
 
   &:focus-within:has(summary:focus-visible),
   &:focus-within:has(a:focus-visible) {
-    outline: $spacer-xs solid $secondary-color;
+    outline: $spacer-xs solid $focus-within-color;
 
     summary {
       outline: none;
@@ -1030,4 +1031,5 @@
     padding-block: $spacer-md;
     resize: none;
   }
+  @include button-focus-within;
 }

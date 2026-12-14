@@ -1,7 +1,9 @@
 <?php
+
+use Theme_base\Base;
+
 $section = $args['section_gallery'] ?? [];
 $items = array_values(array_filter($section['items'] ?? [], fn($item) => !empty($item['image']['url'])));
-$deco = file_get_contents(get_template_directory() . '/resources/images/decoX.svg');
 ?>
 
 <?php if (!empty($items)) : ?>
@@ -15,9 +17,9 @@ $deco = file_get_contents(get_template_directory() . '/resources/images/decoX.sv
                 </div>
             <?php endforeach; ?>
             <div class="section-img animation-moving">
-                <div class="flying-img-container-primary"><?= $deco; ?></div>
-                <div class="flying-img-container-secondary"><?= $deco; ?></div>
-                <div class="flying-img-container-tertiary"><?= $deco; ?></div>
+                <div class="flying-img-container-primary"><?= Base::deco_svg(); ?></div>
+                <div class="flying-img-container-secondary"><?= Base::deco_svg(); ?></div>
+                <div class="flying-img-container-tertiary"><?= Base::deco_svg(); ?></div>
             </div>
         </div>
     </section>

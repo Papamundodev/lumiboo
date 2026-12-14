@@ -120,6 +120,7 @@
       button.button {
         @include checkout-button;
         padding-block: $spacer-sm;
+        @include button-focus-within;
       }
 
       .coupon-error-notice {
@@ -285,6 +286,7 @@
 
     #place_order {
       margin-block: $spacer-lg;
+      @include button-focus-within;
     }
 
     #order_review {

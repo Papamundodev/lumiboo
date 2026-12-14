@@ -1,8 +1,9 @@
 const scrollers = document.querySelectorAll(".section-banner .scroller");
 // Below ~40px/s the movement is under 1px per frame and looks jerky.
 const SCROLL_SPEED_PX_PER_SECOND = 50;
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-if (scrollers.length > 0) {
+if (scrollers.length > 0 && !prefersReducedMotion) {
   addInfiniteScroll();
 
   window.addEventListener("load", () => {
@@ -27,6 +28,7 @@ function addInfiniteScroll() {
       scrollerContent.forEach((child) => {
         const duplicatedChild = child.cloneNode(true);
         duplicatedChild.setAttribute("aria-hidden", "true");
+        duplicatedChild.inert = true;
         scrollerInner.appendChild(duplicatedChild);
       });
     }

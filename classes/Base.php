@@ -212,7 +212,13 @@ class Base
 
     public static function inline_svg_from_attachment($attachment): string
     {
-        $id = is_array($attachment) ? (int) ($attachment['ID'] ?? 0) : (int) $attachment;
+        if (is_array($attachment)) {
+            $id = (int) ($attachment['ID'] ?? 0);
+        } elseif (is_string($attachment) && ! is_numeric($attachment)) {
+            $id = (int) attachment_url_to_postid($attachment);
+        } else {
+            $id = (int) $attachment;
+        }
         if ($id <= 0) {
             return '';
         }
@@ -229,6 +235,18 @@ class Base
         $svg = self::uniquify_svg_ids((string) file_get_contents($path));
 
         return wp_kses($svg, self::svg_allowed_tags());
+    }
+
+    public static function deco_svg(): string
+    {
+        static $cached = null;
+
+        if ($cached === null) {
+            $attachment = function_exists('get_field') ? get_field('deco_svg', 'option') : null;
+            $cached = self::inline_svg_from_attachment($attachment) ?: self::inline_svg('decoX.svg');
+        }
+
+        return self::uniquify_svg_ids($cached);
     }
 
     private static function svg_allowed_tags(): array

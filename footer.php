@@ -103,13 +103,13 @@ if (!empty($section_event_gallery)) :
             <h2 class="section-title"><?= strip_tags($section_event_gallery['title'], '<strong>'); ?></h2>
             <div class="section-img animation-moving">
                 <div class="flying-img-container-primary">
-                    <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                    <?= Base::deco_svg(); ?>
                 </div>
                 <div class="flying-img-container-secondary">
-                    <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                    <?= Base::deco_svg(); ?>
                 </div>
                 <div class="flying-img-container-tertiary">
-                    <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                    <?= Base::deco_svg(); ?>
                 </div>
             </div>
         </div>
@@ -139,13 +139,13 @@ if (!empty($section_event_gallery)) :
             <?php if (!empty(is_front_page())) : ?>
                 <div class="section-img animation-moving">
                     <div class="flying-img-container-primary">
-                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                        <?= Base::deco_svg(); ?>
                     </div>
                     <div class="flying-img-container-secondary">
-                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                        <?= Base::deco_svg(); ?>
                     </div>
                     <div class="flying-img-container-tertiary">
-                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                        <?= Base::deco_svg(); ?>
                     </div>
                 </div>
             <?php endif; ?>
@@ -261,7 +261,7 @@ if (!empty($section_event_gallery)) :
                                         <?php if (!empty($section_footer['contact']['instagram'])) : ?>
                                             <span><?= $section_footer['contact']['instagram']; ?></span>
                                         <?php endif; ?>
-                                        <a href="https://www.instagram.com/<?= $section_footer['contact']['instagram']; ?>" aria-label="<?= esc_attr('Instagram ' . ($section_footer['contact']['instagram'] ?? '')); ?>"></a>
+                                        <a href="<?= esc_url('https://www.instagram.com/' . ltrim($section_footer['contact']['instagram'] ?? '', '@')); ?>" target="_blank" rel="noopener" aria-label="<?= esc_attr('Instagram ' . ($section_footer['contact']['instagram'] ?? '')); ?>"></a>
                                     </div>
                                     <div class="item location">
                                         <?php if (!empty($location_icon)) : ?>
@@ -272,7 +272,7 @@ if (!empty($section_event_gallery)) :
                                         <?php if ($section_footer['contact']['adress']) : ?>
                                             <span><?= $section_footer['contact']['adress']; ?></span>
                                         <?php endif; ?>
-                                        <a href="https://www.google.com/maps/search/<?= $section_footer['contact']['map']; ?>" aria-label="<?= esc_attr($section_footer['contact']['adress'] ?? __('Adresse', 'theme_base')); ?>"></a>
+                                        <a href="<?= esc_url($section_footer['contact']['map'] ?? ''); ?>" target="_blank" rel="noopener" aria-label="<?= esc_attr($section_footer['contact']['adress'] ?? __('Adresse', 'theme_base')); ?>"></a>
                                     </div>
                                 </div>
                             </div>

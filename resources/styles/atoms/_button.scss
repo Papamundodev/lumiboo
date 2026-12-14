@@ -106,6 +106,7 @@
 
   &:focus,
   &:focus-visible {
+    @include button-focus-within;
     border-radius: $border-radius-pill;
   }
 }
@@ -115,4 +116,34 @@
   justify-content: center;
   align-items: center;
   margin-block: $spacer-xl;
+}
+
+.single_add_to_cart_button {
+  &:focus,
+  &:focus-visible {
+    @include button-focus-within;
+  }
+}
+
+.yith-wapo-option {
+  input {
+    &:focus,
+    &:focus-visible {
+      @include button-focus-within;
+    }
+  }
+  .radiobutton {
+    &:focus,
+    &:focus-visible {
+      outline: 2px solid $focus-within-color;
+      outline-offset: 200px;
+    }
+  }
+}
+
+.modal-trigger {
+  &:focus,
+  &:focus-visible {
+    @include button-focus-within;
+  }
 }

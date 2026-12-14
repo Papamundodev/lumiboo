@@ -194,8 +194,8 @@ class Form
     }
 
     /**
-     * Load reCAPTCHA v3 + the contact-form Vite entry. Skipped on checkout /
-     * order-received / account to avoid conflicts with payment gateways.
+     * Load reCAPTCHA v3 (guests only) + the contact-form Vite entry. Skipped on
+     * checkout / order-received to avoid conflicts with payment gateways.
      */
     private static function enqueueAssets(): void
     {
@@ -206,9 +206,6 @@ class Form
             return;
         }
         if (function_exists('is_order_received_page') && is_order_received_page()) {
-            return;
-        }
-        if (function_exists('is_account_page') && is_account_page()) {
             return;
         }
 
@@ -440,8 +437,14 @@ class Form
         wp_dequeue_script('google-recaptcha-v3');
     }
 
+    /**
+     * Empty for logged-in users: reCAPTCHA only applies to guests.
+     */
     public static function getRecaptchaSiteKey(): string
     {
+        if (is_user_logged_in()) {
+            return '';
+        }
         $key = function_exists('get_field') ? get_field('form_recaptcha_site_key', 'option') : '';
         return is_string($key) ? trim($key) : '';
     }
@@ -453,10 +456,15 @@ class Form
     }
 
     /**
-     * Skip verification when no secret is configured (dev). Honeypot and rate limit still run.
+     * Skip verification for logged-in users and when no secret is configured (dev).
+     * Nonce, honeypot, validation and rate limit still run.
      */
     private static function verifyRecaptcha(string $token_field, string $expected_action): bool
     {
+        if (is_user_logged_in()) {
+            return true;
+        }
+
         $secret = self::getRecaptchaSecretKey();
         if (empty($secret)) {
             return true;

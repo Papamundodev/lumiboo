@@ -74,7 +74,7 @@ class Dossier
                 $data['rear_mode']    = (string) (get_field('lumiboo_rear_mode', $bpid) ?: Progress::MODE_NOT_ANSWERED);
                 $data['rear']         = (int) (get_field('lumiboo_rear', $bpid) ?: 0);
                 $data['emails_link']  = get_field('lumiboo_emails_link', $bpid) ?: null;
-                $data['report_link']  = get_field('lumiboo_report_link', $bpid) ?: null;
+                $data['report_link']  = Studio::isReportEnabled() ? (get_field('lumiboo_report_link', $bpid) ?: null) : null;
             }
         }
 

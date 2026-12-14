@@ -45,13 +45,13 @@ $theme_template_name = basename(__FILE__, ".php");
                 <div class="section-intro-image-container">
                     <div class="section-img animation-moving">
                         <div class="flying-img-container-primary">
-                            <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                            <?= Base::deco_svg(); ?>
                         </div>
                         <div class="flying-img-container-secondary">
-                            <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                            <?= Base::deco_svg(); ?>
                         </div>
                         <div class="flying-img-container-tertiary">
-                            <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                            <?= Base::deco_svg(); ?>
                         </div>
                     </div>
                     <?php if (!empty($section_hero['image']['url'])) : ?>
@@ -182,13 +182,13 @@ $theme_template_name = basename(__FILE__, ".php");
             <div class="container">
                 <div class="section-img animation-moving">
                     <div class="flying-img-container-primary">
-                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                        <?= Base::deco_svg(); ?>
                     </div>
                     <div class="flying-img-container-secondary">
-                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                        <?= Base::deco_svg(); ?>
                     </div>
                     <div class="flying-img-container-tertiary">
-                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                        <?= Base::deco_svg(); ?>
                     </div>
                 </div>
                 <div class="section-option-entreprise-card">
@@ -263,22 +263,22 @@ $theme_template_name = basename(__FILE__, ".php");
                                         <?= Base::inline_svg_from_attachment($item['image']) ?? Base::inline_svg('icon-primary.svg'); ?>
                                     </div>
                                     <div class="deco">
-                                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                                        <?= Base::deco_svg(); ?>
                                     </div>
                                     <div class="deco">
-                                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                                        <?= Base::deco_svg(); ?>
                                     </div>
                                     <div class="deco">
-                                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                                        <?= Base::deco_svg(); ?>
                                     </div>
                                     <div class="deco">
-                                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                                        <?= Base::deco_svg(); ?>
                                     </div>
                                     <div class="deco">
-                                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                                        <?= Base::deco_svg(); ?>
                                     </div>
                                     <div class="deco">
-                                        <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                                        <?= Base::deco_svg(); ?>
                                     </div>
                                     <div class="count"></div>
                                 </div>

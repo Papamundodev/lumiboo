@@ -1,4 +1,7 @@
 <?php
+
+use Theme_base\Base;
+
 $section_intro = $args['section_intro'] ?? [];
 $reverse = $args['reverse'] ?? false;
 $meta = $args['meta'] ?? '';
@@ -43,13 +46,13 @@ $meta = $args['meta'] ?? '';
                     <?php if (!is_single()) : ?>
                         <div class="section-img animation-moving">
                             <div class="flying-img-container-primary">
-                                <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                                <?= Base::deco_svg(); ?>
                             </div>
                             <div class="flying-img-container-secondary">
-                                <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                                <?= Base::deco_svg(); ?>
                             </div>
                             <div class="flying-img-container-tertiary">
-                                <?php echo file_get_contents(get_template_directory() . '/resources/images/decoX.svg'); ?>
+                                <?= Base::deco_svg(); ?>
                             </div>
                         </div>
                     <?php endif; ?>
