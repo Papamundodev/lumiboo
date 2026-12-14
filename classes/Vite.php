@@ -28,6 +28,9 @@ class Vite
 
     private static ?self $instance = null;
 
+    private ?bool $running = null;
+    private ?array $manifest = null;
+
     public function __construct(
         string $hmrHost,
         string $assetsPath,
@@ -60,8 +63,21 @@ class Vite
 
     public function isRunning(): bool
     {
-        $response = wp_remote_get($this->hmrHost, ['timeout' => 1]);
-        return !is_wp_error($response);
+        return $this->running ??= wp_get_environment_type() === 'local'
+            && is_file($this->assetsPath . '/hot');
+    }
+
+    private function manifest(): ?array
+    {
+        if ($this->manifest === null) {
+            $manifest_path = $this->assetsPath . '/.vite/manifest.json';
+            if (! is_readable($manifest_path)) {
+                return null;
+            }
+            $manifest = json_decode((string) file_get_contents($manifest_path), true);
+            $this->manifest = is_array($manifest) ? $manifest : [];
+        }
+        return $this->manifest;
     }
 
     public function enqueue(): void
@@ -122,11 +138,10 @@ class Vite
 
     private function enqueueProduction(): void
     {
-        $manifest_path = $this->assetsPath . '/.vite/manifest.json';
-        if (!file_exists($manifest_path)) {
+        $manifest = $this->manifest();
+        if ($manifest === null) {
             wp_die('Run <code>npm run dev</code> or <code>npm run build</code> in the theme directory.');
         }
-        $manifest = json_decode(file_get_contents($manifest_path), true);
         $css_file = $manifest['resources/styles/main.scss']['file'] ?? null;
         if ($css_file) {
             wp_enqueue_style($this->mainHandle(), $this->assetsUri . '/' . $css_file, [], $this->version);
@@ -177,13 +192,8 @@ class Vite
 
     private function enqueueNamedProduction(string $name): void
     {
-        $manifest_path = $this->assetsPath . '/.vite/manifest.json';
-        if (! file_exists($manifest_path)) {
-            return;
-        }
-
-        $manifest = json_decode((string) file_get_contents($manifest_path), true);
-        if (! is_array($manifest)) {
+        $manifest = $this->manifest();
+        if (! $manifest) {
             return;
         }
 

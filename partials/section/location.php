@@ -3,7 +3,6 @@
 use Theme_base\Base;
 
 $section_location = get_field('section_location', 'option') ?? [];
-$location_text = $args['location_text'] ?? $section_location['wysiwyg'];
 $location_icon = get_field('location_icon', "option") ?? [];
 $class = $args['class'] ?? '';
 ?>
