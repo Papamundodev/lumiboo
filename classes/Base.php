@@ -582,20 +582,6 @@ class Base
         });
     }
 
-    public function sidebar_widgets_trustindex_slider_init(): void
-    {
-        add_action('widgets_init', function () {
-            register_sidebar(array(
-                'name'          => __('Trustindex Slider', 'theme_base'),
-                'id'            => 'trustindex_slider',
-                'description'   => __('Zone pour le widget Trustindex Slider (avis Google).', 'theme_base'),
-                'before_widget' => '<div class="trustindex-slider-widget">',
-                'after_widget'  => '</div>',
-                'before_title'  => '<h2 class="trustindex-slider-widget-title">',
-                'after_title'   => '</h2>',
-            ));
-        });
-    }
 
     public function sidebar_widgets_language_selector_init(): void
     {
