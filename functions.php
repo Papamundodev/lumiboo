@@ -53,7 +53,7 @@ $base->change_breadcrumb_delimiter();
 $base->sidebar_widgets_trustindex_init();
 $base->sidebar_widgets_trustindex_product_premium_init();
 $base->sidebar_widgets_trustindex_product_studio_init();
-$base->sidebar_widgets_trustindex_slider_init();
+
 
 // NOTE: ne pas nommer cette variable `$woocommerce` — c'est le nom de la
 // globale WP utilisée par WooCommerce (et par YITH, cf. plugin-fw/includes/
@@ -63,6 +63,7 @@ $theme_wc = new Woocommerce();
 $theme_wc->loadWooCommerceStylesOnlyWhenNeeded();
 $theme_wc->loadWcBlocksCssOnlyWhenNeeded();
 $theme_wc->deferOrderAttributionOnNonCheckout();
+$theme_wc->dequeueDashiconsForVisitors();
 $theme_wc->fixExpressCheckoutOnClassicCheckout();
 $theme_wc->fixPpcpRecaptchaOnClassicCheckout();
 $theme_wc->setLoopShopPerPage(9);

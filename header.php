@@ -24,7 +24,7 @@
             $logo = get_field('logo', 'option');
             ?>
             <?php if ($logo) : ?>
-                <a class="logo-container" href="<?= home_url(); ?>">
+                <a class="logo-container" href="<?= home_url(); ?>" aria-label="<?= esc_attr(get_bloginfo('name') . ' - ' . __('Accueil', 'theme_base')); ?>">
                     <img src="<?= esc_url($logo['sizes']['logo-medium'] ?? $logo['url']); ?>" alt="<?= esc_attr($logo['alt'] ?? 'Logo'); ?>">
                 </a>
             <?php endif; ?>

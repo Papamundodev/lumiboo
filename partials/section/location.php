@@ -21,7 +21,7 @@ $class = $args['class'] ?? '';
                     <div class="title">
                         <?= $item['link']['title']; ?>
                     </div>
-                    <a href="<?= $item['link']['url']; ?>" <?= !empty($item['link']['target']) ? 'target="' . $item['link']['target'] . '"' : ''; ?>></a>
+                    <a href="<?= $item['link']['url']; ?>" aria-label="<?= esc_attr($item['link']['title'] ?? ''); ?>" <?= !empty($item['link']['target']) ? 'target="' . $item['link']['target'] . '"' : ''; ?>></a>
                 <?php endif; ?>
             </div>
         <?php endforeach; ?>

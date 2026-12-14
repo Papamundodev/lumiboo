@@ -15,7 +15,10 @@ $section_reviews = $args['section_reviews'] ?? [];
                     </div>
                 <?php endif; ?>
             </div>
-            <?php if ($section_reviews['shortcode']) : ?>
+            <?php if (!empty($section_reviews['shortcode_badge'])) : ?>
+                <?= do_shortcode($section_reviews['shortcode_badge']); ?>
+            <?php endif; ?>
+            <?php if (!empty($section_reviews['shortcode'])) : ?>
                 <?= do_shortcode($section_reviews['shortcode']); ?>
             <?php endif; ?>
         </div>

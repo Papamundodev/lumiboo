@@ -59,11 +59,12 @@
       justify-content: center;
       .section-intro-image {
         overflow: hidden;
+        width: 100%;
         max-width: 500px;
         max-height: 500px;
         border-radius: $border-radius-lg $border-radius-lg 0 0;
         & > img {
-          width: clamp(100%, 30%, 500px);
+          width: 100%;
           aspect-ratio: 1/1.5;
           object-fit: cover;
           object-position: bottom;

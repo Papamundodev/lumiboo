@@ -58,7 +58,7 @@ $theme_template_name = basename(__FILE__, ".php");
                         <div class="section-intro-image">
                             <img src="<?= esc_url($section_hero['image']['sizes']['section-hero-image'] ?? $section_hero['image']['url']); ?>" fetchpriority="high" alt="<?= esc_attr($section_hero['image']['alt'] ?? ''); ?>">
                             <?php if (!empty($badge_swiss)) : ?>
-                                <div class="badge-swiss" aria-label="<?= $badge_swiss['title']; ?>">
+                                <div class="badge-swiss" role="img" aria-label="<?= $badge_swiss['title']; ?>">
                                     <img src="<?= esc_url($badge_swiss['img']['sizes']['logo-medium'] ?? $badge_swiss['img']['url']); ?>" fetchpriority="high" alt="<?= esc_attr($badge_swiss['img']['alt'] ?? ''); ?>">
                                 </div>
                             <?php endif; ?>

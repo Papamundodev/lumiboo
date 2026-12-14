@@ -107,8 +107,11 @@ $content = get_the_content();
                             <h2 id="section-trustindex-slider-title" class="section-title"><?= strip_tags($section_trustindex_slider['title'], '<strong>'); ?></h2>
                         </div>
                     <?php endif; ?>
-                    <?php if (is_active_sidebar('trustindex_slider')) : ?>
-                        <?php dynamic_sidebar('trustindex_slider'); ?>
+                    <?php if (!empty($section_trustindex_slider['shortcode_badge'])) : ?>
+                        <?= do_shortcode($section_trustindex_slider['shortcode_badge']); ?>
+                    <?php endif; ?>
+                    <?php if (!empty($section_trustindex_slider['shortcode'])) : ?>
+                        <?= do_shortcode($section_trustindex_slider['shortcode']); ?>
                     <?php endif; ?>
                 </div>
             </div>

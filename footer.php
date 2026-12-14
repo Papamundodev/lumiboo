@@ -122,7 +122,7 @@ if (!empty($section_event_gallery)) :
                         </div>
 
                         <div class="img-title"><?= $image['link']['title'] ?></div>
-                        <a href="<?= $image['link']['url'] ?>" target="<?= $image['link']['target'] ?>"></a>
+                        <a href="<?= $image['link']['url'] ?>" target="<?= $image['link']['target'] ?>" aria-label="<?= esc_attr($image['link']['title'] ?? ''); ?>"></a>
                     </div>
                 <?php endforeach; ?>
             </div>
@@ -250,7 +250,7 @@ if (!empty($section_event_gallery)) :
                                         <?php if (!empty($section_footer['contact']['mail'])) : ?>
                                             <span><?= $section_footer['contact']['mail']; ?></span>
                                         <?php endif; ?>
-                                        <a href="mailto:<?= $section_footer['contact']['mail']; ?>"></a>
+                                        <a href="mailto:<?= $section_footer['contact']['mail']; ?>" aria-label="<?= esc_attr($section_footer['contact']['mail'] ?? ''); ?>"></a>
                                     </div>
                                     <div class="item instagram">
                                         <?php if (!empty($instagram_icon)) : ?>
@@ -261,7 +261,7 @@ if (!empty($section_event_gallery)) :
                                         <?php if (!empty($section_footer['contact']['instagram'])) : ?>
                                             <span><?= $section_footer['contact']['instagram']; ?></span>
                                         <?php endif; ?>
-                                        <a href="https://www.instagram.com/<?= $section_footer['contact']['instagram']; ?>"></a>
+                                        <a href="https://www.instagram.com/<?= $section_footer['contact']['instagram']; ?>" aria-label="<?= esc_attr('Instagram ' . ($section_footer['contact']['instagram'] ?? '')); ?>"></a>
                                     </div>
                                     <div class="item location">
                                         <?php if (!empty($location_icon)) : ?>
@@ -272,7 +272,7 @@ if (!empty($section_event_gallery)) :
                                         <?php if ($section_footer['contact']['adress']) : ?>
                                             <span><?= $section_footer['contact']['adress']; ?></span>
                                         <?php endif; ?>
-                                        <a href="https://www.google.com/maps/search/<?= $section_footer['contact']['map']; ?>"></a>
+                                        <a href="https://www.google.com/maps/search/<?= $section_footer['contact']['map']; ?>" aria-label="<?= esc_attr($section_footer['contact']['adress'] ?? __('Adresse', 'theme_base')); ?>"></a>
                                     </div>
                                 </div>
                             </div>

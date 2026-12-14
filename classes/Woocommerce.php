@@ -59,6 +59,15 @@ class Woocommerce
         }, 20);
     }
 
+    public function dequeueDashiconsForVisitors(): void
+    {
+        add_action('wp_enqueue_scripts', function (): void {
+            if (! is_user_logged_in() && ! is_product()) {
+                wp_dequeue_style('dashicons');
+            }
+        }, 100);
+    }
+
     public function fixExpressCheckoutOnClassicCheckout(): void
     {
         add_filter('wcpay_express_checkout_js_params', function (array $params): array {

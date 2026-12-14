@@ -46,7 +46,7 @@ $badge_swiss = get_field('badge_swiss', 'option');
                 <?php if (!empty($section_hero['image']['url'])) : ?>
                     <div class="section-intro-image">
                         <?php if (!empty($badge_swiss)) : ?>
-                            <div class="badge-swiss" aria-label="<?= esc_attr($badge_swiss['title'] ?? ''); ?>">
+                            <div class="badge-swiss" role="img" aria-label="<?= esc_attr($badge_swiss['title'] ?? ''); ?>">
                                 <img src="<?= esc_url($badge_swiss['img']['sizes']['logo-medium'] ?? $badge_swiss['img']['url']); ?>" alt="<?= esc_attr($badge_swiss['img']['alt'] ?? ''); ?>">
                             </div>
                         <?php endif; ?>

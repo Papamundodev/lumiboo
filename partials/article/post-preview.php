@@ -44,5 +44,5 @@ $post_terms = (! $post_terms || is_wp_error($post_terms)) ? [] : $post_terms;
             </div>
         <?php endif; ?>
     </div>
-    <a href="<?= get_permalink($preview_post); ?>" class="btn"></a>
+    <a href="<?= get_permalink($preview_post); ?>" class="btn" aria-label="<?= esc_attr(wp_strip_all_tags($title)); ?>"></a>
 </article>
