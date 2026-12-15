@@ -132,7 +132,9 @@ class Delivery
 
         $bookings = (array) $yith->booking_helper->get_bookings_by_order($order->get_id());
         $modes    = [];
-        $active   = false;
+        $has_past = false;
+        $locked   = false;
+        $deadline = null;
 
         foreach ($bookings as $booking) {
             if (! $booking instanceof \YITH_WCBK_Booking) {
@@ -150,8 +152,18 @@ class Delivery
             }
 
             $modes[] = $mode;
-            if (empty($dossier['is_past'])) {
-                $active = true;
+
+            if (! empty($dossier['is_past'])) {
+                $has_past = true;
+            }
+
+            if (Deadline::isLocked($dossier)) {
+                $locked = true;
+            }
+
+            $booking_deadline = Deadline::of($dossier);
+            if ($booking_deadline instanceof \DateTimeImmutable && ($deadline === null || $booking_deadline < $deadline)) {
+                $deadline = $booking_deadline;
             }
         }
 
@@ -159,24 +171,28 @@ class Delivery
             return null;
         }
 
-        $mode   = in_array(self::DHL, $modes, true) ? self::DHL : self::DELIVERY;
-        $status = $order->get_status();
+        $mode      = in_array(self::DHL, $modes, true) ? self::DHL : self::DELIVERY;
+        $status    = $order->get_status();
+        $finalized = self::isShipmentFinalized($order);
+        $allowed   = (array) apply_filters(
+            $mode === self::DHL ? 'lumiboo_dhl_editable_statuses' : 'lumiboo_delivery_editable_statuses',
+            ['pending', 'on-hold', 'processing'],
+            $order
+        );
+        $allowed   = (array) apply_filters('lumiboo_shipping_editable_statuses', $allowed, $order, $mode);
 
-        if (! $active) {
-            $editable = false;
-        } elseif ($mode === self::DHL) {
-            // Starshipit imports processing and on-hold; only pending is directly editable unless filtered.
-            $allowed  = (array) apply_filters('lumiboo_dhl_editable_statuses', ['pending'], $order);
-            $editable = in_array($status, $allowed, true);
-        } else {
-            $allowed  = (array) apply_filters('lumiboo_delivery_editable_statuses', ['pending', 'on-hold', 'processing'], $order);
-            $editable = in_array($status, $allowed, true);
-        }
+        $editable = ! $has_past
+            && ! $locked
+            && ! $finalized
+            && in_array($status, $allowed, true);
 
         return [
-            'mode'     => $mode,
-            'editable' => $editable,
-            'is_past'  => ! $active,
+            'mode'            => $mode,
+            'editable'        => $editable,
+            'is_past'         => $has_past,
+            'deadline_locked' => $locked,
+            'deadline'        => $deadline,
+            'finalized'       => $finalized,
         ];
     }
 
@@ -203,16 +219,19 @@ class Delivery
         $contact_link = Personalisation::link('locked_link') ?: Personalisation::link('help_link');
 
         get_template_part('partials/account/order-shipping', null, [
-            'order'        => $order,
-            'mode'         => $state['mode'],
-            'editable'     => $state['editable'],
-            'is_past'      => $state['is_past'],
-            'fields'       => $fields,
-            'values'       => $values,
-            'errors'       => $errors,
-            'saved'        => $saved,
-            'contact_link' => $contact_link,
-            'save_action'  => self::SAVE_ACTION,
+            'order'           => $order,
+            'mode'            => $state['mode'],
+            'editable'        => $state['editable'],
+            'is_past'         => $state['is_past'],
+            'deadline_locked' => $state['deadline_locked'],
+            'deadline'        => $state['deadline'],
+            'finalized'       => $state['finalized'],
+            'fields'          => $fields,
+            'values'          => $values,
+            'errors'          => $errors,
+            'saved'           => $saved,
+            'contact_link'    => $contact_link,
+            'save_action'     => self::SAVE_ACTION,
         ]);
     }
 
@@ -244,7 +263,11 @@ class Delivery
 
         $state = self::orderState($order);
         if ($state === null || empty($state['editable'])) {
-            self::$errors[$order_id] = [__('Cette adresse de livraison ne peut plus être modifiée directement.', 'theme_base')];
+            $message = is_array($state) && ! empty($state['deadline_locked']) && empty($state['is_past']) && empty($state['finalized'])
+                ? __('L’adresse de livraison ne peut plus être modifiée en ligne depuis J−7.', 'theme_base')
+                : __('Cette adresse de livraison ne peut plus être modifiée directement.', 'theme_base');
+
+            self::$errors[$order_id] = [$message];
             return;
         }
 
@@ -318,6 +341,34 @@ class Delivery
 
         wp_safe_redirect(add_query_arg('lumiboo_shipping', 'saved', $order->get_view_order_url()) . '#lumiboo-shipping');
         exit;
+    }
+
+    private static function isShipmentFinalized(\WC_Order $order): bool
+    {
+        $meta_keys = [
+            '_wc_shipment_tracking_items',
+            '_starshipit_tracking_number',
+            '_dhl_tracking_number',
+            '_tracking_number',
+            'tracking_number',
+            '_lumiboo_shipment_finalized',
+        ];
+
+        $finalized = false;
+
+        foreach ($meta_keys as $key) {
+            $value = $order->get_meta($key, true);
+            if (is_string($value)) {
+                $value = trim($value);
+            }
+
+            if (! empty($value)) {
+                $finalized = true;
+                break;
+            }
+        }
+
+        return (bool) apply_filters('lumiboo_shipping_shipment_finalized', $finalized, $order);
     }
 
     private static function customerOrder(int $order_id): ?\WC_Order

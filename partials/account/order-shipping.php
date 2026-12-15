@@ -1,20 +1,21 @@
 <?php
 
 use Theme_base\Account;
-use Theme_base\Delivery;
 
 defined('ABSPATH') || exit;
 
-$order        = $args['order'] ?? null;
-$mode         = (string) ($args['mode'] ?? '');
-$editable     = ! empty($args['editable']);
-$is_past      = ! empty($args['is_past']);
-$fields       = is_array($args['fields'] ?? null) ? $args['fields'] : [];
-$values       = is_array($args['values'] ?? null) ? $args['values'] : [];
-$errors       = is_array($args['errors'] ?? null) ? $args['errors'] : [];
-$saved        = ! empty($args['saved']);
-$contact_link = is_array($args['contact_link'] ?? null) ? $args['contact_link'] : [];
-$save_action  = (string) ($args['save_action'] ?? '');
+$order           = $args['order'] ?? null;
+$editable        = ! empty($args['editable']);
+$is_past         = ! empty($args['is_past']);
+$deadline_locked = ! empty($args['deadline_locked']);
+$deadline        = ($args['deadline'] ?? null) instanceof DateTimeImmutable ? $args['deadline'] : null;
+$finalized       = ! empty($args['finalized']);
+$fields          = is_array($args['fields'] ?? null) ? $args['fields'] : [];
+$values          = is_array($args['values'] ?? null) ? $args['values'] : [];
+$errors          = is_array($args['errors'] ?? null) ? $args['errors'] : [];
+$saved           = ! empty($args['saved']);
+$contact_link    = is_array($args['contact_link'] ?? null) ? $args['contact_link'] : [];
+$save_action     = (string) ($args['save_action'] ?? '');
 
 if (! $order instanceof WC_Order) {
     return;
@@ -76,14 +77,26 @@ $formatted = $order->get_formatted_shipping_address() ?: $order->get_formatted_b
 
             <p class="lumiboo-order-shipping-note">
                 <?php
-                if ($mode === Delivery::DHL && ! $is_past) {
-                    esc_html_e('Votre commande est en cours de traitement DHL. Pour modifier l’adresse de livraison, veuillez contacter notre équipe.', 'theme_base');
+                if ($deadline_locked && ! $is_past && ! $finalized) {
+                    if ($deadline instanceof DateTimeImmutable) {
+                        echo esc_html(sprintf(
+                            __('L’adresse de livraison ne peut plus être modifiée en ligne depuis J−7 (%s à 00h00).', 'theme_base'),
+                            wp_date((string) get_option('date_format'), $deadline->getTimestamp())
+                        ));
+                    } else {
+                        esc_html_e('L’adresse de livraison ne peut plus être modifiée en ligne depuis J−7.', 'theme_base');
+                    }
+                } elseif ($finalized && ! $is_past) {
+                    esc_html_e('L’expédition de cette commande étant déjà finalisée, l’adresse de livraison ne peut plus être modifiée en ligne.', 'theme_base');
                 } else {
                     esc_html_e('L’adresse de livraison de cette commande ne peut plus être modifiée en ligne.', 'theme_base');
                 }
                 ?>
                 <?php if ($contact_link !== []) : ?>
-                    <a href="<?php echo esc_url($contact_link['url']); ?>" <?php echo ! empty($contact_link['target']) ? 'target="' . esc_attr($contact_link['target']) . '" rel="noopener"' : ''; ?>><?php echo esc_html((string) ($contact_link['title'] ?? __('Nous contacter', 'theme_base'))); ?></a>
+                    <?php esc_html_e('Pour toute demande,', 'theme_base'); ?>
+                    <a href="<?php echo esc_url($contact_link['url']); ?>" <?php echo ! empty($contact_link['target']) ? 'target="' . esc_attr($contact_link['target']) . '" rel="noopener"' : ''; ?>><?php echo esc_html((string) ($contact_link['title'] ?? __('contactez notre service client.', 'theme_base'))); ?></a>
+                <?php else : ?>
+                    <?php esc_html_e('Pour toute demande, veuillez contacter notre service client.', 'theme_base'); ?>
                 <?php endif; ?>
             </p>
         </div>
