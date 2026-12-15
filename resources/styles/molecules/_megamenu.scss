@@ -191,10 +191,30 @@
             outline: 2px solid $focus-within-color;
             outline-offset: $spacer-xs;
           }
-          .svg-container {
-            @include svg-container($color: $primary-color);
-            width: $icon-lg;
-            height: $icon-lg;
+          &:not(.location) {
+            .svg-container {
+              @include svg-container($color: $default-color);
+              width: $icon-sm;
+              height: $icon-sm;
+              transition: fill 0.3s ease-in-out;
+            }
+          }
+          &.location {
+            .svg-container {
+              width: $icon-sm;
+              height: $icon-sm;
+              transition: fill 0.3s ease-in-out;
+              svg {
+                width: 100%;
+                height: 100%;
+                fill: transparent;
+                path {
+                  stroke: $default-color;
+                  fill: transparent;
+                  transition: stroke 0.3s ease-in-out;
+                }
+              }
+            }
           }
           span {
             max-width: 20ch;
