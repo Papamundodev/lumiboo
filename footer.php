@@ -309,7 +309,7 @@ if (!empty($section_event_gallery)) :
 
 <div class="icon-container-secondary-lg scroll-top-container">
     <a href="#" id="scroll-top" class="scroll-top btn" title="<?= __('Scroll to top', 'theme_base'); ?>">
-        <?= Base::inline_svg('arrow-up.svg'); ?>
+        <?= Base::inline_svg_from_attachment(get_field('arrow_up', 'option')) ?: Base::inline_svg('arrow-up.svg'); ?>
     </a>
 </div>
 

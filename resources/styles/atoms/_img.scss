@@ -72,6 +72,13 @@
 }
 
 .cart-container {
+  svg {
+    path {
+      fill: none !important;
+      stroke: $primary-color;
+      transition: stroke 0.3s ease-in-out;
+    }
+  }
   .cart-count {
     position: absolute;
     width: $icon-sm;
