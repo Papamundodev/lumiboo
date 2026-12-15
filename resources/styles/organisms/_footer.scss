@@ -409,11 +409,30 @@ section.section-product-gallery {
                 }
               }
             }
-            .svg-container {
-              @include svg-container($color: $default-color);
-              width: $icon-sm;
-              height: $icon-sm;
-              transition: fill 0.3s ease-in-out;
+            &:not(.location) {
+              .svg-container {
+                @include svg-container($color: $default-color);
+                width: $icon-sm;
+                height: $icon-sm;
+                transition: fill 0.3s ease-in-out;
+              }
+            }
+            &.location {
+              .svg-container {
+                width: $icon-sm;
+                height: $icon-sm;
+                transition: fill 0.3s ease-in-out;
+                svg {
+                  width: 100%;
+                  height: 100%;
+                  fill: transparent;
+                  path {
+                    stroke: $default-color;
+                    fill: transparent;
+                    transition: stroke 0.3s ease-in-out;
+                  }
+                }
+              }
             }
             span {
               color: $default-color;
@@ -483,21 +502,26 @@ section.section-product-gallery {
             z-index: 1;
           }
           .svg-container {
-            @include svg-container($color: $primary-color);
             width: $icon-sm;
             height: $icon-sm;
+            svg {
+              width: 100%;
+              height: 100%;
+              fill: transparent;
+              path {
+                stroke: $primary-color;
+                fill: transparent;
+                transition: stroke 0.3s ease-in-out;
+              }
+            }
           }
           &:hover {
-            color: $primary-shade-color;
+            color: $tertiary-color;
             transition: color 0.3s ease-in-out;
             .svg-container {
               & > svg {
-                [fill]:not([fill="none"]) {
-                  fill: $primary-shade-color;
-                  transition: fill 0.3s ease-in-out;
-                }
-                [stroke]:not([stroke="none"]) {
-                  stroke: $primary-shade-color;
+                path {
+                  stroke: $tertiary-color;
                   transition: stroke 0.3s ease-in-out;
                 }
               }
