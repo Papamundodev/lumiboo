@@ -56,9 +56,11 @@
     align-self: center;
     @include text-default;
 
-    path {
-      fill: $primary-color;
-      stroke: $primary-color;
+    svg {
+      fill: transparent;
+      path {
+        fill: $primary-color;
+      }
     }
   }
 }

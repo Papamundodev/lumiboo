@@ -102,7 +102,7 @@
           color: $primary-color;
         }
         .arrow-container {
-          max-width: $icon-lg;
+          max-width: $icon-sm;
           @include svg-container-force($primary-color);
         }
       }
