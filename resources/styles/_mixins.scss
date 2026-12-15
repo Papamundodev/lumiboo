@@ -785,12 +785,15 @@
         transition:
           background-color 0.3s ease-in-out,
           border-color 0.3s ease-in-out;
-        svg path {
-          stroke: $button-slider-disabled-svg-color;
-          fill: $button-slider-disabled-svg-color;
-          transition:
-            stroke 0.3s ease-in-out,
-            fill 0.3s ease-in-out;
+        svg {
+          fill: transparent;
+          path {
+            stroke: $button-slider-disabled-svg-color;
+            fill: $button-slider-disabled-svg-color;
+            transition:
+              stroke 0.3s ease-in-out,
+              fill 0.3s ease-in-out;
+          }
         }
       }
     }
