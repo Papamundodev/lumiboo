@@ -27,7 +27,7 @@ $section = $args['section_events'] ?? [];
                 $url   = (string) ($link['url'] ?? '');
                 $label = (string) (($link['title'] ?? '') !== '' ? $link['title'] : ($item['text'] ?? ''));
                 ?>
-                <li class="product-event">
+                <li class="product-event reveal-item">
                     <div class="product-event-icon">
                         <?= Base::inline_svg_from_attachment($item['image'] ?? null); ?>
                     </div>

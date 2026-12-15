@@ -31,13 +31,13 @@ $section = $args['section_how'] ?? [];
                                 <div class="icon">
                                     <?= Base::inline_svg_from_attachment($item['image'] ?? null); ?>
                                 </div>
-                                <div class="deco">
+                                <div class="deco reveal-item">
                                     <?= Base::deco_svg(); ?>
                                 </div>
-                                <div class="deco">
+                                <div class="deco reveal-item">
                                     <?= Base::deco_svg(); ?>
                                 </div>
-                                <div class="deco">
+                                <div class="deco reveal-item">
                                     <?= Base::deco_svg(); ?>
                                 </div>
                             </div>

@@ -51,7 +51,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 460px));
       justify-content: center; // now centers the pair of columns
-      gap: 0 $spacer-xl; // row-gap, column-gap
+      gap: $spacer-xl $spacer-xl; // row-gap, column-gap
     }
   }
   .product-preview {
@@ -60,6 +60,10 @@
     align-items: center;
     justify-content: center;
     gap: $spacer-lg;
+    box-shadow: $box-shadow-primary;
+    &:active {
+      box-shadow: $box-shadow-active;
+    }
     @media (width >= $breakpoint-xl) {
       display: grid;
       grid-row: span 6;

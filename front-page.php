@@ -106,7 +106,7 @@ $theme_template_name = basename(__FILE__, ".php");
                         <div class="first-row">
                             <?php if (!empty($section_values['first_row'])) : ?>
                                 <?php foreach ($section_values['first_row'] as $first_row) : ?>
-                                    <div class="section-values-first-row-container">
+                                    <div class="section-values-first-row-container reveal-item">
                                         <div class="icon-container-primary-xl">
                                             <div class="icon">
                                                 <?= Base::inline_svg_from_attachment($first_row['image']) ?? Base::inline_svg('icon-primary.svg'); ?>
@@ -128,7 +128,7 @@ $theme_template_name = basename(__FILE__, ".php");
                 </div>
                 <div class="second-row">
                     <?php if (!empty($section_values['second_row'])) : ?>
-                        <div class="section-values-second-row-container">
+                        <div class="section-values-second-row-container reveal-item">
                             <?php foreach ($section_values['second_row'] as $second_row) : ?>
                                 <div class="section-values-second-row-item">
                                     <div class="icon-container-tertiary-xl">
@@ -191,7 +191,7 @@ $theme_template_name = basename(__FILE__, ".php");
                         <?= Base::deco_svg(); ?>
                     </div>
                 </div>
-                <div class="section-option-entreprise-card">
+                <div class="section-option-entreprise-card reveal-item">
                     <div class="section-header">
                         <?php if (!empty($section_option_entreprise['title'])) : ?>
                             <h2 id="section-option-entreprise-title" class="section-title"><?= strip_tags($section_option_entreprise['title'], '<strong>'); ?></h2>
@@ -262,22 +262,22 @@ $theme_template_name = basename(__FILE__, ".php");
                                     <div class="icon">
                                         <?= Base::inline_svg_from_attachment($item['image']) ?? Base::inline_svg('icon-primary.svg'); ?>
                                     </div>
-                                    <div class="deco">
+                                    <div class="deco reveal-item">
                                         <?= Base::deco_svg(); ?>
                                     </div>
-                                    <div class="deco">
+                                    <div class="deco reveal-item">
                                         <?= Base::deco_svg(); ?>
                                     </div>
-                                    <div class="deco">
+                                    <div class="deco reveal-item">
                                         <?= Base::deco_svg(); ?>
                                     </div>
-                                    <div class="deco">
+                                    <div class="deco reveal-item">
                                         <?= Base::deco_svg(); ?>
                                     </div>
-                                    <div class="deco">
+                                    <div class="deco reveal-item">
                                         <?= Base::deco_svg(); ?>
                                     </div>
-                                    <div class="deco">
+                                    <div class="deco reveal-item">
                                         <?= Base::deco_svg(); ?>
                                     </div>
                                     <div class="count"></div>

@@ -22,7 +22,7 @@ $preview_print_badge_background_color = $preview_print_badge['background_color']
 $preview_print_badge_color = $preview_print_badge['color'] ?? '';
 ?>
 
-<div class="<?= esc_attr(trim('product-preview-featured ' . $product_color_class)); ?>">
+<div class="reveal-item <?= esc_attr(trim('product-preview-featured ' . $product_color_class)); ?>">
     <!-- Title -->
     <div class="product-preview-featured-header">
         <?php if ($preview_title) : ?>

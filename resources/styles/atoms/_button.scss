@@ -24,12 +24,25 @@
 
 .button-background-secondary {
   @include button-background-secondary;
-  box-shadow: $box-shadow-secondary;
+  box-shadow: none;
+  transition:
+    background-color 0.3s ease-in-out,
+    box-shadow 0.6s ease-out;
+  &.is-revealed {
+    box-shadow: $box-shadow-secondary;
+  }
   &:hover {
     box-shadow: $box-shadow-hover-secondary;
   }
   &:active {
     box-shadow: $box-shadow-active;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-background-secondary {
+    transition: none;
+    box-shadow: $box-shadow-secondary;
   }
 }
 

@@ -17,7 +17,7 @@ $section_left_right = $args['section_left_right'] ?? [];
             </div>
         <?php endif; ?>
         <?php foreach (array_values($section_left_right['items']) as $index => $item) : ?>
-            <div class="section-left-right-container <?= $index % 2 === 0 ? 'container-left' : 'container-right'; ?>">
+            <div class="section-left-right-container <?= $index % 2 === 0 ? 'container-left reveal-item-left' : 'container-right reveal-item-right'; ?>">
                 <div class="inner-container">
                     <div class="section-left-right-content">
                         <?php if (!empty($item['title'])) : ?>

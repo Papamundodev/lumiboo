@@ -39,7 +39,7 @@ $section_values = $args['section_values'] ?? [];
                     <?php if (!empty($section_values['first_row'])) : ?>
                         <div class="first-row">
                             <?php foreach ($section_values['first_row'] as $first_row) : ?>
-                                <div class="section-values-first-row-container">
+                                <div class="section-values-first-row-container reveal-item">
                                     <div class="icon-container-primary-xl">
                                         <div class="icon">
                                             <?= Base::inline_svg_from_attachment($first_row['image']); ?>
@@ -61,7 +61,7 @@ $section_values = $args['section_values'] ?? [];
             </div>
             <?php if (!empty($section_values['second_row'])) : ?>
                 <div class="second-row">
-                    <div class="section-values-second-row-container">
+                    <div class="section-values-second-row-container reveal-item">
                         <?php foreach ($section_values['second_row'] as $second_row) : ?>
                             <div class="section-values-second-row-item">
                                 <div class="icon-container-tertiary-xl">

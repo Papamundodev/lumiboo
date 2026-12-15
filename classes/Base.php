@@ -242,7 +242,7 @@ class Base
         static $cached = null;
 
         if ($cached === null) {
-            $attachment = function_exists('get_field') ? get_field('deco_svg', 'option') : null;
+            $attachment = function_exists('get_field') ? get_field('deco_icon', 'option') : null;
             $cached = self::inline_svg_from_attachment($attachment) ?: self::inline_svg('decoX.svg');
         }
 

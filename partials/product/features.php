@@ -20,7 +20,7 @@ $section = $args['section_features'] ?? [];
             </div>
             <ul class="product-features">
                 <?php foreach ($section['items'] as $item) : ?>
-                    <li class="product-feature">
+                    <li class="product-feature reveal-item">
                         <div class="icon-container-primary-xl">
                             <div class="icon">
                                 <?= Base::inline_svg_from_attachment($item['image'] ?? null); ?>

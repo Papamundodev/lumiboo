@@ -251,8 +251,9 @@
     color: $primary-shade-color;
     transition: color 0.3s ease-in-out;
   }
-  &:focus-within {
-    @include button-focus-within;
+  &:focus-visible {
+    outline: 2px solid $focus-within-color;
+    outline-offset: $spacer-xs;
   }
 }
 
@@ -269,14 +270,12 @@
 /* ------- BUTTONS ------- */
 
 @mixin button-focus-within {
-  &:focus-within,
   &:focus-visible {
     outline: 2px solid $focus-within-color;
     outline-offset: $spacer-xs;
   }
-  &[hidden]:focus-within,
+
   &[hidden]:focus-visible,
-  &.disabled:focus-within,
   &.disabled:focus-visible {
     outline: none;
     border: none;

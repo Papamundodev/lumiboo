@@ -14,7 +14,7 @@ $preview_print_badge_background_color = $preview_print_badge['background_color']
 $preview_print_badge_color = $preview_print_badge['color'] ?? '';
 ?>
 
-<div class="<?= esc_attr(trim('product-preview ' . $product_color_class)); ?>">
+<div class="<?= esc_attr(trim('product-preview ' . $product_color_class)); ?>  reveal-item">
     <?php if (!empty($product->get_image_id())) : ?>
         <div class="img-container">
             <img src="<?= esc_url(wp_get_attachment_image_url($product->get_image_id(), 'square-large') ?: wp_get_attachment_image_url($product->get_image_id(), 'full')); ?>" alt="<?= esc_attr($product->get_name()); ?>">

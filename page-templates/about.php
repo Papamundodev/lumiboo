@@ -72,7 +72,7 @@ $content = get_the_content();
                 <?php endif; ?>
                 <div class="section-authors-container">
                     <?php foreach ($section_authors['items'] as $item) : ?>
-                        <div class="section-authors-card">
+                        <div class="section-authors-card reveal-item">
                             <?php if (!empty($item['image'])) : ?>
                                 <div class="img-container">
                                     <img src="<?= esc_url($item['image']['sizes']['square-large'] ?? $item['image']['url']); ?>" alt="<?= esc_attr($item['image']['alt'] ?? ''); ?>">

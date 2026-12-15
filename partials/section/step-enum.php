@@ -29,7 +29,7 @@ $section_step_enum = $args['section_step_enum'] ?? [];
                                     </div>
                                 <?php endif; ?>
                                 <?php for ($i = 0; $i < 6; $i++) : ?>
-                                    <div class="deco"><?= Base::deco_svg(); ?></div>
+                                    <div class="deco reveal-item"><?= Base::deco_svg(); ?></div>
                                 <?php endfor; ?>
                                 <div class="count"></div>
                             </div>

@@ -19,13 +19,13 @@ $post_terms = get_the_terms($preview_post, 'post_tag');
 $post_terms = (! $post_terms || is_wp_error($post_terms)) ? [] : $post_terms;
 ?>
 
-<article role="article" class="post-preview reveal-item">
+<article role="article" class="post-preview">
     <?php if ($featured_image) : ?>
         <div class="img-container">
             <img src="<?= esc_url($featured_image); ?>" alt="<?= esc_attr($alt_text); ?>" loading="lazy">
         </div>
     <?php endif; ?>
-    <div class="post-preview-content">
+    <div class="post-preview-content reveal-item">
         <?php if (!empty($title)) : ?>
             <h3 class="post-preview-title"><?= $title; ?></h3>
         <?php endif; ?>

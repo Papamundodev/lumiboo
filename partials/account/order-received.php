@@ -64,7 +64,7 @@ $cta_label = $acf(
 $my_account_url = (string) wc_get_page_permalink('myaccount');
 ?>
 
-<section class="lumiboo-account-card">
+<section class="lumiboo-account-card reveal-item">
 
     <h2 class="lumiboo-account-card__title"><?php echo esc_html($heading); ?></h2>
 

@@ -55,7 +55,7 @@ if (animatedBoxes.length) {
       });
     },
     // Decorations are offset up to -25vh above the box, so trigger a bit early
-    { rootMargin: "25% 0px 25% 0px" }
+    { rootMargin: "25% 0px 25% 0px" },
   );
 
   animatedBoxes.forEach((box) => animationObserver.observe(box));
@@ -89,12 +89,12 @@ if (desktopNav) {
 
   const hasOpenDropdown = () =>
     dropdowns.some(
-      (item) => !item.panel.hidden || item.el.classList.contains("is-open")
+      (item) => !item.panel.hidden || item.el.classList.contains("is-open"),
     );
 
   const closeDropdown = (
     item,
-    { restoreFocus = false, blockHover = false } = {}
+    { restoreFocus = false, blockHover = false } = {},
   ) => {
     clearTimeout(item.openTimer);
     clearTimeout(item.closeTimer);
@@ -180,4 +180,106 @@ if (desktopNav) {
       if (!item.el.contains(e.target)) closeDropdown(item);
     });
   });
+}
+
+const revealItems = document.querySelectorAll(".reveal-item");
+if (revealItems.length > 0) {
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  );
+  if (prefersReducedMotion.matches) {
+    revealItems.forEach((item) => item.classList.add("is-revealed"));
+  } else if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.15 },
+    );
+    revealItems.forEach((item) => revealObserver.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add("is-revealed"));
+  }
+}
+
+const revealItemsLeft = document.querySelectorAll(".reveal-item-left");
+if (revealItemsLeft.length > 0) {
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  );
+  if (prefersReducedMotion.matches) {
+    revealItemsLeft.forEach((item) => item.classList.add("is-revealed"));
+  } else if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.15 },
+    );
+    revealItemsLeft.forEach((item) => revealObserver.observe(item));
+  } else {
+    revealItemsLeft.forEach((item) => item.classList.add("is-revealed"));
+  }
+}
+
+const revealItemsRight = document.querySelectorAll(".reveal-item-right");
+if (revealItemsRight.length > 0) {
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  );
+  if (prefersReducedMotion.matches) {
+    revealItemsRight.forEach((item) => item.classList.add("is-revealed"));
+  } else if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.15 },
+    );
+    revealItemsRight.forEach((item) => revealObserver.observe(item));
+  } else {
+    revealItemsRight.forEach((item) => item.classList.add("is-revealed"));
+  }
+}
+
+const revealButtonSecondary = document.querySelectorAll(
+  ".button-background-secondary",
+);
+if (revealButtonSecondary.length > 0) {
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  );
+  if (prefersReducedMotion.matches) {
+    revealButtonSecondary.forEach((item) => item.classList.add("is-revealed"));
+  } else if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.15 },
+    );
+    revealButtonSecondary.forEach((item) => revealObserver.observe(item));
+  } else {
+    revealButtonSecondary.forEach((item) => item.classList.add("is-revealed"));
+  }
 }

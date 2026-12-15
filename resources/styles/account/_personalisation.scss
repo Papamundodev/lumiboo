@@ -136,7 +136,7 @@
       @include text-button;
     }
 
-    &:focus-within .button-background-secondary {
+    &:focus-visible .button-background-secondary {
       outline: 2px solid $focus-within-color;
       outline-offset: $spacer-xs;
     }
