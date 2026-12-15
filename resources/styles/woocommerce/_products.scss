@@ -23,7 +23,7 @@
     text-wrap: balance;
   }
   .section-products-table {
-    padding-block-start: 0;
+    padding-block-start: $spacer-xxl;
     overflow: hidden;
     .section-products-table-image {
       overflow-x: auto;
