@@ -205,7 +205,7 @@
           float: right;
           margin: 0 0 calc($spacer-xl * -1) $spacer-md;
           max-width: 100%;
-          margin-inline: 0;
+          margin-inline: $spacer-xs;
         }
         h3 {
           @include text-sm;
