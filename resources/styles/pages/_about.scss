@@ -89,7 +89,7 @@
       flex-direction: row;
     }
     @media (width >= $breakpoint-xxl) {
-      max-height: 280px;
+      max-height: 320px;
     }
     @media (width >= $breakpoint-xxxl) {
       max-width: 90vw;
@@ -148,6 +148,9 @@
     }
     .content-wysiwyg {
       color: $default-color;
+      p {
+        @include text-default;
+      }
     }
   }
   .img-container {

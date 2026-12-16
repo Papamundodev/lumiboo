@@ -12,6 +12,7 @@ $preview_suffix_price = get_field('preview_suffix_price', $product->get_id()) ??
 $preview_print_badge = get_field('preview_print_badge', $product->get_id()) ?? '';
 $preview_print_badge_background_color = $preview_print_badge['background_color'] ?? '';
 $preview_print_badge_color = $preview_print_badge['color'] ?? '';
+$product_preview_hook = get_field('product_preview_hook', $product->get_id()) ?? '';
 ?>
 
 <div class="<?= esc_attr(trim('product-preview ' . $product_color_class)); ?>  reveal-item">
@@ -30,9 +31,9 @@ $preview_print_badge_color = $preview_print_badge['color'] ?? '';
     <?php else: ?>
         <div></div>
     <?php endif; ?>
-    <?php if (!empty($product->get_short_description())) : ?>
+    <?php if (!empty($product_preview_hook)) : ?>
         <div class="content-wysiwyg">
-            <?= wpautop($product->get_short_description()); ?>
+            <?= wpautop($product_preview_hook); ?>
         </div>
     <?php endif; ?>
     <?php if ($product->get_price_html()) : ?>

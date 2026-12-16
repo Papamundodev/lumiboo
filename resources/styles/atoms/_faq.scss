@@ -70,7 +70,7 @@
       padding-block-start: $spacer-lg;
       padding-inline: $spacer-md $spacer-lg;
       p {
-        @include text-sm;
+        @include text-default;
         color: $gray-color;
         text-align: start;
       }

@@ -43,26 +43,33 @@ $menu_items_footer_copyright = \Theme_base\Base::wp_get_menu_array($section_menu
 <?php endif; ?>
 
 <?php
-$section_faq = get_field('section_faq', 'option');
+$section_faq = get_field('section_faq', 'option') ?: [];
 $has_faq = class_exists(\FaqPlugin\Faq::class) && \FaqPlugin\Faq::shouldRender();
-if (!empty($section_faq) && $has_faq) {
+if ($has_faq) {
+    $faq_title = \FaqPlugin\Faq::sectionTitle((string) ($section_faq['title'] ?? ''));
+    $faq_description = \FaqPlugin\Faq::sectionDescription((string) ($section_faq['text'] ?? ''));
+    if ($faq_title !== '' || $faq_description !== '' || !empty($section_faq)) {
 ?>
-    <section aria-labelledby="section-faq-title" class="section-faq">
+    <section <?= $faq_title !== '' ? 'aria-labelledby="section-faq-title" ' : ''; ?>class="section-faq">
         <div class="container">
-            <div class="section-faq-header section-header">
-                <?php if (!empty($section_faq['title'])) : ?>
-                    <h2 id="section-faq-title" class="section-title"><?= strip_tags($section_faq['title'], '<strong>'); ?></h2>
-                <?php endif; ?>
-                <?php if (!empty($section_faq['text'])) : ?>
-                    <div class="content-wysiwyg">
-                        <?= wpautop($section_faq['text']); ?>
-                    </div>
-                <?php endif; ?>
-            </div>
+            <?php if ($faq_title !== '' || $faq_description !== '') : ?>
+                <div class="section-faq-header section-header">
+                    <?php if ($faq_title !== '') : ?>
+                        <h2 id="section-faq-title" class="section-title"><?= strip_tags($faq_title, '<strong>'); ?></h2>
+                    <?php endif; ?>
+                    <?php if ($faq_description !== '') : ?>
+                        <div class="content-wysiwyg">
+                            <?= wpautop($faq_description); ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
             <?php do_action('theme_faq_render'); ?>
         </div>
     </section>
-<?php }
+<?php
+    }
+}
 do_action('theme_faq_render');
 ?>
 

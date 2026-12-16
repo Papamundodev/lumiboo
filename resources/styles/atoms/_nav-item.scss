@@ -62,6 +62,8 @@ header {
     }
     .nav-link {
       color: $primary-color;
+      width: 100%;
+      text-align: center;
       @include text-md;
     }
   }
