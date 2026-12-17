@@ -10,15 +10,15 @@ $content = get_post_field('post_content', $shop_page_id);
     <div class="container">
 
         <?php woocommerce_breadcrumb(); ?>
+        <div class="section-header">
+            <h1 id="section-hero-title"><?= strip_tags($title, '<strong>'); ?></h1>
 
-        <h1 class="page-title"><?= strip_tags($title, '<strong>'); ?></h1>
-
-        <?php if ($content) : ?>
-            <div class="page-content content-wysiwyg">
-                <?= apply_filters('the_content', $content); ?>
-            </div>
-        <?php endif; ?>
-
+            <?php if ($content) : ?>
+                <div class="content-wysiwyg">
+                    <?= apply_filters('the_content', $content); ?>
+                </div>
+            <?php endif; ?>
+        </div>
     </div>
 
     <?php get_template_part('partials/section/products', null); ?>

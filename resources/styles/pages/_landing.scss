@@ -37,6 +37,22 @@
       bottom: auto;
     }
   }
+
+  .section-product-accordion {
+    background-color: $white-color;
+    margin-block-end: 0;
+    padding-block-end: $spacer-big;
+    .product-accordion {
+      background-color: $background-color;
+    }
+  }
+}
+
+.page-template-landing-page {
+  .section-faq {
+    background-color: $tertiary-shade-color;
+    padding-block: $spacer-xxl;
+  }
 }
 
 .section-carrousel-left {
@@ -252,6 +268,10 @@
       @include text-sm;
     }
   }
+}
+
+.section-content-wysiwyg {
+  padding-block-end: $spacer-xxl;
 }
 
 #section-contact-form:not(:has(+ footer)) {

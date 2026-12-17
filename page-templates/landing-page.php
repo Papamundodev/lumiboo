@@ -24,13 +24,15 @@ add_action('theme_after_contact_form', function () use ($section_title_descripti
 
     <?php get_template_part('partials/section/step-enum', null, ['section_step_enum' => get_field('section_step_enum', $object->ID) ?: []]); ?>
 
+    <?php get_template_part('partials/section/accordion', null, ['section_accordion' => get_field('section_accordion', $object->ID) ?: []]); ?>
+
     <?php get_template_part('partials/section/carrousel-left', null, ['section_carrousel_left' => get_field('section_carrousel_left', $object->ID) ?: []]); ?>
 
     <?php get_template_part('partials/section/products-table', null, ['section_products_table' => get_field('section_products_table', $object->ID) ?: []]); ?>
 
     <?php get_template_part('partials/section/reviews', null, ['section_reviews' => get_field('section_review', $object->ID) ?: []]); ?>
 
-    <?php get_template_part('partials/section/image-builder', null, ['section_image_left_builder' => get_field('section_image_left_builder', $object->ID) ?: []]); ?>
+
 
 </main>
 

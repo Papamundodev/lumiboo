@@ -109,6 +109,10 @@ section {
       }
     }
   }
+  @media (width >= $breakpoint-xl) {
+    max-width: 110ch;
+    margin-inline: auto;
+  }
   .content-wysiwyg p {
     color: $primary-color;
   }

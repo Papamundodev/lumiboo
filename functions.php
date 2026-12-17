@@ -90,10 +90,6 @@ $checkout = new Checkout();
 $checkout->register();
 $checkout->moveCouponIntoOrderReview();
 
-// Compte client auto-créé au checkout (chunk 4) : registration required
-// + mot de passe généré, mail natif « Nouveau compte » avec lien de
-// définition, filet de sécurité `ensureCustomerAccount` en priorité 10
-// avant Studio/Impressions, carte Lumiboo sur la page de remerciement.
 Account::register();
 Personalisation::register();
 Delivery::register();

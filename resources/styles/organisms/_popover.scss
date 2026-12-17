@@ -28,12 +28,16 @@
     align-items: center;
     justify-content: flex-end;
     width: 100%;
+    padding-block-end: $spacer-lg;
     button {
       @include svg-container-force($color: $primary-color);
       width: $icon-lg;
       height: $icon-lg;
       cursor: pointer;
-      margin-inline-end: $spacer-xl;
+      margin-inline-end: $spacer-lg;
+      svg path {
+        stroke: $primary-color;
+      }
     }
   }
 

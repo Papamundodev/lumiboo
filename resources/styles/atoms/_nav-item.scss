@@ -12,7 +12,6 @@ header {
     color: $default-color;
     @include text-sm-md;
     font-weight: $font-weight-regular;
-    text-transform: capitalize;
     &:hover:not(.nav-dropdown .dropdown-title) {
       color: $primary-color;
     }

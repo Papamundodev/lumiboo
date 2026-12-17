@@ -50,28 +50,32 @@ if ($has_faq) {
     $faq_description = \FaqPlugin\Faq::sectionDescription((string) ($section_faq['text'] ?? ''));
     if ($faq_title !== '' || $faq_description !== '' || !empty($section_faq)) {
 ?>
-    <section <?= $faq_title !== '' ? 'aria-labelledby="section-faq-title" ' : ''; ?>class="section-faq">
-        <div class="container">
-            <?php if ($faq_title !== '' || $faq_description !== '') : ?>
-                <div class="section-faq-header section-header">
-                    <?php if ($faq_title !== '') : ?>
-                        <h2 id="section-faq-title" class="section-title"><?= strip_tags($faq_title, '<strong>'); ?></h2>
-                    <?php endif; ?>
-                    <?php if ($faq_description !== '') : ?>
-                        <div class="content-wysiwyg">
-                            <?= wpautop($faq_description); ?>
-                        </div>
-                    <?php endif; ?>
-                </div>
-            <?php endif; ?>
-            <?php do_action('theme_faq_render'); ?>
-        </div>
-    </section>
+        <section <?= $faq_title !== '' ? 'aria-labelledby="section-faq-title" ' : ''; ?>class="section-faq">
+            <div class="container">
+                <?php if ($faq_title !== '' || $faq_description !== '') : ?>
+                    <div class="section-faq-header section-header">
+                        <?php if ($faq_title !== '') : ?>
+                            <h2 id="section-faq-title" class="section-title"><?= strip_tags($faq_title, '<strong>'); ?></h2>
+                        <?php endif; ?>
+                        <?php if ($faq_description !== '') : ?>
+                            <div class="content-wysiwyg">
+                                <?= wpautop($faq_description); ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                <?php endif; ?>
+                <?php do_action('theme_faq_render'); ?>
+            </div>
+        </section>
 <?php
     }
 }
 do_action('theme_faq_render');
 ?>
+
+<?php if (is_page_template('page-templates/landing-page.php')) : ?>
+    <?php get_template_part('partials/section/image-builder', null, ['section_image_left_builder' => get_field('section_image_left_builder', $object->ID) ?: []]); ?>
+<?php endif; ?>
 
 
 <?php if (!(function_exists('is_checkout') && is_checkout()) && !is_page_template('page-templates/special-request.php')) :
@@ -106,7 +110,7 @@ do_action('theme_faq_render');
 if (!empty($section_event_gallery)) :
 ?>
     <section class="section-event-gallery container">
-        <div class="section-event-gallery-header">
+        <div class="section-header">
             <h2 class="section-title"><?= strip_tags($section_event_gallery['title'], '<strong>'); ?></h2>
             <div class="section-img animation-moving">
                 <div class="flying-img-container-primary">

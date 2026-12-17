@@ -7,20 +7,8 @@
 @use "../utilities/container" as *;
 
 #main-shop {
-  .page-title {
-    @include heading-xl;
-    text-transform: uppercase;
-    color: $primary-color;
-    text-align: center;
-    font-weight: $font-weight-bold;
-    text-wrap: balance;
+  .section-header {
     margin-block-end: $spacer-xl;
-  }
-  .page-content {
-    @include text-default;
-    color: $primary-color;
-    text-align: center;
-    text-wrap: balance;
   }
   .section-products-table {
     padding-block-start: $spacer-xxl;

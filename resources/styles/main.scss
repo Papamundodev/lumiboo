@@ -57,6 +57,7 @@ body {
 }
 
 .content-wysiwyg {
+  color: $default-color;
   section {
     margin-block: 0 $spacer-xxl;
   }
@@ -87,19 +88,16 @@ body {
 
   p {
     margin-block-end: $spacer-lg;
-    color: $default-color;
     @include text-md;
   }
 
   ul,
   ol {
     @include list;
-    color: $default-color;
   }
 
   figure {
     margin-block-end: $spacer-xl;
-    color: $default-color;
   }
 
   img {

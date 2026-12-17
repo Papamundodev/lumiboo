@@ -10,6 +10,16 @@ $chevron = Base::inline_svg_from_attachment($down_chevron) ?: Base::inline_svg('
 <?php if (!empty($section['items'])) : ?>
     <section class="section-product-accordion section-faq" aria-label="<?= esc_attr__('Détails du photobooth', 'theme_base'); ?>">
         <div class="container">
+            <div class="section-header">
+                <?php if (!empty($section['title'])) : ?>
+                    <h2 class="section-title"><?= strip_tags($section['title']); ?></h2>
+                <?php endif; ?>
+                <?php if (!empty($section['text'])) : ?>
+                    <div class="content-wysiwyg">
+                        <?= wpautop($section['text']); ?>
+                    </div>
+                <?php endif; ?>
+            </div>
             <div class="product-accordion">
                 <?php foreach ($section['items'] as $index => $item) : ?>
                     <details class="product-accordion-item dropdown-details reveal-item" name="product-accordion" <?= $index === 0 ? 'open' : ''; ?>>

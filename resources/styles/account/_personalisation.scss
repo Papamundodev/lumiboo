@@ -65,6 +65,9 @@
   .perso-formats-link {
     @include text-xs;
     width: fit-content;
+    padding: 0;
+    color: inherit;
+    text-align: left;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -240,6 +243,9 @@
     .perso-logo-formats {
       @include text-xs;
       width: fit-content;
+      padding: 0;
+      color: inherit;
+      text-align: left;
       text-decoration: underline;
       text-underline-offset: 3px;
     }

@@ -22,9 +22,11 @@ $title = trim((string) ($section_banner['title'] ?? ''));
 ?>
 
 <section id="section-banner" class="section-banner" <?= $title !== '' ? 'aria-labelledby="section-banner-title"' : ''; ?>>
-    <?php if ($title !== '') : ?>
-        <h2 id="section-banner-title" class="section-title"><?= esc_html($title); ?></h2>
-    <?php endif; ?>
+    <div class="section-header">
+        <?php if ($title !== '') : ?>
+            <h2 id="section-banner-title" class="section-title"><?= strip_tags($title); ?></h2>
+        <?php endif; ?>
+    </div>
     <div class="scroller" data-count="<?= count($logos); ?>">
         <div class="scroller-inner">
             <?php foreach ($logos as $logo) : ?>

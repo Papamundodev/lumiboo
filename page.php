@@ -11,7 +11,7 @@ $content = get_the_content();
 <main id="main-<?= $theme_template_name ?>" class="main" role="main">
     <div class="<?= !is_user_logged_in() ? 'container' : ''; ?>">
         <?php if (!(function_exists('is_checkout') && is_checkout() && !is_wc_endpoint_url()) && !function_exists('is_account_page') && is_account_page()) : ?>
-            <h1 class="page-title"><?= $title; ?></h1>
+            <h1 class="section-hero-title" "><?= $title; ?></h1>
         <?php endif; ?>
 
         <?php if (function_exists('is_account_page') && is_account_page() && is_user_logged_in()) : ?>
@@ -28,12 +28,12 @@ $content = get_the_content();
         <?php elseif (function_exists('is_account_page') && is_account_page()) : ?>
             <?= do_shortcode('[woocommerce_my_account]'); ?>
         <?php else : ?>
-            <div class="page-content content-wysiwyg container">
-                <h1 class="page-title"><?= $title; ?></h1>
+            <div class=" page-content content-wysiwyg container">
+                <h1 class="section-hero-title"><?= $title; ?></h1>
                 <?= apply_filters('the_content', $content); ?>
-            </div>
-        <?php endif; ?>
     </div>
+<?php endif; ?>
+</div>
 </main>
 
 <?php if (function_exists('is_checkout') && is_checkout()) : ?>

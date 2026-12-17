@@ -66,8 +66,9 @@
     }
 
     .product-how-image {
+      height: 100%;
       @media (width >= $breakpoint-xl) {
-        min-height: 550px;
+        min-height: 650px;
       }
 
       img {
@@ -85,9 +86,9 @@
     .product-how-content {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
       gap: $spacer-sm;
-      padding: $spacer-xl $spacer-xxl;
+      align-items: flex-start;
+      padding: $spacer-xl $spacer-xxl $spacer-xl 10vw;
       background-color: $tertiary-shade-color;
       align-self: end;
       width: 100%;
@@ -123,7 +124,7 @@
       gap: $spacer-xxl;
       @media (width >= $breakpoint-sm) {
         display: grid;
-        grid-template-columns: repeat(2, minmax(250px, 1fr));
+        grid-template-columns: repeat(2, minmax(250px, 300px));
         gap: $spacer-xl;
       }
       .item {
@@ -131,6 +132,7 @@
         counter-increment: methode;
         align-items: center;
         gap: $spacer-lg;
+        height: 100%;
         @media (width >= $breakpoint-xl) {
           margin-block-end: $spacer-xl;
           gap: $spacer-sm;
@@ -337,6 +339,7 @@
           align-items: center;
           justify-content: center;
           margin-block-end: 1px;
+          align-self: center;
 
           &::before {
             content: counter(methode, decimal);
@@ -480,6 +483,10 @@
             @include heading-md-lg;
             color: $primary-color;
             width: fit-content;
+          }
+
+          .separator {
+            align-self: center;
           }
         }
       }

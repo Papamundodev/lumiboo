@@ -64,9 +64,13 @@
     padding-block: $spacer-xl;
 
     &.has-image {
-      @media (width >= $breakpoint-md) {
-        grid-template-columns: 220px minmax(0, 1fr);
+      @media (width >= $breakpoint-lg) {
+        grid-template-columns: 400px minmax(0, 1fr);
         align-items: start;
+        justify-content: center;
+      }
+      @media (width >= $breakpoint-xl) {
+        grid-template-columns: 500px minmax(0, 1fr);
       }
     }
 
@@ -81,12 +85,17 @@
     }
 
     .content-wysiwyg {
-      color: $default-color;
+      color: $gray-color;
       max-width: 70ch;
 
       p {
         @include text-default;
         padding-block-end: 0;
+      }
+      ul {
+        li {
+          @include text-default;
+        }
       }
     }
   }

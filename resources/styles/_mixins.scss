@@ -210,7 +210,6 @@
 
 @mixin list {
   & {
-    @include text-md;
     padding-inline: $spacer-sm;
     padding-block-end: $spacer-xxl;
 
@@ -960,13 +959,15 @@
 
   summary:focus-visible,
   a:focus-visible {
-    outline: $spacer-xs solid $focus-within-color;
+    outline: 2px solid $primary-color;
+    outline-offset: $spacer-lg;
     padding-inline: $spacer-xs;
   }
 
   &:focus-within:has(summary:focus-visible),
   &:focus-within:has(a:focus-visible) {
-    outline: $spacer-xs solid $focus-within-color;
+    border: 2px solid $primary-color;
+    margin-block: 2px;
 
     summary {
       outline: none;
@@ -1011,5 +1012,11 @@
     padding-block: $spacer-md;
     resize: none;
   }
-  @include button-focus-within;
+  &:focus-visible {
+    background-color: $primary-color;
+    color: $contrast-color;
+    transition:
+      background-color 0.3s ease-in-out,
+      color 0.3s ease-in-out;
+  }
 }

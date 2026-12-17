@@ -14,6 +14,7 @@
 
 use Theme_base\Account;
 use Theme_base\Family;
+use Theme_base\Modal;
 use Theme_base\Personalisation;
 use Theme_base\Progress;
 
@@ -44,9 +45,10 @@ if ($event instanceof DateTimeImmutable) {
     $year      = wp_date('Y', $timestamp);
 }
 
-$template   = (string) ($dossier['template'] ?? '');
-$formats    = Personalisation::link('formats_link');
-$help       = Personalisation::link('help_link');
+$template         = (string) ($dossier['template'] ?? '');
+$formats_label    = Personalisation::text('formats_link');
+$formats_modal_id = $formats_label !== '' ? Modal::use('lumiboo_perso_format_modal') : '';
+$help             = Personalisation::link('help_link');
 $locked_link = Personalisation::link('locked_link');
 $upload     = Personalisation::text('upload', 'Télécharger');
 $preview    = Personalisation::image('preview_image');
@@ -65,7 +67,7 @@ $option_fields = $studio ? [
     ],
 ] : [];
 
-$render_file_field = static function (string $field, array $config) use ($dossier, $booking_id, $locked, $formats, $upload): void {
+$render_file_field = static function (string $field, array $config) use ($dossier, $booking_id, $locked, $formats_label, $formats_modal_id, $upload): void {
     $mode    = (string) ($dossier[$field . '_mode'] ?? Progress::MODE_NOT_ANSWERED);
     $file_id = (int) ($dossier[$field] ?? 0);
     $input   = 'account-' . $field . '-' . $booking_id;
@@ -73,8 +75,8 @@ $render_file_field = static function (string $field, array $config) use ($dossie
     <fieldset class="perso-field perso-field--<?= esc_attr($field); ?>" data-account-without-group>
         <legend class="perso-field-title"><?= esc_html($config['title']); ?></legend>
 
-        <?php if ($formats !== []) : ?>
-            <a class="perso-formats-link" href="<?= esc_url($formats['url']); ?>" <?= ! empty($formats['target']) ? 'target="' . esc_attr($formats['target']) . '" rel="noopener"' : ''; ?>><?= esc_html($formats['title'] ?? ''); ?></a>
+        <?php if ($formats_label !== '' && $formats_modal_id !== '') : ?>
+            <button type="button" class="perso-formats-link modal-trigger" data-modal-open="<?= esc_attr($formats_modal_id); ?>" aria-haspopup="dialog" aria-controls="<?= esc_attr($formats_modal_id); ?>"><?= esc_html($formats_label); ?></button>
         <?php endif; ?>
 
         <div class="perso-upload" data-account-without-target <?= $mode === Progress::MODE_WITHOUT ? 'hidden' : ''; ?>>
@@ -194,8 +196,8 @@ $text_mode    = (string) ($dossier['text_mode'] ?? Progress::MODE_NOT_ANSWERED);
                             <div class="section-header">
                                 <h4 class="section-title"><?= esc_html(Personalisation::text('field_logo', 'Insère ton logo')); ?></h4>
 
-                                <?php if ($formats !== []) : ?>
-                                    <a class="perso-logo-formats" href="<?= esc_url($formats['url']); ?>" <?= ! empty($formats['target']) ? 'target="' . esc_attr($formats['target']) . '" rel="noopener"' : ''; ?>><?= esc_html($formats['title'] ?? ''); ?></a>
+                                <?php if ($formats_label !== '' && $formats_modal_id !== '') : ?>
+                                    <button type="button" class="perso-logo-formats modal-trigger" data-modal-open="<?= esc_attr($formats_modal_id); ?>" aria-haspopup="dialog" aria-controls="<?= esc_attr($formats_modal_id); ?>"><?= esc_html($formats_label); ?></button>
                                 <?php endif; ?>
                             </div>
 

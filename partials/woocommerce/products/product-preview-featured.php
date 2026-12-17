@@ -75,10 +75,6 @@ $preview_print_badge_color = $preview_print_badge['color'] ?? '';
                         <?= wpautop($preview_options['text']); ?>
                     </div>
                 <?php endif; ?>
-                <?php $modal_id = Modal::use('preview_options_entreprise', $product->get_id(), 'partials/modal-optionproduct'); ?>
-                <?php if ($modal_id !== '') : ?>
-                    <button type="button" class="modal-trigger" data-modal-open="<?= esc_attr($modal_id); ?>" aria-label="<?= esc_attr(wp_strip_all_tags($preview_options['title'] ?: __('Option entreprise', 'theme_base'))); ?>"></button>
-                <?php endif; ?>
             </div>
         <?php endif; ?>
         <?php if ($preview_image) : ?>

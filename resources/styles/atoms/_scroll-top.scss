@@ -6,12 +6,9 @@
 
 .scroll-top-container {
   position: fixed;
-  right: 1.8em;
-  bottom: calc($spacer-xl * 3);
+  right: 7vw;
+  bottom: 6.5em;
   z-index: 999;
-  @media (width >= $breakpoint-md) {
-    right: 2.6em;
-  }
   .scroll-top {
     visibility: hidden;
     opacity: 0;
