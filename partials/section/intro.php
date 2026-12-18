@@ -5,6 +5,7 @@ use Theme_base\Base;
 $section_intro = $args['section_intro'] ?? [];
 $reverse = $args['reverse'] ?? false;
 $meta = $args['meta'] ?? '';
+$excerpt = $args['excerpt'] ?? '';
 ?>
 
 <?php if (!empty($section_intro)) : ?>
@@ -14,9 +15,12 @@ $meta = $args['meta'] ?? '';
                 <?php if (!empty($section_intro['title'])) : ?>
                     <h1 id="section-intro-title"><?= strip_tags($section_intro['title'], '<strong>');  ?></h1>
                 <?php endif; ?>
-                <?php if (!empty($section_intro['wysiwyg'])) : ?>
+                <?php if (!empty($meta)) : ?>
+                    <p class="section-intro-meta"><?= $meta; ?></p>
+                <?php endif; ?>
+                <?php if (!empty($excerpt)) : ?>
                     <div class="content-wysiwyg">
-                        <?= wpautop($section_intro['wysiwyg']); ?>
+                        <?= wpautop($excerpt); ?>
                     </div>
                 <?php endif; ?>
                 <?php if (!empty($section_intro['items'])) : ?>
@@ -30,9 +34,6 @@ $meta = $args['meta'] ?? '';
                 <?php endif; ?>
                 <?php if (!empty($section_intro['button']) || !empty($meta)) : ?>
                     <div class="section-intro-actions">
-                        <?php if (!empty($meta)) : ?>
-                            <p class="section-intro-meta"><?= $meta; ?></p>
-                        <?php endif; ?>
                         <?php if (!empty($section_intro['button']['url'])) : ?>
                             <div class="button-background-primary">
                                 <a href="<?= $section_intro['button']['url']; ?>" class="btn" <?= !empty($section_intro['button']['target']) ? 'target="' . $section_intro['button']['target'] . '"' : ''; ?>><?= $section_intro['button']['title']; ?></a>

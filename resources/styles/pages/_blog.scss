@@ -40,6 +40,11 @@ $post-img-height-md: 300px;
   .section-intro-meta {
     @include text-bold;
     color: $primary-color;
+    margin-block-end: $spacer-xl;
+  }
+
+  .section-intro-image {
+    border-radius: $border-radius-square;
   }
 
   @media (width >= $breakpoint-xl) {

@@ -116,6 +116,17 @@
   }
 }
 
+.section-trustindex-slider {
+  .section-header {
+    margin-block-end: $spacer-sm;
+  }
+  .animation-moving {
+    left: 73vw;
+    z-index: 999;
+    bottom: -30vh;
+  }
+}
+
 #section-banner {
   background-color: $white-color;
   margin-block: $spacer-xxl;
@@ -210,7 +221,7 @@
         margin-block-end: 0;
       }
       .title {
-        @include heading-lg;
+        @include text-lg;
         font-weight: $font-weight-semibold;
         color: $primary-color;
         margin-block-end: $spacer-xs;

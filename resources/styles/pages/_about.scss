@@ -16,6 +16,9 @@
   .content-wysiwyg {
     max-width: 120ch;
     color: $default-color;
+    p {
+      @include text-default;
+    }
   }
 }
 
@@ -62,6 +65,9 @@
     .content-wysiwyg {
       text-align: center;
       margin-block-end: $spacer-md;
+      p {
+        color: $primary-color;
+      }
     }
   }
 }
@@ -71,6 +77,11 @@
   .section-title {
     text-align: center;
     margin-inline: auto;
+  }
+  .animation-moving {
+    left: 73vw;
+    z-index: 10;
+    bottom: -100vh;
   }
   .section-left-right-container {
     display: flex;

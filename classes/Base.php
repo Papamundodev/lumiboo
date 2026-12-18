@@ -378,17 +378,13 @@ class Base
             'text' => 'Accueil'
         ];
         array_push($links, $home_link);
-        $taxonomy = get_post_type() === 'faq' ? 'faq_category' : 'category';
-        $cats = get_the_terms(get_the_ID(), $taxonomy);
-        if (! empty($cats) && ! is_wp_error($cats)) {
-            $term_link = get_term_link($cats[0]);
-            if (! is_wp_error($term_link)) {
-                $cat_link = [
-                    'url' => $term_link,
-                    'text' => $cats[0]->name
-                ];
-                array_push($links, $cat_link);
-            }
+        $page_for_posts = (int) get_option('page_for_posts');
+        if ($page_for_posts) {
+            $blog_link = [
+                'url' => get_permalink($page_for_posts),
+                'text' => get_the_title($page_for_posts)
+            ];
+            array_push($links, $blog_link);
         }
         $current_page = [
             'url' => get_permalink(),

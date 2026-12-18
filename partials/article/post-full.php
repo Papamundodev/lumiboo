@@ -3,6 +3,7 @@
 global $post;
 
 $content = apply_filters('the_content', get_the_content());
+$excerpt = get_the_excerpt();
 $tags = get_the_terms(get_the_ID(), 'post_tag');
 $tags = (! $tags || is_wp_error($tags)) ? [] : $tags;
 $meta = get_the_author_meta('display_name', (int) $post->post_author) . ' , ' . get_the_date('d.m.Y');
@@ -19,7 +20,7 @@ if (empty($section_intro['image']) && $featured_image_id) {
 }
 ?>
 
-<?php get_template_part('partials/section/intro', null, ['section_intro' => $section_intro, 'reverse' => true, 'meta' => $meta]); ?>
+<?php get_template_part('partials/section/intro', null, ['section_intro' => $section_intro, 'reverse' => true, 'meta' => $meta, 'excerpt' => $excerpt]); ?>
 
 
 <section aria-label="<?= esc_attr__('Contenu de l\'article', 'theme_base'); ?>" class="section-post-content">

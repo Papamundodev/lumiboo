@@ -1,4 +1,7 @@
 <?php
+
+use theme_base\Base;
+
 $section_left_right = $args['section_left_right'] ?? [];
 ?>
 
@@ -16,6 +19,17 @@ $section_left_right = $args['section_left_right'] ?? [];
                 <?php endif; ?>
             </div>
         <?php endif; ?>
+        <div class="section-img animation-moving">
+            <div class="flying-img-container-primary">
+                <?= Base::deco_svg(); ?>
+            </div>
+            <div class="flying-img-container-secondary">
+                <?= Base::deco_svg(); ?>
+            </div>
+            <div class="flying-img-container-tertiary">
+                <?= Base::deco_svg(); ?>
+            </div>
+        </div>
         <?php foreach (array_values($section_left_right['items']) as $index => $item) : ?>
             <div class="section-left-right-container <?= $index % 2 === 0 ? 'container-left reveal-item-left' : 'container-right reveal-item-right'; ?>">
                 <div class="inner-container">

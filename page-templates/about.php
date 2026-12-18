@@ -107,6 +107,18 @@ $content = get_the_content();
                             <h2 id="section-trustindex-slider-title" class="section-title"><?= strip_tags($section_trustindex_slider['title'], '<strong>'); ?></h2>
                         </div>
                     <?php endif; ?>
+                    <div class="section-img animation-moving">
+                        <div class="flying-img-container-primary">
+                            <?= Base::deco_svg(); ?>
+                        </div>
+                        <div class="flying-img-container-secondary">
+                            <?= Base::deco_svg(); ?>
+                        </div>
+                        <div class="flying-img-container-tertiary">
+                            <?= Base::deco_svg(); ?>
+                        </div>
+                    </div>
+
                     <?php if (!empty($section_trustindex_slider['shortcode_badge'])) : ?>
                         <?= do_shortcode($section_trustindex_slider['shortcode_badge']); ?>
                     <?php endif; ?>
