@@ -7,9 +7,6 @@
 @use "../utilities/container" as *;
 
 #main-shop {
-  .section-header {
-    margin-block-end: $spacer-xl;
-  }
   .section-products-table {
     padding-block-start: $spacer-xxl;
     overflow: hidden;

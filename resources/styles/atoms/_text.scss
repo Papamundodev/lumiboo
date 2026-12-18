@@ -114,8 +114,9 @@ section {
     }
   }
   @media (width >= $breakpoint-xl) {
-    .section-title {
-      max-width: 30ch;
+    .section-title,
+    #section-hero-title {
+      max-width: 35ch;
       margin-inline: auto;
     }
   }
