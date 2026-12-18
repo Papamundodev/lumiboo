@@ -30,9 +30,7 @@ add_action('theme_after_contact_form', function () use ($section_title_descripti
 
     <?php get_template_part('partials/section/products-table', null, ['section_products_table' => get_field('section_products_table', $object->ID) ?: []]); ?>
 
-    <?php get_template_part('partials/section/reviews', null, ['section_reviews' => get_field('section_review', $object->ID) ?: []]); ?>
-
-
+    <?php get_template_part('partials/section/reviews', null, ['section_reviews' => get_field('section_trustindex_slider', $object->ID) ?: []]); ?>
 
 </main>
 

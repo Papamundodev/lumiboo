@@ -55,7 +55,8 @@ body {
   padding-block-end: $spacer-xxl;
 }
 
-.content-wysiwyg {
+.content-wysiwyg,
+.woocommerce-terms-and-conditions {
   color: $default-color;
   section {
     margin-block: 0 $spacer-xxl;
@@ -93,6 +94,7 @@ body {
   ul,
   ol {
     @include list;
+    @include text-md;
   }
 
   figure {

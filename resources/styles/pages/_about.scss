@@ -11,10 +11,8 @@
   padding-block: $spacer-xxl;
   .section-title {
     text-align: center;
-    margin-block-end: $spacer-xl;
   }
   .content-wysiwyg {
-    max-width: 120ch;
     color: $default-color;
     p {
       @include text-default;

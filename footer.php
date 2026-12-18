@@ -99,6 +99,17 @@ do_action('theme_faq_render');
                         <img src="<?= esc_url($form_image_url); ?>" alt="<?= esc_attr($form_image_alt); ?>">
                     </div>
                 <?php endif; ?>
+                <div class="section-img animation-moving">
+                    <div class="flying-img-container-primary">
+                        <?= Base::deco_svg(); ?>
+                    </div>
+                    <div class="flying-img-container-secondary">
+                        <?= Base::deco_svg(); ?>
+                    </div>
+                    <div class="flying-img-container-tertiary">
+                        <?= Base::deco_svg(); ?>
+                    </div>
+                </div>
             </div>
         </div>
     </section>

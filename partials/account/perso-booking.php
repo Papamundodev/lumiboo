@@ -174,7 +174,7 @@ $text_mode    = (string) ($dossier['text_mode'] ?? Progress::MODE_NOT_ANSWERED);
                                     <label class="account-template reveal-item">
                                         <input type="radio" name="template" value="<?= esc_attr($key); ?>" <?php checked($template, $key); ?>>
                                         <?php if ($image > 0) : ?>
-                                            <span class="img-container"><?= wp_get_attachment_image($image, 'template-thumbnail', false, ['alt' => $label]) ?: wp_get_attachment_image($image, 'full', false, ['alt' => $label]); ?></span>
+                                            <div class="img-container"><?= wp_get_attachment_image($image, 'template-thumbnail', false, ['alt' => $label]) ?: wp_get_attachment_image($image, 'full', false, ['alt' => $label]); ?></div>
                                         <?php endif; ?>
                                         <span class="account-template-label"><?= esc_html($label); ?></span>
                                     </label>

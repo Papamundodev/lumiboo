@@ -522,10 +522,6 @@
       }
 
       .woocommerce-terms-and-conditions-wrapper {
-        @include text-xs;
-        align-self: stretch;
-        color: $default-color;
-
         .form-row {
           margin-block-start: $spacer-sm;
         }

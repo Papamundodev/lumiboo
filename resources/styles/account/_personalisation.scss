@@ -86,10 +86,8 @@
     .img-container {
       display: block;
       overflow: hidden;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 1 / 1;
       border: $border-width solid transparent;
-      border-radius: $border-radius-rounded;
-      background-color: $white-color;
       transition: border-color 0.3s ease-in-out;
 
       img {
@@ -100,7 +98,7 @@
     }
 
     .account-template-label {
-      @include text-sm;
+      @include text-md;
       font-weight: $font-weight-semibold;
       text-align: center;
     }

@@ -69,6 +69,10 @@
     @media (width >= $breakpoint-xl) {
       padding: 0;
     }
+    .animation-moving {
+      left: calc($spacer-big * -5);
+      bottom: calc($spacer-big * 2);
+    }
     .img-container {
       width: 100%;
       overflow: hidden;
