@@ -78,6 +78,10 @@ a {
   @include heading-lg;
 }
 
+.heading-md-lg {
+  @include heading-md-lg;
+}
+
 section {
   margin-block-end: $spacer-big;
 }
@@ -110,8 +114,10 @@ section {
     }
   }
   @media (width >= $breakpoint-xl) {
-    max-width: 90ch;
-    margin-inline: auto;
+    .section-title {
+      max-width: 30ch;
+      margin-inline: auto;
+    }
   }
   .content-wysiwyg p {
     color: $primary-color;

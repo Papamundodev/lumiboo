@@ -117,11 +117,12 @@
 }
 
 .section-trustindex-slider {
+  overflow-x: clip;
   .section-header {
     margin-block-end: $spacer-sm;
   }
   .animation-moving {
-    left: 73vw;
+    left: 60vw;
     z-index: 999;
     bottom: -30vh;
   }
