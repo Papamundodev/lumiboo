@@ -26,7 +26,9 @@ $formatted = $order->get_formatted_shipping_address() ?: $order->get_formatted_b
 ?>
 
 <section id="lumiboo-shipping" class="section-order-shipping" aria-labelledby="lumiboo-shipping-title">
-    <h2 id="lumiboo-shipping-title" class="section-title"><?php echo esc_html($title); ?></h2>
+    <div class="section-header">
+        <h2 id="lumiboo-shipping-title" class="section-title"><?php echo esc_html($title); ?></h2>
+    </div>
 
     <?php if ($saved) : ?>
         <div class="form-messages" role="status">

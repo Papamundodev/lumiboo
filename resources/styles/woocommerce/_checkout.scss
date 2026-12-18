@@ -98,9 +98,15 @@
 
   .checkout-form-footer {
     background-color: $secondary-tint-color;
-    padding: $spacer-xl;
+    padding: $spacer-lg;
     border-radius: $border-radius-md;
     margin-block-start: $spacer-xl;
+    max-width: 400px;
+    p {
+      color: $primary-color;
+      @include text-default;
+      font-weight: $font-weight-semibold;
+    }
   }
 
   .woocommerce {

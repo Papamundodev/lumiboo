@@ -77,10 +77,6 @@
     @include account-panel;
   }
 
-  .woocommerce-MyAccount-content .lumiboo-order-shipping-readonly {
-    margin-inline: 0 auto;
-  }
-
   .section-order-shipping {
     margin-block-end: $spacer-xxl;
 
@@ -392,7 +388,7 @@
     margin-block-start: $spacer-xxl;
 
     table.woocommerce-table--order-details.shop_table {
-      margin-block-end: $spacer-xl;
+      margin-block-end: $spacer-xxl;
     }
 
     > h2,
@@ -400,7 +396,7 @@
       @include heading-lg;
       text-transform: uppercase;
       color: $primary-color;
-      margin-block-end: $spacer-lg;
+      margin-block-end: $spacer-xl;
     }
 
     address {
