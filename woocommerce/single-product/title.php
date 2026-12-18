@@ -16,7 +16,7 @@ if (! defined('ABSPATH')) {
 
 $single_product_title = get_field('single_product_title', get_the_ID());
 if ($single_product_title) {
-	echo '<h1 id="section-hero-title" class="product_title entry-title">' . strip_tags($single_product_title, '<strong>') . '</h1>';
+	echo '<h1 id="section-intro-title" class="product_title entry-title">' . strip_tags($single_product_title, '<strong>') . '</h1>';
 } else {
-	the_title('<h1 id="section-hero-title" class="product_title entry-title">', '</h1>');
+	the_title('<h1 id="section-intro-title" class="product_title entry-title">', '</h1>');
 }

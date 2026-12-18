@@ -48,7 +48,7 @@
     @media (width >= $breakpoint-xl) {
       display: grid;
       grid-template-columns: repeat(3, minmax(300px, 1fr));
-      gap: $spacer-xl;
+      gap: $spacer-xxl $spacer-xl;
     }
     .account-order {
       height: 100%;
