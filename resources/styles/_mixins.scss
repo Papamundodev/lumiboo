@@ -141,7 +141,7 @@
 
 @mixin heading-big {
   font-size: $font-size-big;
-  font-weight: $font-weight-bold;
+  font-weight: $font-weight-regular;
   @include heading-base;
 
   @media (width <=$breakpoint-md) {

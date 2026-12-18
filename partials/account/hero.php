@@ -32,7 +32,7 @@ $items = [
 <section class="section-account-hero">
     <div class="container">
         <div class="section-header">
-            <h2 id="section-account-hero-title" class=" section-title  "><?= strip_tags($section['title'], '<strong>'); ?></h2>
+            <h2 id="section-account-hero-title" class="section-title"><?= strip_tags($section['title'], '<strong>'); ?></h2>
             <?php if (!empty($section['description'])) : ?>
                 <div class="content-wysiwyg">
                     <?= wpautop($section['description']); ?>

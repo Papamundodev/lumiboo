@@ -10,16 +10,18 @@ $chevron = Base::inline_svg_from_attachment($down_chevron) ?: Base::inline_svg('
 <?php if (!empty($section['items'])) : ?>
     <section class="section-product-accordion section-faq" aria-label="<?= esc_attr__('Détails du photobooth', 'theme_base'); ?>">
         <div class="container">
-            <div class="section-header">
-                <?php if (!empty($section['title'])) : ?>
-                    <h2 class="section-title"><?= strip_tags($section['title']); ?></h2>
-                <?php endif; ?>
-                <?php if (!empty($section['text'])) : ?>
-                    <div class="content-wysiwyg">
-                        <?= wpautop($section['text']); ?>
-                    </div>
-                <?php endif; ?>
-            </div>
+            <?php if (!empty($section['title']) || !empty($section['text'])) : ?>
+                <div class="section-header">
+                    <?php if (!empty($section['title'])) : ?>
+                        <h2 class="section-title"><?= strip_tags($section['title']); ?></h2>
+                    <?php endif; ?>
+                    <?php if (!empty($section['text'])) : ?>
+                        <div class="content-wysiwyg">
+                            <?= wpautop($section['text']); ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
             <div class="product-accordion">
                 <?php foreach ($section['items'] as $index => $item) : ?>
                     <details class="product-accordion-item dropdown-details reveal-item" name="product-accordion" <?= $index === 0 ? 'open' : ''; ?>>
@@ -50,5 +52,12 @@ $chevron = Base::inline_svg_from_attachment($down_chevron) ?: Base::inline_svg('
                 <?php endif; ?>
             </div>
         </div>
+        <?php if (is_product()) : ?>
+            <div class="section-img animation-moving">
+                <div class="flying-img-container-primary"><?= Base::deco_svg(); ?></div>
+                <div class="flying-img-container-secondary"><?= Base::deco_svg(); ?></div>
+                <div class="flying-img-container-tertiary"><?= Base::deco_svg(); ?></div>
+            </div>
+        <?php endif; ?>
     </section>
 <?php endif; ?>

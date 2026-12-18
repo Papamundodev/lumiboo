@@ -1,5 +1,9 @@
 <?php
+
+use Theme_base\Base;
+
 $section_reviews = $args['section_reviews'] ?? [];
+
 ?>
 
 <?php if (!empty($section_reviews)) : ?>
@@ -14,6 +18,17 @@ $section_reviews = $args['section_reviews'] ?? [];
                         <?= wpautop($section_reviews['text']); ?>
                     </div>
                 <?php endif; ?>
+                <div class="section-img animation-moving">
+                    <div class="flying-img-container-primary">
+                        <?= Base::deco_svg(); ?>
+                    </div>
+                    <div class="flying-img-container-secondary">
+                        <?= Base::deco_svg(); ?>
+                    </div>
+                    <div class="flying-img-container-tertiary">
+                        <?= Base::deco_svg(); ?>
+                    </div>
+                </div>
             </div>
             <?php if (!empty($section_reviews['shortcode_badge'])) : ?>
                 <?= do_shortcode($section_reviews['shortcode_badge']); ?>

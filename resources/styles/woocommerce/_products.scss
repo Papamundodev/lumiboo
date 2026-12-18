@@ -7,6 +7,9 @@
 @use "../utilities/container" as *;
 
 #main-shop {
+  #section-hero-title {
+    text-align: center;
+  }
   .section-products-table {
     padding-block-start: $spacer-xxl;
     overflow: hidden;

@@ -20,7 +20,6 @@
 @use "organisms/popover" as *;
 @use "organisms/footer" as *;
 @use "organisms/form" as *;
-@use "organisms/reviews" as *;
 @use "organisms/banner" as *;
 @use "organisms/product-preview-featured" as *;
 @use "utilities/container" as *;
@@ -67,8 +66,8 @@ body {
   }
 
   h1 {
-    @include heading-bg;
-    margin-block-end: $spacer-xl;
+    @include heading-big;
+    margin-block-end: $spacer-xxl;
     text-align: center;
     text-transform: uppercase;
     color: $primary-color;

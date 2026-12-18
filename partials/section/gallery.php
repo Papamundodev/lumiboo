@@ -16,7 +16,7 @@ $items = array_values(array_filter($section['items'] ?? [], fn($item) => !empty(
                     </div>
                 </div>
             <?php endforeach; ?>
-            <div class="section-img animation-moving">
+            <div class="section-img-left animation-moving">
                 <div class="flying-img-container-primary"><?= Base::deco_svg(); ?></div>
                 <div class="flying-img-container-secondary"><?= Base::deco_svg(); ?></div>
                 <div class="flying-img-container-tertiary"><?= Base::deco_svg(); ?></div>

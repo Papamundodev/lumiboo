@@ -27,7 +27,7 @@
     .section-header {
       gap: $spacer-md;
       .section-title {
-        @include heading-xxl;
+        @include heading-big;
       }
       .content-wysiwyg {
         max-width: 90ch;

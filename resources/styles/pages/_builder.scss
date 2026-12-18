@@ -42,6 +42,7 @@
 }
 
 .section-product-accordion {
+  position: relative;
   .product-accordion {
     padding: $spacer-xl;
     background-color: $white-color;
@@ -86,7 +87,7 @@
 
     .content-wysiwyg {
       color: $gray-color;
-      max-width: 70ch;
+      max-width: 120ch;
 
       p {
         @include text-default;
@@ -102,5 +103,10 @@
 
   .button-wrapper {
     margin-block: $spacer-xl 0;
+  }
+
+  .animation-moving {
+    left: calc($spacer-big * 5);
+    bottom: calc($spacer-big * -3);
   }
 }

@@ -141,6 +141,10 @@ section {
   @include heading-xxl;
 }
 
+#section-hero-title {
+  @include heading-big;
+}
+
 .neon-text {
   color: $primary-color;
   text-shadow:

@@ -116,20 +116,9 @@
   }
 }
 
-.section-trustindex-slider {
-  overflow-x: clip;
-  .section-header {
-    margin-block-end: $spacer-sm;
-  }
-  .animation-moving {
-    left: 60vw;
-    z-index: 999;
-    bottom: -30vh;
-  }
-}
-
 #section-banner {
   background-color: $white-color;
+  padding-block: $spacer-xxl;
   margin-block: $spacer-xxl;
 }
 
@@ -836,5 +825,17 @@
   margin-block-end: $spacer-xxl;
   .section-reviews-header {
     margin-block-end: $spacer-xl;
+  }
+}
+
+.section-trustindex-slider {
+  overflow-x: clip;
+  .section-reviews-header {
+    margin-block-end: $spacer-xl;
+  }
+  .animation-moving {
+    left: 80vw;
+    z-index: 999;
+    bottom: -30vh;
   }
 }
