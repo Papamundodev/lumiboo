@@ -20,10 +20,10 @@ $section = $args['section_products_table'] ?? [];
                     <img src="<?= esc_url($section['image']['sizes']['section-wide-image'] ?? $section['image']['url']); ?>" alt="<?= esc_attr($section['image']['alt'] ?? ''); ?>" loading="lazy">
                 </div>
             <?php endif; ?>
-            <?php if (!is_shop()) : ?>
+            <?php if (!empty($section['link'])) : ?>
                 <div class="button-wrapper">
                     <div class="button-background-primary">
-                        <a href="<?= esc_url(get_permalink(wc_get_page_id('shop'))); ?>" class="btn"><?= __('Je réserve', 'theme_base'); ?></a>
+                        <a href="<?= esc_url($section['link']['url']); ?>" class="btn"><?= esc_html($section['link']['title']); ?></a>
                     </div>
                 </div>
             <?php endif; ?>

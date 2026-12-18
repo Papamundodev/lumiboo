@@ -8,6 +8,18 @@ $section_values = $args['section_values'] ?? [];
 <?php if (!empty($section_values)) : ?>
     <section class="section-values" aria-labelledby="section-values-title">
         <div class="container">
+            <?php if (!empty($section_values['title']) || !empty($section_values['description'])) : ?>
+                <div class="section-header">
+                    <?php if (!empty($section_values['title'])) : ?>
+                        <h2 id="section-values-title" class="section-title"><?= strip_tags($section_values['title'], '<strong>'); ?></h2>
+                    <?php endif; ?>
+                    <?php if (!empty($section_values['description'])) : ?>
+                        <div class="content-wysiwyg">
+                            <?= wpautop($section_values['description']); ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
             <div class="section-values-container">
                 <?php if (!empty($section_values['image_left']['url']) || !empty($section_values['image_right']['url'])) : ?>
                     <div class="section-values-images">
@@ -24,18 +36,6 @@ $section_values = $args['section_values'] ?? [];
                     </div>
                 <?php endif; ?>
                 <div class="section-values-content">
-                    <?php if (!empty($section_values['title']) || !empty($section_values['description'])) : ?>
-                        <div class="section-values-content-container section-header">
-                            <?php if (!empty($section_values['title'])) : ?>
-                                <h2 id="section-values-title" class="section-title"><?= strip_tags($section_values['title'], '<strong>'); ?></h2>
-                            <?php endif; ?>
-                            <?php if (!empty($section_values['description'])) : ?>
-                                <div class="content-wysiwyg">
-                                    <?= wpautop($section_values['description']); ?>
-                                </div>
-                            <?php endif; ?>
-                        </div>
-                    <?php endif; ?>
                     <?php if (!empty($section_values['first_row'])) : ?>
                         <div class="first-row">
                             <?php foreach ($section_values['first_row'] as $first_row) : ?>

@@ -821,21 +821,18 @@
 
 .section-reviews {
   background-color: $white-color;
+  overflow-x: clip;
   padding-block: $spacer-xxl;
   margin-block-end: $spacer-xxl;
   .section-reviews-header {
     margin-block-end: $spacer-xl;
   }
-}
-
-.section-trustindex-slider {
-  overflow-x: clip;
-  .section-reviews-header {
-    margin-block-end: $spacer-xl;
-  }
   .animation-moving {
-    left: 80vw;
+    left: calc($spacer-big * 5);
     z-index: 999;
-    bottom: -30vh;
+    bottom: calc($spacer-big * -1.5);
+    svg path {
+      fill: $secondary-shade-color;
+    }
   }
 }

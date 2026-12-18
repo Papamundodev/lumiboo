@@ -96,39 +96,7 @@ $content = get_the_content();
         </section>
     <?php endif; ?>
 
-    <?php
-    $section_trustindex_slider = get_field('section_trustindex_slider', $object->ID) ?: [];
-    if (!empty($section_trustindex_slider)) : ?>
-        <section class="section-trustindex-slider" aria-labelledby="section-trustindex-slider-title">
-            <div class="container">
-                <div class="section-trustindex-slider-container">
-                    <?php if (!empty($section_trustindex_slider['title'])) : ?>
-                        <div class="section-header">
-                            <h2 id="section-trustindex-slider-title" class="section-title"><?= strip_tags($section_trustindex_slider['title'], '<strong>'); ?></h2>
-                        </div>
-                    <?php endif; ?>
-                    <div class="section-img animation-moving">
-                        <div class="flying-img-container-primary">
-                            <?= Base::deco_svg(); ?>
-                        </div>
-                        <div class="flying-img-container-secondary">
-                            <?= Base::deco_svg(); ?>
-                        </div>
-                        <div class="flying-img-container-tertiary">
-                            <?= Base::deco_svg(); ?>
-                        </div>
-                    </div>
-
-                    <?php if (!empty($section_trustindex_slider['shortcode_badge'])) : ?>
-                        <?= do_shortcode($section_trustindex_slider['shortcode_badge']); ?>
-                    <?php endif; ?>
-                    <?php if (!empty($section_trustindex_slider['shortcode'])) : ?>
-                        <?= do_shortcode($section_trustindex_slider['shortcode']); ?>
-                    <?php endif; ?>
-                </div>
-            </div>
-        </section>
-    <?php endif; ?>
+    <?php get_template_part('partials/section/reviews', null, ['section_reviews' => get_field('section_trustindex_slider', $object->ID) ?: []]); ?>
 
     <?php $section_location = get_field('section_location', $object->ID) ?? [];
     if (!empty($section_location)) : ?>
