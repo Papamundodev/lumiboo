@@ -84,6 +84,9 @@ a {
 
 section {
   margin-block-end: $spacer-big;
+  &:has(+ section.section-reviews) {
+    margin-block-end: 0;
+  }
 }
 
 .content-wysiwyg {
