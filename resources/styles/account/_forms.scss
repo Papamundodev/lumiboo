@@ -28,6 +28,10 @@
     margin-block-end: $spacer-xl;
   }
 
+  .woocommerce-MyAccount-orders .woocommerce-button {
+    margin-inline-start: $spacer-sm;
+  }
+
   .woocommerce-MyAccount-content > p {
     @include text-default;
     margin-block-end: $spacer-lg;

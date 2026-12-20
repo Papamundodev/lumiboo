@@ -150,6 +150,19 @@ class Woocommerce
         $this->hideAccountMenuItem('bookings');
     }
 
+    public function hideOrderRelatedBookings(): void
+    {
+        add_action('wp', static function (): void {
+            if (function_exists('yith_wcbk') && isset(yith_wcbk()->orders)) {
+                remove_action(
+                    'woocommerce_order_details_after_order_table',
+                    [yith_wcbk()->orders, 'show_related_bookings'],
+                    10
+                );
+            }
+        });
+    }
+
     public function hideAccountMenuOrders(): void
     {
         $this->hideAccountMenuItem('orders');

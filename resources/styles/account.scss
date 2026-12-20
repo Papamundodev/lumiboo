@@ -133,6 +133,9 @@
   flex-wrap: wrap;
   align-items: center;
   gap: $spacer-md;
+  .button-container {
+    margin-block-end: 0;
+  }
 }
 
 .section-personalisation {
