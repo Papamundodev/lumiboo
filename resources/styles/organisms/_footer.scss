@@ -88,7 +88,6 @@ section.section-product-gallery {
   justify-content: center;
   gap: $spacer-xxl;
   padding-block-start: $spacer-xxl;
-  overflow: hidden;
   @media (width <= $breakpoint-xl) {
     gap: $spacer-xxl;
   }

@@ -158,19 +158,6 @@ if (!empty($section_event_gallery)) :
     ?>
     <?php if (!empty($section_footer)) : ?>
         <section class="section-footer container">
-            <?php if (!empty(is_front_page())) : ?>
-                <div class="section-img animation-moving">
-                    <div class="flying-img-container-primary">
-                        <?= Base::deco_svg(); ?>
-                    </div>
-                    <div class="flying-img-container-secondary">
-                        <?= Base::deco_svg(); ?>
-                    </div>
-                    <div class="flying-img-container-tertiary">
-                        <?= Base::deco_svg(); ?>
-                    </div>
-                </div>
-            <?php endif; ?>
             <div class="section-footer-wrapper">
                 <div class="footer-left">
                     <?php if (!empty($section_footer['content'])) : ?>
