@@ -6,6 +6,7 @@
 
 .section-faq {
   color: $default-color;
+  padding-block-start: $spacer-xxl;
 
   summary {
     transition: background-color 0.3s ease-in-out;
