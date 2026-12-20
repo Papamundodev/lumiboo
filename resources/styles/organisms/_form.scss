@@ -7,6 +7,7 @@
 .section-contact-form {
   background-color: $secondary-color;
   border-radius: $border-radius-xl $border-radius-xl 0 0;
+  overflow-x: clip;
   @media (width >= $breakpoint-xl) {
     border-radius: 0 $border-radius-xl $border-radius-xl 0;
   }
@@ -71,6 +72,9 @@
     .animation-moving {
       left: calc($spacer-big * -5);
       bottom: calc($spacer-big * 2);
+      @media (width <= $breakpoint-md) {
+        display: none;
+      }
     }
     .img-container {
       width: 100%;

@@ -997,6 +997,9 @@
 
 @mixin input-default {
   @include text-sm;
+  @media (width < $breakpoint-md) {
+    font-size: 1rem;
+  }
   width: 100%;
   border: $border-width solid $primary-color;
   color: $primary-color;

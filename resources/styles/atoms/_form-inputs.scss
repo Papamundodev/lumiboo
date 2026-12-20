@@ -238,7 +238,9 @@ textarea::placeholder {
 #special-request-form {
   select {
     padding-block: calc($spacer-xs * 1.5);
-    background-color: $white-color;
+    &:not(:focus-visible) {
+      background-color: $white-color;
+    }
   }
   label {
     @include text-sm;
@@ -255,6 +257,8 @@ textarea::placeholder {
   input[type="number"],
   input[type="date"],
   textarea {
-    background-color: $white-color;
+    &:not(:focus-visible) {
+      background-color: $white-color;
+    }
   }
 }
