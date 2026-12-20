@@ -62,17 +62,16 @@ $megamenu = get_field('megamenu', $theme_location) ?? null;
                                         <?php endif; ?>
                                         <a href="<?= esc_url($section_footer['contact']['map'] ?? ''); ?>" target="_blank" rel="noopener" aria-label="<?= esc_attr__('Voir l’adresse sur Google Maps', 'theme_base'); ?>"></a>
                                     </div>
-                                    <div class="item phone">
-                                        <?php if (!empty($phone_icon)) : ?>
-                                            <div class="svg-container">
-                                                <?= Base::inline_svg_from_attachment($phone_icon) ?? Base::inline_svg('phone.svg'); ?>
-                                            </div>
-                                        <?php endif; ?>
-                                        <?php if (!empty($section_footer['contact']['phone'])) : ?>
-                                            <span><?= $section_footer['contact']['phone']; ?></span>
-                                        <?php endif; ?>
-                                        <a href="tel:<?= esc_attr(preg_replace('/\s+/', '', $section_footer['contact']['phone'] ?? '')); ?>" aria-label="<?= esc_attr(sprintf(__('Appeler le %s', 'theme_base'), $section_footer['contact']['phone'] ?? '')); ?>"></a>
-                                    </div>
+                                    <?php if (!empty($section_footer['contact']['phone'])) : ?>
+                                        <a class="item phone" href="<?= esc_url('tel:' . preg_replace('/\s+/u', '', $section_footer['contact']['phone'])); ?>" aria-label="<?= esc_attr(sprintf(__('Appeler le %s', 'theme_base'), $section_footer['contact']['phone'])); ?>">
+                                            <?php if (!empty($phone_icon)) : ?>
+                                                <div class="svg-container" aria-hidden="true">
+                                                    <?= Base::inline_svg_from_attachment($phone_icon) ?? Base::inline_svg('phone.svg'); ?>
+                                                </div>
+                                            <?php endif; ?>
+                                            <span><?= esc_html($section_footer['contact']['phone']); ?></span>
+                                        </a>
+                                    <?php endif; ?>
                                     <div class="item mail">
                                         <?php if (!empty($mail_icon)) : ?>
                                             <div class="svg-container">

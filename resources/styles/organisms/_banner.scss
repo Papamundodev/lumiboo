@@ -94,6 +94,7 @@
       .scroller-inner {
         flex-wrap: wrap;
         justify-content: center;
+        row-gap: $spacer-xl;
       }
 
       &[data-infinite-scroll="true"] .scroller-inner {

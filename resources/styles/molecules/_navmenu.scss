@@ -78,18 +78,40 @@ html:has(.navmenu-mobile:popover-open) {
           justify-content: start;
           position: relative;
           margin-block-end: $spacer-xl;
-          .svg-container {
-            @include svg-container($color: $primary-color);
-            width: $icon-lg;
-            height: $icon-lg;
+          text-decoration: none;
+          &:not(.location) {
+            .svg-container {
+              @include svg-container($color: $primary-color);
+              width: $icon-md;
+              height: $icon-md;
+              transition: fill 0.3s ease-in-out;
+            }
           }
+          &.location {
+            .svg-container {
+              width: $icon-md;
+              height: $icon-md;
+              transition: fill 0.3s ease-in-out;
+              svg {
+                width: 100%;
+                height: 100%;
+                fill: transparent;
+                path {
+                  stroke: $primary-color;
+                  fill: transparent;
+                  transition: stroke 0.3s ease-in-out;
+                }
+              }
+            }
+          }
+
           span {
             text-align: center;
             max-width: 20ch;
             color: $default-color;
             @include text-sm-md;
           }
-          a {
+          & > a {
             position: absolute;
             top: 0;
             left: 0;
