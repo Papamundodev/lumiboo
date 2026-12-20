@@ -107,7 +107,7 @@ section.section-product-gallery {
   }
   .animation-moving {
     left: calc($spacer-big * -1);
-    bottom: calc($spacer-big * -4);
+    bottom: calc($spacer-big * -3);
 
     svg path {
       fill: $secondary-shade-color;

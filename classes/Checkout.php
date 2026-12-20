@@ -6,39 +6,7 @@ class Checkout
 {
     public function register(): void
     {
-
-        add_filter('woocommerce_cart_needs_shipping_address', '__return_true');
-        add_filter('woocommerce_ship_to_different_address_checked', '__return_false');
-        add_action('woocommerce_checkout_update_customer', [$this, 'preserveCustomerShipping'], 10, 2);
         add_action('before_woocommerce_pay_form', [$this, 'renderOrderPayHeading']);
-    }
-
-    public function preserveCustomerShipping(\WC_Customer $customer, array $data): void
-    {
-        $id = (int) $customer->get_id();
-        if ($id <= 0) {
-            return;
-        }
-
-        $stored = new \WC_Customer($id);
-        $props  = ['first_name', 'last_name', 'company', 'address_1', 'address_2', 'city', 'state', 'postcode', 'country', 'phone'];
-
-        foreach ($props as $prop) {
-            $customer->{'set_shipping_' . $prop}($stored->{'get_shipping_' . $prop}('edit'));
-        }
-
-        foreach (array_keys($data) as $key) {
-            if (! str_starts_with((string) $key, 'shipping_') || is_callable([$customer, 'set_' . $key])) {
-                continue;
-            }
-
-            $prev = $stored->get_meta($key, true);
-            if ($prev === '' || $prev === null) {
-                $customer->delete_meta_data($key);
-            } else {
-                $customer->update_meta_data($key, $prev);
-            }
-        }
     }
 
     public function renderOrderPayHeading(): void
