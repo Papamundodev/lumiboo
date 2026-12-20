@@ -51,6 +51,7 @@
   .account-perso-intro {
     @include text-default;
     color: $default-color;
+    text-align: center;
   }
 
   .perso-field-title {

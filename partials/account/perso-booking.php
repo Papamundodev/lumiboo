@@ -13,6 +13,7 @@
  */
 
 use Theme_base\Account;
+use Theme_base\Deadline;
 use Theme_base\Family;
 use Theme_base\Modal;
 use Theme_base\Personalisation;
@@ -137,6 +138,10 @@ $text_mode    = (string) ($dossier['text_mode'] ?? Progress::MODE_NOT_ANSWERED);
             <?php if ($locked_link !== []) : ?>
                 <a href="<?= esc_url($locked_link['url']); ?>" <?= ! empty($locked_link['target']) ? 'target="' . esc_attr($locked_link['target']) . '" rel="noopener"' : ''; ?>><?= esc_html($locked_link['title'] ?? ''); ?></a>
             <?php endif; ?>
+        </p>
+    <?php elseif (! Deadline::isLocked($dossier)) : ?>
+        <p class="account-perso-intro">
+            <?= esc_html(Personalisation::text('open_intro', "Vous pouvez modifier votre personnalisation jusqu'à 7 jours avant votre événement")); ?>
         </p>
     <?php endif; ?>
 

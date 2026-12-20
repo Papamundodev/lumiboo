@@ -1,6 +1,7 @@
 <?php
 
 use Theme_base\Account;
+use Theme_base\Personalisation;
 
 defined('ABSPATH') || exit;
 
@@ -28,6 +29,11 @@ $formatted = $order->get_formatted_shipping_address() ?: $order->get_formatted_b
 <section id="lumiboo-shipping" class="section-order-shipping" aria-labelledby="lumiboo-shipping-title">
     <div class="section-header">
         <h2 id="lumiboo-shipping-title" class="section-title"><?php echo esc_html($title); ?></h2>
+        <?php if ($editable) : ?>
+            <div class="content-wysiwyg">
+                <?php echo wpautop(Personalisation::text('shipping_open_intro', "Vous pouvez modifier votre adresse de livraison jusqu'à 7 jours avant votre événement")); ?>
+            </div>
+        <?php endif; ?>
     </div>
 
     <?php if ($saved) : ?>
@@ -51,6 +57,7 @@ $formatted = $order->get_formatted_shipping_address() ?: $order->get_formatted_b
     <?php endif; ?>
 
     <?php if ($editable) : ?>
+
         <form method="post" class="lumiboo-order-shipping-form woocommerce-address-fields" novalidate>
             <input type="hidden" name="lumiboo_action" value="<?php echo esc_attr($save_action); ?>">
             <input type="hidden" name="order_id" value="<?php echo esc_attr((string) $order->get_id()); ?>">

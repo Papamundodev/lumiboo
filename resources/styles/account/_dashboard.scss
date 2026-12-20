@@ -296,6 +296,21 @@
       }
     }
 
+    .account-card-actions {
+      .lumiboo-quote-btn {
+        border-radius: $border-radius-md;
+        min-width: max-content;
+        max-height: max-content;
+
+        a {
+          @include text-sm;
+          font-size: $font-size-xs;
+          padding: 10px $spacer-md;
+          text-transform: uppercase;
+        }
+      }
+    }
+
     .account-card-note {
       @include text-xs;
       color: $primary-color;

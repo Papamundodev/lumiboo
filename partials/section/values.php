@@ -28,6 +28,17 @@ $section_values = $args['section_values'] ?? [];
                                 <img src="<?= esc_url($section_values['image_left']['sizes']['portrait-medium'] ?? $section_values['image_left']['url']); ?>" alt="<?= esc_attr($section_values['image_left']['alt'] ?? ''); ?>">
                             </div>
                         <?php endif; ?>
+                        <div class="section-img animation-moving">
+                            <div class="flying-img-container-primary">
+                                <?= Base::deco_svg(); ?>
+                            </div>
+                            <div class="flying-img-container-secondary">
+                                <?= Base::deco_svg(); ?>
+                            </div>
+                            <div class="flying-img-container-tertiary">
+                                <?= Base::deco_svg(); ?>
+                            </div>
+                        </div>
                         <?php if (!empty($section_values['image_right']['url'])) : ?>
                             <div class="img-container image-right">
                                 <img src="<?= esc_url($section_values['image_right']['sizes']['portrait-small'] ?? $section_values['image_right']['url']); ?>" alt="<?= esc_attr($section_values['image_right']['alt'] ?? ''); ?>">

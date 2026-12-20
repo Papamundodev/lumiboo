@@ -15,6 +15,7 @@
 
 use Theme_base\Account;
 use Theme_base\Deadline;
+use Theme_base\Delivery;
 use Theme_base\Family;
 use Theme_base\Personalisation;
 
@@ -42,14 +43,20 @@ if ($event instanceof DateTimeImmutable) {
     $year      = wp_date('Y', $timestamp);
 }
 
-$shipping = Account::shippingLabel($dossier);
-$location = (string) ($dossier['location'] ?? '');
-$locked   = ! empty($dossier['is_locked']);
-$url      = Personalisation::viewOrderUrl($dossier);
+$shipping      = Account::shippingLabel($dossier);
+$shipping_mode = (string) ($dossier['shipping_mode'] ?? '');
+$location      = (string) ($dossier['location'] ?? '');
+$locked        = ! empty($dossier['is_locked']);
+$base_url      = Personalisation::viewOrderUrl($dossier);
+$url           = $base_url;
 
 if ($url !== '' && $booking_id !== '' && ctype_digit($booking_id)) {
     $url .= '#lumiboo-booking-' . $booking_id;
 }
+
+$can_edit_shipping = ($shipping_mode === Delivery::DELIVERY || $shipping_mode === Delivery::DHL)
+    && ($dossier['order'] ?? null) instanceof WC_Order
+    && ! empty(Delivery::orderState($dossier['order'])['editable']);
 
 $card_class = 'account-card reveal-item account-card--' . sanitize_html_class($context);
 if ($locked) {
@@ -133,6 +140,11 @@ $card_id = ($booking_id !== '' && ctype_digit($booking_id))
                             <a href="<?php echo esc_url($url); ?>" class="btn"><?php echo esc_html($cta_label); ?></a>
                         </div>
                     </div>
+                    <?php if ($can_edit_shipping) : ?>
+                        <div class="button-background-secondary lumiboo-quote-btn">
+                            <a href="<?php echo esc_url($base_url . '#lumiboo-shipping-title'); ?>" class="btn"><?php echo esc_html(Personalisation::text('cta_shipping', "Changer l'adresse de livraison")); ?></a>
+                        </div>
+                    <?php endif; ?>
                     <?php if ($cta_note !== '') : ?>
                         <p class="account-card-note"><?php echo esc_html($cta_note); ?></p>
                     <?php endif; ?>

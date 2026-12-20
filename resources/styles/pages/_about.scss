@@ -9,13 +9,15 @@
 .section-title-description {
   background-color: $white-color;
   padding-block: $spacer-xxl;
-  .section-title {
-    text-align: center;
-  }
-  .content-wysiwyg {
-    color: $default-color;
-    p {
-      @include text-default;
+  .section-header {
+    .section-title {
+      text-align: center;
+    }
+    .content-wysiwyg {
+      p {
+        color: $default-color;
+        @include text-default;
+      }
     }
   }
 }

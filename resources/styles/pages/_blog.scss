@@ -91,7 +91,6 @@ $post-img-height-md: 300px;
 .section-posts-slider {
   @include slider-items(1);
   @include slider-nav($primary-color, $secondary-color);
-  padding-block: 0;
 
   @media (width >= $breakpoint-lg) {
     @include slider-items(2);

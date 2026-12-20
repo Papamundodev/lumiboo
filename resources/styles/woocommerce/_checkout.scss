@@ -68,6 +68,7 @@
     display: flex;
     align-items: end;
     gap: $spacer-xs;
+    float: none;
   }
 
   .woocommerce-form__input-checkbox {
@@ -89,7 +90,7 @@
   }
 
   .checkout-form-shipping {
-    padding-block-end: $spacer-md;
+    padding-block-start: $spacer-xl;
     .content-wysiwyg p {
       color: $default-color;
       @include text-sm;
