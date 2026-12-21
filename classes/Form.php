@@ -9,15 +9,13 @@ class Form
     private const ACTION_NAME = 'custom_contact_form';
     private const NONCE_NAME = 'custom_contact_form';
     private const HONEYPOT_FIELD = 'cf_honeypot';
-    private const RECAPTCHA_TOKEN_FIELD = 'cf_recaptcha_token';
-    private const RECAPTCHA_CONTACT_ACTION = 'contact';
+    private const TURNSTILE_CONTACT_ACTION = 'contact';
 
     private const SR_ACTION_NAME = 'special_request_form';
     private const SR_NONCE_NAME = 'special_request_form';
     private const SR_NONCE_FIELD = 'sr_nonce';
     private const SR_HONEYPOT_FIELD = 'sr_honeypot';
-    private const SR_RECAPTCHA_TOKEN_FIELD = 'sr_recaptcha_token';
-    private const SR_RECAPTCHA_ACTION = 'special_request';
+    private const TURNSTILE_SR_ACTION = 'special_request';
     private const SR_FLASH_QUERY_VAR = 'sr_state';
     private const SR_FLASH_PREFIX = 'lumiboo_sr_flash_';
     private const SR_FLASH_TTL = 180;
@@ -26,9 +24,6 @@ class Form
     private const RATE_LIMIT_PREFIX = 'lumiboo_form_rl_';
     private const RATE_LIMIT_MAX = 5;
     private const RATE_LIMIT_WINDOW = 600;
-
-    private const RECAPTCHA_SCORE_THRESHOLD = 0.5;
-    private const RECAPTCHA_VERIFY_URL = 'https://www.google.com/recaptcha/api/siteverify';
 
     private const ACF_GROUP_KEY = 'group_6f0a1b2c3d4e5';
     private const ACF_JSON_FILE = '/acf/form.json';
@@ -42,12 +37,8 @@ class Form
         add_action('admin_post_nopriv_' . self::ACTION_NAME, [self::class, 'handleSubmission']);
         add_action('admin_post_' . self::SR_ACTION_NAME, [self::class, 'handleSpecialRequestSubmission']);
         add_action('admin_post_nopriv_' . self::SR_ACTION_NAME, [self::class, 'handleSpecialRequestSubmission']);
-        add_action('wp_enqueue_scripts', [self::class, 'dequeueRecaptchaOnCheckout'], 999);
     }
 
-    /**
-     * Renders the footer contact form partial and enqueues its JS/reCAPTCHA on demand.
-     */
     public static function render(): void
     {
         self::enqueueAssets();
@@ -59,9 +50,6 @@ class Form
         get_template_part('partials/form-messages');
     }
 
-    /**
-     * Renders the "Demandes spéciales" form partial and enqueues its JS/reCAPTCHA on demand.
-     */
     public static function renderSpecialRequest(): void
     {
         self::enqueueAssets();
@@ -193,10 +181,6 @@ class Form
         return self::$srFlashCache;
     }
 
-    /**
-     * Load reCAPTCHA v3 (guests only) + the contact-form Vite entry. Skipped on
-     * checkout / order-received to avoid conflicts with payment gateways.
-     */
     private static function enqueueAssets(): void
     {
         if (is_admin()) {
@@ -213,22 +197,6 @@ class Form
         if ($vite instanceof Vite) {
             $vite->enqueueNamed('contact-form');
         }
-
-        $site_key = self::getRecaptchaSiteKey();
-        if (empty($site_key)) {
-            return;
-        }
-
-        $recaptcha_url = add_query_arg('render', $site_key, 'https://www.google.com/recaptcha/api.js');
-        wp_enqueue_script(
-            'google-recaptcha-v3',
-            $recaptcha_url,
-            [],
-            null,
-            true
-        );
-        wp_script_add_data('google-recaptcha-v3', 'defer', true);
-        wp_script_add_data('google-recaptcha-v3', 'async', true);
     }
 
     public static function registerAcfGroup(): void
@@ -275,10 +243,6 @@ class Form
         return is_array($groups) ? $groups : [];
     }
 
-    /**
-     * Footer contact form submission handler.
-     * Order: HTTP method -> nonce -> honeypot -> rate limit -> reCAPTCHA -> validation -> email.
-     */
     public static function handleSubmission(): void
     {
         if (! self::isPostRequest() || ! self::verifySecurity()) {
@@ -296,7 +260,7 @@ class Form
             return;
         }
 
-        if (! self::verifyRecaptcha(self::RECAPTCHA_TOKEN_FIELD, self::RECAPTCHA_CONTACT_ACTION)) {
+        if (! self::verifyTurnstile(self::TURNSTILE_CONTACT_ACTION)) {
             self::redirectError('spam');
             return;
         }
@@ -316,10 +280,6 @@ class Form
         }
     }
 
-    /**
-     * "Demandes spéciales" form submission handler.
-     * Order: HTTP method -> nonce -> honeypot -> rate limit -> reCAPTCHA -> validation -> email.
-     */
     public static function handleSpecialRequestSubmission(): void
     {
         if (! self::isPostRequest() || ! self::verifySpecialRequestSecurity()) {
@@ -337,7 +297,7 @@ class Form
             return;
         }
 
-        if (! self::verifyRecaptcha(self::SR_RECAPTCHA_TOKEN_FIELD, self::SR_RECAPTCHA_ACTION)) {
+        if (! self::verifyTurnstile(self::TURNSTILE_SR_ACTION)) {
             self::redirectSpecialRequestError('spam');
             return;
         }
@@ -421,106 +381,15 @@ class Form
         return true;
     }
 
-    /**
-     * Safety net: never deregister google-recaptcha-v3 (payment gateways may
-     * share the handle), only dequeue on checkout / order-received.
-     */
-    public static function dequeueRecaptchaOnCheckout(): void
+    private static function verifyTurnstile(string $form_action): bool
     {
-        if (! function_exists('is_checkout')) {
-            return;
-        }
-        $on_checkout = is_checkout() || (function_exists('is_order_received_page') && is_order_received_page());
-        if (! $on_checkout) {
-            return;
-        }
-        wp_dequeue_script('google-recaptcha-v3');
-    }
-
-    /**
-     * Empty for logged-in users: reCAPTCHA only applies to guests.
-     */
-    public static function getRecaptchaSiteKey(): string
-    {
-        if (is_user_logged_in()) {
-            return '';
-        }
-        $key = function_exists('get_field') ? get_field('form_recaptcha_site_key', 'option') : '';
-        return is_string($key) ? trim($key) : '';
-    }
-
-    private static function getRecaptchaSecretKey(): string
-    {
-        $key = function_exists('get_field') ? get_field('form_recaptcha_secret_key', 'option') : '';
-        return is_string($key) ? trim($key) : '';
-    }
-
-    /**
-     * Skip verification for logged-in users and when no secret is configured (dev).
-     * Nonce, honeypot, validation and rate limit still run.
-     */
-    private static function verifyRecaptcha(string $token_field, string $expected_action): bool
-    {
-        if (is_user_logged_in()) {
-            return true;
-        }
-
-        $secret = self::getRecaptchaSecretKey();
-        if (empty($secret)) {
-            return true;
-        }
-
-        $token = sanitize_text_field(self::postString($token_field));
-        if (empty($token)) {
+        if (! function_exists('cfturnstile_check')) {
             return false;
         }
 
-        $response = wp_remote_post(self::RECAPTCHA_VERIFY_URL, [
-            'timeout' => 10,
-            'body'    => [
-                'secret'   => $secret,
-                'response' => $token,
-                'remoteip' => self::getClientIp(),
-            ],
-        ]);
+        $result = cfturnstile_check('', $form_action);
 
-        if (is_wp_error($response)) {
-            return false;
-        }
-
-        if (wp_remote_retrieve_response_code($response) !== 200) {
-            return false;
-        }
-
-        $data = json_decode(wp_remote_retrieve_body($response), true);
-        if (! is_array($data) || empty($data['success'])) {
-            return false;
-        }
-
-        if (isset($data['action']) && is_string($data['action']) && $data['action'] !== $expected_action) {
-            return false;
-        }
-
-        $score = isset($data['score']) ? (float) $data['score'] : 0.0;
-        return $score >= self::RECAPTCHA_SCORE_THRESHOLD;
-    }
-
-    private static function getClientIp(): string
-    {
-        $keys = ['REMOTE_ADDR', 'HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP'];
-        foreach ($keys as $key) {
-            if (empty($_SERVER[$key]) || ! is_string($_SERVER[$key])) {
-                continue;
-            }
-            $ip = sanitize_text_field(wp_unslash($_SERVER[$key]));
-            if (strpos($ip, ',') !== false) {
-                $ip = trim(explode(',', $ip)[0]);
-            }
-            if (filter_var($ip, FILTER_VALIDATE_IP)) {
-                return $ip;
-            }
-        }
-        return '';
+        return is_array($result) && ! empty($result['success']);
     }
 
     private static function sanitizeInputs(): array

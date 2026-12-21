@@ -1,7 +1,6 @@
 <?php
 
 use Theme_base\Base;
-use Theme_base\Form;
 
 $preserved_name = isset($_GET['cf_name'])
     ? sanitize_text_field(wp_unslash($_GET['cf_name']))
@@ -35,7 +34,6 @@ $entreprise_label  = $client_type_labels['entreprise']  ?? 'Entreprise';
 $current_page_id = is_page() ? (int) get_queried_object_id() : 0;
 $selected_event_type = $preserved_event_type ?: $current_page_id;
 
-$site_key = Form::getRecaptchaSiteKey();
 $redirect_url = home_url(add_query_arg(null, null));
 
 $down_chevron = get_field('down_chevron', 'option') ?? null;
@@ -45,8 +43,7 @@ $down_chevron = get_field('down_chevron', 'option') ?? null;
     id="custom-contact-form"
     class="contact-form"
     method="POST"
-    action="<?= esc_url(admin_url('admin-post.php')); ?>"
-    data-site-key="<?= esc_attr($site_key); ?>">
+    action="<?= esc_url(admin_url('admin-post.php')); ?>">
 
     <input type="hidden" name="action" value="custom_contact_form">
     <?php wp_nonce_field('custom_contact_form', 'cf_nonce'); ?>
@@ -126,8 +123,11 @@ $down_chevron = get_field('down_chevron', 'option') ?? null;
         <input type="text" name="cf_honeypot" id="cf_honeypot" tabindex="-1" autocomplete="off">
     </div>
 
-    <input type="hidden" name="cf_recaptcha_token" id="cf_recaptcha_token" value="">
     <input type="hidden" name="cf_redirect" value="<?= esc_url($redirect_url); ?>">
+
+    <?php if (function_exists('cfturnstile_field_show')) : ?>
+        <?php cfturnstile_field_show('', '', 'contact', '-contact-' . wp_rand()); ?>
+    <?php endif; ?>
 
     <div class="button-background-primary form-submit">
         <input type="submit" name="cf_submit" value="<?= esc_attr__('Envoyer', 'theme_base'); ?>" class="btn">

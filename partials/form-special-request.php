@@ -40,7 +40,6 @@ $selected_lumiboo = isset($values['lumiboo_count']) && (int) $values['lumiboo_co
     ? (int) $values['lumiboo_count']
     : 1;
 
-$site_key = Form::getRecaptchaSiteKey();
 $redirect_url = is_singular() ? (string) get_permalink() : home_url('/');
 $down_chevron = function_exists('get_field') ? get_field('down_chevron', 'option') : null;
 ?>
@@ -49,9 +48,7 @@ $down_chevron = function_exists('get_field') ? get_field('down_chevron', 'option
     id="special-request-form"
     class="contact-form special-request-form"
     method="POST"
-    action="<?= esc_url(admin_url('admin-post.php')); ?>"
-    data-site-key="<?= esc_attr($site_key); ?>"
-    data-recaptcha-action="special_request">
+    action="<?= esc_url(admin_url('admin-post.php')); ?>">
 
     <input type="hidden" name="action" value="special_request_form">
     <?php wp_nonce_field('special_request_form', 'sr_nonce'); ?>
@@ -279,8 +276,11 @@ $down_chevron = function_exists('get_field') ? get_field('down_chevron', 'option
         <input type="text" name="sr_honeypot" id="sr_honeypot" tabindex="-1" autocomplete="off">
     </div>
 
-    <input type="hidden" name="sr_recaptcha_token" value="" data-recaptcha-token>
     <input type="hidden" name="sr_redirect" value="<?= esc_url($redirect_url); ?>">
+
+    <?php if (function_exists('cfturnstile_field_show')) : ?>
+        <?php cfturnstile_field_show('', '', 'special_request', '-special-request-' . wp_rand()); ?>
+    <?php endif; ?>
 
     <div class="button-background-primary form-submit">
         <input type="submit" name="sr_submit" value="<?= esc_attr($labels['submit'] ?? 'Envoyer'); ?>" class="btn">

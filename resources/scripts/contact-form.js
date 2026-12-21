@@ -1,38 +1,21 @@
-const forms = document.querySelectorAll("form[data-site-key]");
+const formMessages =
+  document.getElementById("cf-form-messages") ||
+  document.getElementById("sr-form-messages");
 
-forms.forEach((form) => {
-  const siteKey = form.dataset.siteKey || "";
-  const recaptchaAction = form.dataset.recaptchaAction || "contact";
-  const tokenField = form.querySelector(
-    'input[data-recaptcha-token], input[name="cf_recaptcha_token"], input[name="sr_recaptcha_token"]'
-  );
+if (formMessages) {
+  const scrollToMessages = () => {
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+    formMessages.scrollIntoView({ behavior, block: "start" });
+  };
 
-  if (siteKey && tokenField) {
-    let submitting = false;
-
-    form.addEventListener("submit", (event) => {
-      if (submitting) return;
-      if (!window.grecaptcha || typeof window.grecaptcha.ready !== "function") {
-        return;
-      }
-
-      event.preventDefault();
-      submitting = true;
-
-      window.grecaptcha.ready(() => {
-        window.grecaptcha
-          .execute(siteKey, { action: recaptchaAction })
-          .then((token) => {
-            tokenField.value = token;
-            form.submit();
-          })
-          .catch(() => {
-            submitting = false;
-          });
-      });
-    });
+  if (document.readyState === "complete") {
+    scrollToMessages();
+  } else {
+    window.addEventListener("load", scrollToMessages, { once: true });
   }
-});
+}
 
 const dateFrom = document.getElementById("sr_date_from");
 const dateTo = document.getElementById("sr_date_to");
