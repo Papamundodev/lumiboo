@@ -122,6 +122,12 @@ $post-img-height-md: 300px;
   .wrapper-button-container {
     @include slider-buttons;
   }
+
+  @media (width <= $breakpoint-md) {
+    .button-wrapper {
+      margin-block-end: 0;
+    }
+  }
 }
 
 .post-preview {

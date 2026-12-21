@@ -311,6 +311,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: $spacer-xxl;
+    justify-content: center;
     @media (width >= $breakpoint-md) {
       flex-direction: row;
     }

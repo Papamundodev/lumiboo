@@ -258,14 +258,14 @@
   .hero-container {
     background-color: var(--product-color, $tertiary-shade-color);
     color: $primary-color;
-    padding: $spacer-xs $spacer-xl;
+    padding: $spacer-xl $spacer-xl $spacer-xs $spacer-xl;
     @media (width >= $breakpoint-xl) {
       padding: $spacer-xxl;
     }
     .hero-wrapper {
       display: flex;
       flex-direction: column;
-      gap: $spacer-xxl;
+      gap: $spacer-lg;
       @media (min-width: $breakpoint-xl) {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -296,10 +296,12 @@
       float: none;
       width: auto;
     }
-    .options-container {
-      max-width: 250px;
-      @media (width >= $breakpoint-md) {
-        max-width: 320px;
+    .yith-wapo-addon-type-select {
+      .options-container {
+        max-width: 250px;
+        @media (width >= $breakpoint-md) {
+          max-width: 320px;
+        }
       }
     }
     h1 {
@@ -308,7 +310,7 @@
     .img-container {
       overflow: hidden;
       max-width: 850px;
-      @include border-squircle(100px);
+      @include border-squircle(60px);
       img {
         width: 100%;
         height: 100%;

@@ -92,7 +92,7 @@ section.section-product-gallery {
   gap: $spacer-xxl;
   padding-block-start: $spacer-xxl;
   @media (width <= $breakpoint-xl) {
-    gap: $spacer-xxl;
+    gap: $spacer-xl;
   }
   &:not(:has(a)) {
     margin-block-end: 0;
@@ -126,6 +126,9 @@ section.section-product-gallery {
     position: relative;
     @media (width <= $breakpoint-md) {
       padding-inline: $spacer-xxl;
+      .button-wrapper {
+        margin-block-end: 0;
+      }
     }
     @media (width >= $breakpoint-xl) {
       margin-block-end: $spacer-big;
@@ -137,6 +140,9 @@ section.section-product-gallery {
       transition: opacity 0.6s ease-in-out;
       text-transform: uppercase;
       max-width: 12ch;
+      @media (width <= $breakpoint-md) {
+        text-align: center;
+      }
     }
     a {
       position: absolute;
