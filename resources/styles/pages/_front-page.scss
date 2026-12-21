@@ -665,7 +665,8 @@
         &::before {
           content: counter(methode, decimal);
           color: $secondary-shade-color;
-          font-size: $font-size-big;
+          font-size: 5rem;
+
           font-weight: $font-weight-bold;
           line-height: 1;
           font-family: $heading-font;
@@ -675,9 +676,9 @@
         position: relative;
         margin-block-end: $spacer-lg;
         .icon {
-          padding: $spacer-lg;
-          width: 140px;
-          height: 140px;
+          padding: $spacer-md;
+          width: 110px;
+          height: 110px;
         }
         &.whimsy {
           .deco {
