@@ -5,28 +5,22 @@
 
 .drawer {
   position: fixed;
-  bottom: 0;
   background-color: $secondary-shade-color;
   z-index: 1000;
   padding: $spacer-xs;
-  border-radius: $border-radius-rounded $border-radius-rounded 0 0;
-  @media (width >= $breakpoint-md) {
-    top: 50vh;
-    transform: translateY(-50%);
-    right: 0;
-    bottom: auto;
-    width: fit-content;
-    max-width: 150px;
-    border-radius: $border-radius-rounded 0 0 $border-radius-rounded;
-  }
+  top: 50vh;
+  transform: translateY(-50%);
+  right: 0;
+  bottom: auto;
+  width: fit-content;
+  max-width: 150px;
+  border-radius: $border-radius-rounded 0 0 $border-radius-rounded;
   box-shadow: $box-shadow-primary;
 }
 
 .wrapper-tool-kit {
   display: flex;
-  @media (width >= $breakpoint-md) {
-    flex-direction: column;
-  }
+  flex-direction: column;
   overflow: hidden;
   & > * {
     margin-block: $spacer-xs;

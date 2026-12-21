@@ -8,8 +8,6 @@ $content = get_post_field('post_content', $shop_page_id);
 <main id="main-<?= $theme_template_name ?>" role="main">
 
     <div class="container">
-
-        <?php woocommerce_breadcrumb(); ?>
         <div class="section-header">
             <h1 id="section-hero-title"><?= strip_tags($title, '<strong>'); ?></h1>
 

@@ -20,25 +20,40 @@
 
 @mixin text-default {
   font-size: $font-size-default;
+  @media (width <= $breakpoint-md) {
+    font-size: $font-size-sm;
+  }
   @include text-base;
 }
 @mixin text-xl {
   font-size: $font-size-xl;
+  @media (width <= $breakpoint-md) {
+    font-size: $font-size-lg;
+  }
   @include text-base;
 }
 
 @mixin text-lg {
   font-size: $font-size-lg;
+  @media (width <= $breakpoint-md) {
+    font-size: $font-size-md-lg;
+  }
   @include text-base;
 }
 
 @mixin text-sm-md {
   font-size: $font-size-sm-md;
+  @media (width <= $breakpoint-md) {
+    font-size: $font-size-default;
+  }
   @include text-base;
 }
 
 @mixin text-md {
   font-size: $font-size-md;
+  @media (width <= $breakpoint-md) {
+    font-size: $font-size-sm-md;
+  }
   @include text-base;
 }
 
@@ -145,7 +160,7 @@
   @include heading-base;
 
   @media (width <=$breakpoint-md) {
-    font-size: $font-size-xxl;
+    font-size: $font-size-xl;
   }
 }
 
@@ -165,7 +180,7 @@
   @include heading-base;
 
   @media (width <=$breakpoint-md) {
-    font-size: $font-size-xl;
+    font-size: $font-size-lg;
   }
 }
 
@@ -175,7 +190,7 @@
   @include heading-base;
 
   @media (width <=$breakpoint-md) {
-    font-size: $font-size-lg;
+    font-size: $font-size-md-lg;
   }
 }
 
@@ -573,10 +588,15 @@
     }
   }
   .icon {
-    width: $icon-xl;
-    height: $icon-xl;
+    width: calc($icon-xl - 15px);
+    height: calc($icon-xl - 15px);
+    padding: 15px;
+    @media (width >= $breakpoint-xl) {
+      padding: 18px;
+      width: $icon-xl;
+      height: $icon-xl;
+    }
     border-radius: $border-radius-circle;
-    padding: 18px;
     display: flex;
     align-items: center;
     justify-content: center;

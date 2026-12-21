@@ -183,15 +183,17 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        padding: $spacer-sm;
+        padding: $spacer-xs;
         position: relative;
         z-index: 2;
-        max-width: 180px;
+        max-width: 160px;
         margin-inline: auto;
         margin-block-end: $spacer-xl;
         border-radius: $border-radius-circle;
         shape-outside: circle(50%);
         @media (width >= $breakpoint-xxl) {
+          max-width: 180px;
+          padding: $spacer-sm;
           float: right;
           margin: 0 0 calc($spacer-xl * -1) $spacer-md;
           max-width: 100%;
@@ -365,8 +367,9 @@
     flex-direction: column-reverse;
     align-items: center;
     justify-content: center;
-    gap: $spacer-xl;
+    gap: $spacer-md;
     @media (width >= $breakpoint-md) {
+      gap: $spacer-xl;
       flex-direction: row;
       align-items: center;
     }
@@ -383,8 +386,11 @@
       gap: $spacer-xs;
       background-color: $white-color;
       border-radius: $border-radius-rounded $border-radius-rounded 0 0;
-      padding: $spacer-md $spacer-lg $spacer-xl $spacer-lg;
+      padding: $spacer-sm $spacer-md $spacer-lg $spacer-md;
       color: $primary-color;
+      @media (width >= $breakpoint-md) {
+        padding: $spacer-md $spacer-lg $spacer-xl $spacer-lg;
+      }
     }
 
     .option-entreprise-price-row {

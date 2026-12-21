@@ -36,12 +36,13 @@
     }
     .chiffres-wrapper {
       background-color: $secondary-color;
-      padding: $spacer-xxl $spacer-xl;
-      gap: $spacer-xl;
-      margin-block-start: $spacer-xxl;
+      gap: $spacer-lg;
+      padding: $spacer-lg $spacer-xl;
       @include border-squircle(80px, $border-radius-square);
-
       @media (width >= $breakpoint-lg) {
+        margin-block-start: $spacer-lg;
+        padding: $spacer-xxl $spacer-xl;
+        margin-block-start: $spacer-xxl;
         gap: $spacer-big;
       }
     }

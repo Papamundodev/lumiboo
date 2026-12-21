@@ -38,7 +38,9 @@ $post-img-height-md: 300px;
     padding-block-end: $spacer-xxl;
   }
   #section-intro-title {
-    margin-block-end: $spacer-xl;
+    @media (width >= $breakpoint-xl) {
+      margin-block-end: $spacer-xl;
+    }
   }
 
   .section-intro-actions {
@@ -71,6 +73,9 @@ $post-img-height-md: 300px;
   background-color: $white-color;
   padding-block: $spacer-xxl;
   margin-block-end: 0;
+  @media (width <= $breakpoint-md) {
+    padding-block: $spacer-xl;
+  }
 
   .content-wysiwyg {
     color: $default-color;
@@ -145,6 +150,9 @@ $post-img-height-md: 300px;
   }
   .img-container {
     width: 100%;
+    @media (width <= $breakpoint-md) {
+      max-height: 200px;
+    }
   }
   .tags-list {
     display: flex;

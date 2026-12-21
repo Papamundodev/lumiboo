@@ -83,7 +83,10 @@ a {
 }
 
 section {
-  margin-block-end: $spacer-big;
+  margin-block-end: $spacer-xxl;
+  @media (width >= $breakpoint-lg) {
+    margin-block-end: $spacer-big;
+  }
   &:has(+ section.section-reviews) {
     margin-block-end: 0;
     padding-block-end: $spacer-xxl;
@@ -99,10 +102,11 @@ section {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin-block-end: $spacer-xxl;
+  margin-block-end: $spacer-xl;
   padding-inline: $spacer-md;
   @media (width >= $breakpoint-xl) {
     padding-inline: 0;
+    margin-block-end: $spacer-xxl;
   }
   &:has(.content-wysiwyg) {
     .section-title {
@@ -115,6 +119,12 @@ section {
         margin-block: $spacer-sm $spacer-xs;
         margin-inline: auto;
       }
+    }
+  }
+  .content-wysiwyg {
+    text-align: center;
+    @media (width >= $breakpoint-lg) {
+      text-align: left;
     }
   }
   @media (width >= $breakpoint-xl) {

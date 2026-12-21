@@ -116,7 +116,9 @@
           text-align: start;
 
           &::after {
-            margin-inline: 0;
+            @media (width >= $breakpoint-xl) {
+              margin-inline: 0;
+            }
           }
         }
 
@@ -132,7 +134,7 @@
       flex-direction: column;
       align-items: start;
       justify-content: center;
-      gap: $spacer-xxl;
+      gap: $spacer-xl;
       @media (width >= $breakpoint-sm) {
         display: grid;
         grid-template-columns: repeat(2, minmax(250px, 300px));

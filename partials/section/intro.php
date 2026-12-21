@@ -32,7 +32,7 @@ $excerpt = $args['excerpt'] ?? '';
                         </ul>
                     </div>
                 <?php endif; ?>
-                <?php if (!empty($section_intro['button']) || !empty($meta)) : ?>
+                <?php if (!empty($section_intro['button'])) : ?>
                     <div class="section-intro-actions">
                         <?php if (!empty($section_intro['button']['url'])) : ?>
                             <div class="button-background-primary">

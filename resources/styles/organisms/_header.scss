@@ -48,21 +48,26 @@
 
   @media (width <=$breakpoint-sm) {
     display: grid;
-    grid-template-areas: "logo burger nav-cta";
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas: "logo nav-cta burger";
+    grid-template-columns: 1fr 1fr auto;
     .burger-container {
-      margin-inline-start: $spacer-sm;
+      margin-inline-start: auto;
     }
   }
 
   @media (width >=$breakpoint-sm) {
     display: grid;
-    grid-template-areas: "logo burger nav-cta";
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas: "logo nav-cta burger";
+    grid-template-columns: 1fr 1fr auto;
   }
 
   @media (width >=$breakpoint-navbar) {
-    grid-template-columns: minmax(100px, 250px) 1fr 1fr;
+    grid-template-areas: "logo burger nav-cta";
+    grid-template-columns: minmax(100px, 250px) 1fr auto;
+
+    #navmenu-header {
+      place-self: center;
+    }
 
     .burger-container {
       display: none;

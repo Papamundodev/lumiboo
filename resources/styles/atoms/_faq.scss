@@ -7,7 +7,10 @@
 .section-faq {
   color: $default-color;
   padding-block-start: $spacer-xxl;
+}
 
+.section-faq,
+.navmenu-mobile {
   summary {
     transition: background-color 0.3s ease-in-out;
     &:hover {

@@ -11,6 +11,13 @@
     margin-block: 0;
   }
 
+  .ti-widget[data-layout-id="60"][data-set-id="light-minimal"] {
+    width: fit-content;
+    @media (width >= $breakpoint-lg) {
+      width: 100%;
+    }
+  }
+
   .section-intro-content {
     display: flex;
     flex-direction: column;
@@ -20,15 +27,15 @@
       align-self: center;
       #section-intro-title {
         margin-block-end: $spacer-xl;
+        @media (width <= $breakpoint-md) {
+          margin-block-end: 0;
+        }
       }
     }
     .content-wysiwyg {
       p {
         color: $primary-color;
       }
-    }
-    .section-intro-actions {
-      margin-block-end: $spacer-xxl;
     }
   }
 
@@ -44,15 +51,16 @@
   }
   .section-intro-container {
     display: flex;
-    flex-direction: column-reverse;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: $spacer-xxl;
+    gap: $spacer-xl;
     @media (width >= $breakpoint-xl) {
       display: grid;
       grid-template-columns: auto 45%;
       grid-template-rows: 1fr;
       align-items: end;
+      gap: $spacer-xxl;
     }
 
     .section-intro-image-container {
@@ -60,6 +68,7 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
+
       .section-intro-image {
         overflow: hidden;
         width: 100%;
@@ -68,9 +77,12 @@
         border-radius: $border-radius-lg $border-radius-lg 0 0;
         & > img {
           width: 100%;
-          aspect-ratio: 1/1.5;
+          aspect-ratio: 1/1;
           object-fit: cover;
           object-position: bottom;
+          @media (width >= $breakpoint-lg) {
+            aspect-ratio: 1/1.5;
+          }
         }
       }
       .badge-swiss {
@@ -85,15 +97,16 @@
     }
     .section-intro-actions {
       display: flex;
-      flex-direction: column;
+      flex-direction: column-reverse;
       align-items: start;
       gap: $spacer-xl;
-      margin-block-end: $spacer-xxl;
+      margin-block-end: $spacer-lg;
       @media (width >= $breakpoint-md) {
         display: flex;
         flex-direction: row;
         align-items: center;
         max-width: fit-content;
+        margin-block-end: $spacer-xxl;
       }
 
       .trustindex {
@@ -139,12 +152,13 @@
     flex-direction: column-reverse;
     gap: $spacer-xxl;
     justify-content: center;
-    margin-block-end: $spacer-big;
+    margin-block-end: $spacer-xxl;
     @media (width >= $breakpoint-xl) {
       display: grid;
       grid-template-columns: 1fr auto;
       grid-template-rows: 1fr;
       align-items: end;
+      margin-block-end: $spacer-big;
     }
     @media (width >= $breakpoint-lg) and (width < $breakpoint-xl) {
       max-width: fit-content;
@@ -173,6 +187,10 @@
         border-radius: 85px;
         width: 160px;
         height: 270px;
+        @media (width < $breakpoint-md) {
+          width: 100px;
+          height: 170px;
+        }
         img {
           width: 100%;
           height: 100%;
@@ -185,6 +203,10 @@
         border-radius: 140px;
         width: 275px;
         height: 470px;
+        @media (width < $breakpoint-md) {
+          width: 175px;
+          height: 350px;
+        }
         img {
           width: 100%;
           height: 100%;
@@ -273,7 +295,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: $spacer-xxl;
+    gap: $spacer-big;
     @media (width >= $breakpoint-xl) {
       display: grid;
       grid-template-columns: repeat(3, minmax(250px, 1fr));
@@ -817,6 +839,9 @@
     justify-content: center;
     align-items: center;
     margin-block-start: $spacer-xxl;
+    @media (width <= $breakpoint-md) {
+      text-align: center;
+    }
   }
 }
 

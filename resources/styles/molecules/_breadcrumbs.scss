@@ -12,11 +12,12 @@
   gap: $spacer-xs;
   padding: 0;
   padding-inline: $spacer-xl;
-  margin-block: 0 $spacer-xxl;
+  margin-block: 0 $spacer-xl;
   list-style: none;
   @include text-sm-md;
 
   @media (width >=$breakpoint-md) {
+    margin-block: 0 $spacer-xxl;
     gap: $spacer-sm;
   }
 

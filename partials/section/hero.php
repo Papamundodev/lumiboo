@@ -12,13 +12,12 @@ $badge_swiss = get_field('badge_swiss', 'option');
             <div class="section-intro-content">
                 <?php if (!empty($section_hero['title'])) : ?>
                     <h1 id="section-intro-title"><?= strip_tags($section_hero['title'], '<strong>'); ?></h1>
-
                 <?php endif; ?>
-                <div class="section-intro-actions">
-                    <?php if (!empty($section_hero['shortcode'])) : ?>
+                <?php if (!empty($section_hero['shortcode'])) : ?>
+                    <div class="section-intro-actions">
                         <?= do_shortcode($section_hero['shortcode']); ?>
-                    <?php endif; ?>
-                </div>
+                    </div>
+                <?php endif; ?>
                 <?php if (!empty($section_hero['items'])) : ?>
                     <div>
                         <ul class="bullet-list">

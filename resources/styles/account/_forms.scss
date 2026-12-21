@@ -145,7 +145,10 @@
     textarea {
       @include input-default;
       @include text-default;
-      padding-block: $spacer-sm;
+      padding-block: $spacer-xs;
+      @media (width >= $breakpoint-xl) {
+        padding-block: $spacer-sm;
+      }
     }
 
     em,

@@ -24,17 +24,23 @@ $megamenu = get_field('megamenu', $theme_location) ?? null;
                     </li>
                 <?php else: ?>
                     <li class="<?= Base::get_parent_active_class($item, $object) ?> nav-item">
-                        <ul class="">
-                            <?php foreach ($item['children'] as $child): ?>
-                                <li class="<?= Base::get_parent_active_class($child, $object) ?> sub-nav-item">
-                                    <a class="nav-link"
-                                        href="<?= $child['url'] ?>"
-                                        title="<?= $child['title'] ?>"
-                                        target="<?= $child['target'] ?>"
-                                        rel="<?= $child['target'] === '_blank' ? 'noopener' : '' ?>"><?= $child['title'] ?></a>
-                                </li>
-                            <?php endforeach; ?>
-                        </ul>
+                        <details class="dropdown-details" name="mobile-nav">
+                            <summary>
+                                <span class="dropdown-title"><?= esc_html($item['title']) ?></span>
+                                <div class="plusminus-button" aria-hidden="true"></div>
+                            </summary>
+                            <ul class="">
+                                <?php foreach ($item['children'] as $child): ?>
+                                    <li class="<?= Base::get_parent_active_class($child, $object) ?> sub-nav-item">
+                                        <a class="nav-link"
+                                            href="<?= $child['url'] ?>"
+                                            title="<?= $child['title'] ?>"
+                                            target="<?= $child['target'] ?>"
+                                            rel="<?= $child['target'] === '_blank' ? 'noopener' : '' ?>"><?= $child['title'] ?></a>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </details>
                     </li>
                 <?php endif; ?>
             <?php endforeach; ?>
