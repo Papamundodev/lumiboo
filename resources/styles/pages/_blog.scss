@@ -10,7 +10,8 @@ $post-img-height: 370px;
 $post-img-width-md: 250px;
 $post-img-height-md: 300px;
 
-#main-home {
+#main-home,
+.archive {
   .section-intro {
     margin-block-end: 0;
   }
@@ -21,7 +22,7 @@ $post-img-height-md: 300px;
   flex-wrap: wrap;
   gap: $spacer-sm;
   list-style: none;
-  margin-block-end: $spacer-xxl;
+  margin-block-end: $spacer-lg;
 }
 
 .section-taxonomies {

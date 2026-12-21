@@ -45,7 +45,6 @@ header {
   .sub-nav-item {
     background-color: $secondary-color;
     width: 100%;
-    padding-block: $spacer-md;
     text-transform: uppercase;
     border-radius: $border-radius-pill;
     margin-block-end: $spacer-xl;
@@ -60,6 +59,7 @@ header {
       box-shadow: $box-shadow-active;
     }
     .nav-link {
+      padding-block: $spacer-md;
       color: $primary-color;
       width: 100%;
       text-align: center;

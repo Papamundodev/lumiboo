@@ -11,7 +11,7 @@
     .product-features {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: $spacer-lg $spacer-xl;
+      gap: $spacer-xl $spacer-xl;
       margin: 0;
       padding: 0;
       list-style: none;
@@ -26,13 +26,18 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: $spacer-md;
+      margin-block-end: $spacer-xl;
+      &:last-child {
+        margin-block-end: 0;
+      }
+
       @media (width >= $breakpoint-md) {
         display: grid;
         grid-row: span 3;
         gap: 0;
         grid-template-rows: subgrid;
         place-items: start center;
+        margin-block-end: 0;
       }
 
       .product-feature-title {
@@ -40,7 +45,7 @@
         font-weight: $font-weight-bold;
         color: $primary-color;
         text-transform: uppercase;
-        margin-block-start: $spacer-xl;
+        margin-block-start: $spacer-md;
       }
 
       .content-wysiwyg {

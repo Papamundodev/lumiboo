@@ -44,7 +44,7 @@
 .section-product-accordion {
   position: relative;
   .product-accordion {
-    padding: $spacer-xl;
+    padding: $spacer-xxl $spacer-xl;
     background-color: $white-color;
     @include border-squircle(100px, $border-radius-lg);
 

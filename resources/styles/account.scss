@@ -227,9 +227,14 @@
 }
 
 .account-templates {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: $spacer-md;
+  @media (width >= $breakpoint-md) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $spacer-md;
+  }
 }
 
 .account-template {
