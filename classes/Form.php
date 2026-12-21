@@ -698,12 +698,12 @@ class Form
 
     private static function getFormAnchor(): string
     {
-        return '#section-contact-form';
+        return '#cf-form-messages';
     }
 
     private static function getSpecialRequestAnchor(): string
     {
-        return '#section-special-request';
+        return '#sr-form-messages';
     }
 
     /**

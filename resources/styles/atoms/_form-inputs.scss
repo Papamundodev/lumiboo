@@ -164,6 +164,7 @@ form {
   display: flex;
   flex-direction: column;
   gap: $spacer-sm;
+  scroll-margin-top: calc(var(--header-height, 120px) + 16px);
   .form-message {
     display: flex;
     align-items: center;
