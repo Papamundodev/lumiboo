@@ -28,22 +28,33 @@ class Base
 
             add_theme_support('lazy-loading-images');
 
-            add_image_size('section-hero-image', 700, 1050, ['center', 'bottom']);
-            add_image_size('portrait-small', 230, 390, ['center', 'bottom']);
-            add_image_size('portrait-medium', 400, 680, ['center', 'bottom']);
-            add_image_size('product-hero-image', 1200, 1440, ['center', 'bottom']);
-            add_image_size('event-gallery-image', 560, 740, ['center', 'bottom']);
+            add_image_size('section-hero-image', 700, 1050, false);
+            add_image_size('portrait-small', 230, 390, false);
+            add_image_size('portrait-medium', 400, 680, false);
+            add_image_size('product-hero-image', 1200, 1440, false);
+            add_image_size('event-gallery-image', 560, 740, false);
 
-            add_image_size('square-large', 630, 630, true);
-            add_image_size('featured-product-image', 375, 450, true);
+            add_image_size('square-large', 630, 630, false);
+            add_image_size('featured-product-image', 375, 450, false);
 
             add_image_size('section-wide-image', 1600, 0, false);
 
-            add_image_size('template-thumbnail', 384, 216, true);
-            add_image_size('template-preview', 1120, 630, true);
+            add_image_size('template-thumbnail', 384, 216, false);
+            add_image_size('template-preview', 1120, 630, false);
 
             add_image_size('logo-medium', 350, 0, false);
             add_image_size('partner_logo', 280, 150, false);
+
+            add_filter('option_thumbnail_crop', static fn () => 0);
+            add_filter('woocommerce_get_image_size_thumbnail', static function ($size) {
+                $size['height'] = '';
+                $size['crop']   = 0;
+                return $size;
+            });
+            add_filter('woocommerce_get_image_size_gallery_thumbnail', static function ($size) {
+                $size['crop'] = 0;
+                return $size;
+            });
 
             add_theme_support('woocommerce');
         }, 99);

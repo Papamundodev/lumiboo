@@ -79,20 +79,25 @@ class Form
         };
 
         $default_labels = [
-            'first_name'      => __('Prénom', 'theme_base'),
-            'last_name'       => __('Nom', 'theme_base'),
-            'company'         => __('Entreprise', 'theme_base'),
-            'email'           => __('Email', 'theme_base'),
-            'phone'           => __('Téléphone', 'theme_base'),
-            'address'         => __('Adresse', 'theme_base'),
-            'event_type'      => __('Type d\'événement', 'theme_base'),
-            'lumiboo_count'   => __('Nombre de Lumiboo souhaités', 'theme_base'),
-            'days_count'      => __('Nombre de jours d’utilisation', 'theme_base'),
-            'date_from'       => __('Du', 'theme_base'),
-            'date_to'         => __('Au', 'theme_base'),
-            'install_address' => __('Adresse d\'installation', 'theme_base'),
-            'message'         => __('Besoin de nous communiquer des infos ?', 'theme_base'),
-            'submit'          => __('Envoyer', 'theme_base'),
+            'block_request'         => __('Votre demande', 'theme_base'),
+            'block_contact'         => __('Vos coordonnées', 'theme_base'),
+            'first_name'            => __('Prénom', 'theme_base'),
+            'last_name'             => __('Nom', 'theme_base'),
+            'company'               => __('Entreprise', 'theme_base'),
+            'email'                 => __('Email', 'theme_base'),
+            'phone'                 => __('Téléphone', 'theme_base'),
+            'address'               => __('Adresse', 'theme_base'),
+            'event_type'            => __('Type d\'événement', 'theme_base'),
+            'lumiboo_premium_count' => __('Nombre de Lumiboo Premium souhaités', 'theme_base'),
+            'premium_formula'       => __('Formule Premium souhaitée', 'theme_base'),
+            'lumiboo_nova_count'    => __('Nombre de Lumiboo Nova souhaités', 'theme_base'),
+            'lumiboo_studio_count'  => __('Nombre de Lumiboo Studio souhaités', 'theme_base'),
+            'days_count'            => __('Nombre de jours d’utilisation', 'theme_base'),
+            'date_from'             => __('Du', 'theme_base'),
+            'date_to'               => __('Au', 'theme_base'),
+            'delivery_address'      => __('Adresse de livraison', 'theme_base'),
+            'message'               => __('Besoin de nous communiquer d\'autres informations ?', 'theme_base'),
+            'submit'                => __('Envoyer', 'theme_base'),
         ];
 
         $raw_labels = $get_opt('sr_labels');
@@ -413,31 +418,41 @@ class Form
         ];
     }
 
+    private static function parseOptionalCount(string $key): int
+    {
+        $raw = trim(self::postString($key));
+        if ($raw === '') {
+            return 0;
+        }
+
+        return preg_match('/^\d+$/', $raw) ? (int) $raw : -1;
+    }
+
     private static function sanitizeSpecialRequestInputs(): array
     {
         $phone_raw = self::postString('sr_phone');
         $phone = preg_replace('/[^0-9+]/', '', $phone_raw) ?? '';
 
-        $lumiboo_raw = trim(self::postString('sr_lumiboo_count'));
-        $lumiboo_count = preg_match('/^\d+$/', $lumiboo_raw) ? (int) $lumiboo_raw : 0;
-
         $days_raw = trim(self::postString('sr_days_count'));
         $days_count = preg_match('/^\d+$/', $days_raw) ? (int) $days_raw : 0;
 
         return [
-            'first_name'      => trim(sanitize_text_field(self::postString('sr_first_name'))),
-            'last_name'       => trim(sanitize_text_field(self::postString('sr_last_name'))),
-            'company'         => trim(sanitize_text_field(self::postString('sr_company'))),
-            'email'           => trim(sanitize_email(self::postString('sr_email'))),
-            'phone'           => sanitize_text_field($phone),
-            'address'         => trim(sanitize_text_field(self::postString('sr_address'))),
-            'event_type'      => trim(sanitize_text_field(self::postString('sr_event_type'))),
-            'lumiboo_count'   => $lumiboo_count,
-            'days_count'      => $days_count,
-            'date_from'       => trim(sanitize_text_field(self::postString('sr_date_from'))),
-            'date_to'         => trim(sanitize_text_field(self::postString('sr_date_to'))),
-            'install_address' => trim(sanitize_text_field(self::postString('sr_install_address'))),
-            'message'         => trim(sanitize_textarea_field(self::postString('sr_message'))),
+            'first_name'            => trim(sanitize_text_field(self::postString('sr_first_name'))),
+            'last_name'             => trim(sanitize_text_field(self::postString('sr_last_name'))),
+            'company'               => trim(sanitize_text_field(self::postString('sr_company'))),
+            'email'                 => trim(sanitize_email(self::postString('sr_email'))),
+            'phone'                 => sanitize_text_field($phone),
+            'address'               => trim(sanitize_text_field(self::postString('sr_address'))),
+            'event_type'            => trim(sanitize_text_field(self::postString('sr_event_type'))),
+            'lumiboo_premium_count' => self::parseOptionalCount('sr_lumiboo_premium_count'),
+            'premium_formula'       => strtolower(trim(sanitize_text_field(self::postString('sr_premium_formula')))),
+            'lumiboo_nova_count'    => self::parseOptionalCount('sr_lumiboo_nova_count'),
+            'lumiboo_studio_count'  => self::parseOptionalCount('sr_lumiboo_studio_count'),
+            'days_count'            => $days_count,
+            'date_from'             => trim(sanitize_text_field(self::postString('sr_date_from'))),
+            'date_to'               => trim(sanitize_text_field(self::postString('sr_date_to'))),
+            'delivery_address'      => trim(sanitize_text_field(self::postString('sr_delivery_address'))),
+            'message'               => trim(sanitize_textarea_field(self::postString('sr_message'))),
         ];
     }
 
@@ -517,13 +532,25 @@ class Form
             $errors[] = 'address';
         }
 
-        if ($data['event_type'] === '' || mb_strlen($data['event_type']) > 150) {
+        if ($data['event_type'] !== '' && mb_strlen($data['event_type']) > 150) {
             $errors[] = 'event_type';
         }
 
         $max_lumiboo = self::getMaxLumibooCount();
-        if ($data['lumiboo_count'] < 1 || $data['lumiboo_count'] > $max_lumiboo) {
-            $errors[] = 'lumiboo_count';
+        if ($data['lumiboo_premium_count'] < 0 || $data['lumiboo_premium_count'] > $max_lumiboo) {
+            $errors[] = 'lumiboo_premium_count';
+        }
+
+        if ($data['premium_formula'] !== '' && ! in_array($data['premium_formula'], ['lite', 'pro', 'ultra'], true)) {
+            $errors[] = 'premium_formula';
+        }
+
+        if ($data['lumiboo_nova_count'] < 0 || $data['lumiboo_nova_count'] > $max_lumiboo) {
+            $errors[] = 'lumiboo_nova_count';
+        }
+
+        if ($data['lumiboo_studio_count'] < 0 || $data['lumiboo_studio_count'] > $max_lumiboo) {
+            $errors[] = 'lumiboo_studio_count';
         }
 
         if ($data['days_count'] < 1 || $data['days_count'] > 365) {
@@ -544,11 +571,11 @@ class Form
             $errors[] = 'date_range';
         }
 
-        if ($data['install_address'] === '' || mb_strlen($data['install_address']) > 255) {
-            $errors[] = 'install_address';
+        if ($data['delivery_address'] === '' || mb_strlen($data['delivery_address']) > 255) {
+            $errors[] = 'delivery_address';
         }
 
-        if ($data['message'] === '' || mb_strlen($data['message']) > 5000) {
+        if ($data['message'] !== '' && mb_strlen($data['message']) > 5000) {
             $errors[] = 'message';
         }
 
@@ -664,7 +691,33 @@ class Form
         $formatted_from = $dt_from ? $dt_from->format('d.m.Y') : $data['date_from'];
         $formatted_to = $dt_to ? $dt_to->format('d.m.Y') : $data['date_to'];
 
-        $rows = '';
+        $formula_labels = [
+            'lite'  => 'Lite',
+            'pro'   => 'Pro',
+            'ultra' => 'Ultra',
+        ];
+        $formula_label = $formula_labels[$data['premium_formula']] ?? '';
+
+        $rows = '<tr><td colspan="2"><h3>Votre demande</h3></td></tr>';
+        if ($data['event_type'] !== '') {
+            $rows .= self::emailRow('Type d\'événement', esc_html($data['event_type']));
+        }
+        $rows .= self::emailRow('Nombre de Lumiboo Premium souhaités', esc_html((string) $data['lumiboo_premium_count']));
+        if ($formula_label !== '') {
+            $rows .= self::emailRow('Formule Premium souhaitée', esc_html($formula_label));
+        }
+        $rows .= self::emailRow('Nombre de Lumiboo Nova souhaités', esc_html((string) $data['lumiboo_nova_count']));
+        $rows .= self::emailRow('Nombre de Lumiboo Studio souhaités', esc_html((string) $data['lumiboo_studio_count']));
+        $rows .= self::emailRow('Nombre de jours d’utilisation', esc_html((string) $data['days_count']));
+        $rows .= self::emailRow('Du', esc_html($formatted_from));
+        $rows .= self::emailRow('Au', esc_html($formatted_to));
+        $rows .= self::emailRow('Adresse de livraison', esc_html($data['delivery_address']));
+        if ($data['message'] !== '') {
+            $rows .= '<tr><td colspan="2"><strong>Infos complémentaires :</strong></td></tr>';
+            $rows .= '<tr><td colspan="2">' . nl2br(esc_html($data['message'])) . '</td></tr>';
+        }
+
+        $rows .= '<tr><td colspan="2"><h3>Vos coordonnées</h3></td></tr>';
         $rows .= self::emailRow('Prénom', esc_html($data['first_name']));
         $rows .= self::emailRow('Nom', esc_html($data['last_name']));
         if ($data['company'] !== '') {
@@ -673,18 +726,10 @@ class Form
         $rows .= self::emailRow('Email', sprintf('<a href="mailto:%1$s">%1$s</a>', esc_attr($data['email'])));
         $rows .= self::emailRow('Téléphone', sprintf('<a href="tel:%1$s">%1$s</a>', esc_attr($data['phone'])));
         $rows .= self::emailRow('Adresse', esc_html($data['address']));
-        $rows .= self::emailRow('Type d\'événement', esc_html($data['event_type']));
-        $rows .= self::emailRow('Nombre de Lumiboo souhaités', esc_html((string) $data['lumiboo_count']));
-        $rows .= self::emailRow('Nombre de jours d’utilisation', esc_html((string) $data['days_count']));
-        $rows .= self::emailRow('Du', esc_html($formatted_from));
-        $rows .= self::emailRow('Au', esc_html($formatted_to));
-        $rows .= self::emailRow('Adresse d\'installation', esc_html($data['install_address']));
 
         $message_body = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>'
             . '<table cellspacing="0" cellpadding="8" border="0">'
             . $rows
-            . '<tr><td colspan="2"><strong>Infos complémentaires :</strong></td></tr>'
-            . '<tr><td colspan="2">' . nl2br(esc_html($data['message'])) . '</td></tr>'
             . '</table>'
             . '</body></html>';
 
