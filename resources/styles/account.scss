@@ -206,7 +206,7 @@
 
   @media (width >= $breakpoint-md) {
     grid-template-columns: 1fr 1fr;
-    align-items: start;
+    align-items: center;
   }
 }
 
@@ -222,17 +222,23 @@
   height: auto;
 }
 
+.perso-preview {
+  max-inline-size: 300px;
+  margin-inline: auto;
+}
+
 .perso-upload-current {
   max-inline-size: 50px;
 }
 
 .account-templates {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  justify-content: center;
   gap: $spacer-md;
   @media (width >= $breakpoint-md) {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: $spacer-md;
   }
 }
