@@ -87,17 +87,15 @@ $render_file_field = static function (string $field, array $config) use ($dossie
                 </div>
             <?php endif; ?>
 
-            <?php if (! $locked) : ?>
-                <label class="perso-upload-label" for="<?= esc_attr($input); ?>">
-                    <span class="button-container">
-                        <span class="button-background-secondary">
-                            <span class="btn"><?= esc_html($upload); ?></span>
-                        </span>
+            <label class="perso-upload-label" for="<?= esc_attr($input); ?>">
+                <span class="button-container">
+                    <span class="button-background-secondary">
+                        <span class="btn"><?= esc_html($upload); ?></span>
                     </span>
-                    <input id="<?= esc_attr($input); ?>" class="perso-upload-input" type="file" name="<?= esc_attr($field); ?>" accept="image/png" data-account-file>
-                    <span class="perso-upload-name" data-account-file-name></span>
-                </label>
-            <?php endif; ?>
+                </span>
+                <input id="<?= esc_attr($input); ?>" class="perso-upload-input" type="file" name="<?= esc_attr($field); ?>" accept="image/png" data-account-file>
+                <span class="perso-upload-name" data-account-file-name></span>
+            </label>
         </div>
 
         <label class="perso-without">
@@ -215,17 +213,15 @@ $text_mode    = (string) ($dossier['text_mode'] ?? Progress::MODE_NOT_ANSWERED);
                                         </div>
                                     <?php endif; ?>
 
-                                    <?php if (! $locked) : ?>
-                                        <label class="perso-upload-label" for="<?= esc_attr($logo_input); ?>">
-                                            <span class="button-container">
-                                                <span class="button-background-secondary">
-                                                    <span class="btn"><?= esc_html($upload); ?></span>
-                                                </span>
+                                    <label class="perso-upload-label" for="<?= esc_attr($logo_input); ?>">
+                                        <span class="button-container">
+                                            <span class="button-background-secondary">
+                                                <span class="btn"><?= esc_html($upload); ?></span>
                                             </span>
-                                            <input id="<?= esc_attr($logo_input); ?>" class="perso-upload-input" type="file" name="logo" accept="image/png" data-account-file>
-                                            <span class="perso-upload-name" data-account-file-name></span>
-                                        </label>
-                                    <?php endif; ?>
+                                        </span>
+                                        <input id="<?= esc_attr($logo_input); ?>" class="perso-upload-input" type="file" name="logo" accept="image/png" data-account-file>
+                                        <span class="perso-upload-name" data-account-file-name></span>
+                                    </label>
                                 </div>
 
                                 <label class="perso-without">

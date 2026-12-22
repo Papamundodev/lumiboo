@@ -23,8 +23,8 @@ $chevron = Base::inline_svg_from_attachment($down_chevron) ?: Base::inline_svg('
                 </div>
             <?php endif; ?>
             <div class="product-accordion">
-                <?php foreach ($section['items'] as $index => $item) : ?>
-                    <details class="product-accordion-item dropdown-details reveal-item" name="product-accordion" <?= $index === 0 ? 'open' : ''; ?>>
+                <?php foreach ($section['items'] as $item) : ?>
+                    <details class="product-accordion-item dropdown-details reveal-item" name="product-accordion">
                         <summary>
                             <span class="product-accordion-title dropdown-title"><?= esc_html($item['title']); ?></span>
                             <div class="plusminus-button"></div>

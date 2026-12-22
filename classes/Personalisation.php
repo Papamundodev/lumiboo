@@ -168,11 +168,19 @@ class Personalisation
             return '';
         }
 
-        return (string) wc_get_endpoint_url(
+        $url = (string) wc_get_endpoint_url(
             'view-order',
             $order_id,
             wc_get_page_permalink('myaccount')
         );
+
+        $booking_id = (string) ($dossier['id'] ?? '');
+
+        if ($booking_id !== '' && ctype_digit($booking_id)) {
+            $url = (string) add_query_arg('booking', $booking_id, $url);
+        }
+
+        return $url;
     }
 
     public static function deadlineNote(array $dossier): string
@@ -211,6 +219,21 @@ class Personalisation
 
         if ($bookings === []) {
             return;
+        }
+
+        $requested = isset($_GET['booking'])
+            ? sanitize_text_field(wp_unslash((string) $_GET['booking']))
+            : '';
+
+        if ($requested !== '' && ctype_digit($requested)) {
+            $filtered = array_values(array_filter(
+                $bookings,
+                static fn(array $dossier): bool => (string) ($dossier['id'] ?? '') === $requested
+            ));
+
+            if ($filtered !== []) {
+                $bookings = $filtered;
+            }
         }
 
         get_template_part('partials/account/personalisation', null, [

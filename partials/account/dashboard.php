@@ -44,28 +44,6 @@ $sort_by_start = static function (array $bookings, bool $descending) use ($start
     return $bookings;
 };
 
-$group_by_order = static function (array $bookings): array {
-    $groups = [];
-
-    foreach ($bookings as $dossier) {
-        $order_id = (string) ($dossier['order_id'] ?? '');
-
-        if (! isset($groups[$order_id])) {
-            $number = (string) ($dossier['reference'] ?? '');
-
-            $groups[$order_id] = [
-                'number'   => $number !== '' ? $number : $order_id,
-                'invoice'  => Account::invoiceLink($dossier['order'] ?? null),
-                'bookings' => [],
-            ];
-        }
-
-        $groups[$order_id]['bookings'][] = $dossier;
-    }
-
-    return array_values($groups);
-};
-
 $current = [];
 $past    = [];
 
@@ -79,8 +57,8 @@ foreach (Dossier::bookingsForCurrentUser() as $dossier) {
 }
 
 $buckets = [
-    'current' => $group_by_order($sort_by_start($current, false)),
-    'past'    => $group_by_order($sort_by_start($past, true)),
+    'current' => $sort_by_start($current, false),
+    'past'    => $sort_by_start($past, true),
 ];
 
 $has_any = $buckets['current'] !== [] || $buckets['past'] !== [];
@@ -123,19 +101,23 @@ $lists = [
                     <?php endif; ?>
 
                     <div class="account-orders-container">
-                        <?php foreach ($buckets[$context] as $group) : ?>
-                            <div class="account-order<?php echo count($group['bookings']) > 1 ? ' account-order-multiple' : ''; ?>">
+                        <?php foreach ($buckets[$context] as $dossier) : ?>
+                            <?php
+                            $order_id = (string) ($dossier['order_id'] ?? '');
+                            $number   = (string) ($dossier['reference'] ?? '');
+                            $number   = $number !== '' ? $number : $order_id;
+                            $invoice  = Account::invoiceLink($dossier['order'] ?? null);
+                            ?>
+                            <div class="account-order">
                                 <ul class="account-cards">
                                     <div class="account-order-header">
-                                        <h4 class="account-order-title"><?php echo esc_html($order_title($group['number'])); ?></h4>
-                                        <?php if ($group['invoice'] !== []) : ?>
-                                            <a class="account-order-invoice" href="<?php echo esc_url($group['invoice']['url']); ?>" <?php echo ! empty($group['invoice']['target']) ? 'target="' . esc_attr($group['invoice']['target']) . '" rel="noopener"' : ''; ?>><?php echo esc_html(Account::text('cta_invoice', 'Télécharger la facture')); ?></a>
+                                        <h4 class="account-order-title"><?php echo esc_html($order_title($number)); ?></h4>
+                                        <?php if ($invoice !== []) : ?>
+                                            <a class="account-order-invoice" href="<?php echo esc_url($invoice['url']); ?>" <?php echo ! empty($invoice['target']) ? 'target="' . esc_attr($invoice['target']) . '" rel="noopener"' : ''; ?>><?php echo esc_html(Account::text('cta_invoice', 'Télécharger la facture')); ?></a>
                                         <?php endif; ?>
                                     </div>
                                     <div class="account-order-container">
-                                        <?php foreach ($group['bookings'] as $dossier) : ?>
-                                            <?php get_template_part('partials/account/card', null, ['dossier' => $dossier, 'context' => $context]); ?>
-                                        <?php endforeach; ?>
+                                        <?php get_template_part('partials/account/card', null, ['dossier' => $dossier, 'context' => $context]); ?>
                                     </div>
                                 </ul>
                             </div>

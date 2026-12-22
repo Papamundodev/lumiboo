@@ -86,18 +86,6 @@
   height: 100%;
 }
 
-.account-order-multiple {
-  grid-column: 1 / 4;
-  .account-order-container {
-    gap: $spacer-md;
-    @media (width >= $breakpoint-xl) {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(300px, 1fr));
-      gap: $spacer-md;
-    }
-  }
-}
-
 .account-progress-steps {
   display: flex;
   flex-direction: column;

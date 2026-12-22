@@ -76,6 +76,7 @@ $theme_wc->registerProductColors();
 // Commenter une ligne pour réafficher l'entrée.
 $theme_wc->hideAccountMenuBookings();
 $theme_wc->hideOrderRelatedBookings();
+$theme_wc->showOrderItemBookingStartDate();
 $theme_wc->hideAccountMenuPaymentMethods();
 $theme_wc->hideAccountMenuDownloads();
 $theme_wc->orderAccountMenu(['dashboard', 'orders', 'edit-account', 'edit-address']);

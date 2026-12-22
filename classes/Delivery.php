@@ -339,7 +339,13 @@ class Delivery
             ));
         }
 
-        wp_safe_redirect(add_query_arg('lumiboo_shipping', 'saved', $order->get_view_order_url()) . '#lumiboo-shipping');
+        $target  = $order->get_view_order_url();
+        $booking = isset($_GET['booking']) ? sanitize_text_field(wp_unslash((string) $_GET['booking'])) : '';
+        if ($booking !== '' && ctype_digit($booking)) {
+            $target = add_query_arg('booking', $booking, $target);
+        }
+
+        wp_safe_redirect(add_query_arg('lumiboo_shipping', 'saved', $target) . '#lumiboo-shipping');
         exit;
     }
 

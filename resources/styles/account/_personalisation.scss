@@ -281,7 +281,18 @@
     text-underline-offset: 3px;
   }
 
-  &.is-locked .account-unit {
-    opacity: 0.6;
+  &.is-locked {
+    .account-unit {
+      opacity: 0.6;
+    }
+
+    .perso-upload-label {
+      cursor: not-allowed;
+
+      .button-background-secondary,
+      .btn {
+        pointer-events: none;
+      }
+    }
   }
 }

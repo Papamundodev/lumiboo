@@ -163,6 +163,40 @@ class Woocommerce
         });
     }
 
+    public function showOrderItemBookingStartDate(): void
+    {
+        add_filter('woocommerce_order_item_get_formatted_meta_data', static function (array $formatted_meta, \WC_Order_Item $item): array {
+            if (! function_exists('yith_wcbk') || ! function_exists('yith_wcbk_date')) {
+                return $formatted_meta;
+            }
+
+            $from = 0;
+            if (isset(yith_wcbk()->orders) && method_exists(yith_wcbk()->orders, 'get_order_item_booking_id')) {
+                $booking_id = (int) yith_wcbk()->orders->get_order_item_booking_id($item);
+                $booking    = $booking_id > 0 && function_exists('yith_get_booking') ? yith_get_booking($booking_id) : null;
+                if ($booking) {
+                    $from = (int) $booking->get_from();
+                }
+            }
+
+            if ($from <= 0) {
+                $data = $item->get_meta('yith_booking_data');
+                $from = is_array($data) ? (int) ($data['from'] ?? 0) : 0;
+            }
+
+            if ($from > 0) {
+                $formatted_meta[] = (object) [
+                    'key'           => '',
+                    'value'         => '',
+                    'display_key'   => __('Date de l’événement', 'theme_base'),
+                    'display_value' => yith_wcbk_date($from),
+                ];
+            }
+
+            return $formatted_meta;
+        }, 20, 2);
+    }
+
     public function hideAccountMenuOrders(): void
     {
         $this->hideAccountMenuItem('orders');

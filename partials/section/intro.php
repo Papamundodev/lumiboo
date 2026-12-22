@@ -18,6 +18,11 @@ $excerpt = $args['excerpt'] ?? '';
                 <?php if (!empty($meta)) : ?>
                     <p class="section-intro-meta"><?= $meta; ?></p>
                 <?php endif; ?>
+                <?php if (!empty($section_intro['description'])) : ?>
+                    <div class="content-wysiwyg">
+                        <?= wpautop($section_intro['description']); ?>
+                    </div>
+                <?php endif; ?>
                 <?php if (!empty($excerpt)) : ?>
                     <div class="content-wysiwyg">
                         <?= wpautop($excerpt); ?>
