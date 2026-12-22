@@ -125,12 +125,14 @@ $down_chevron = get_field('down_chevron', 'option') ?? null;
 
     <input type="hidden" name="cf_redirect" value="<?= esc_url($redirect_url); ?>">
 
-    <?php if (function_exists('cfturnstile_field_show')) : ?>
-        <?php cfturnstile_field_show('', '', 'contact', '-contact-' . wp_rand()); ?>
-    <?php endif; ?>
+    <div class="form-actions">
+        <?php if (function_exists('cfturnstile_field_show')) : ?>
+            <?php cfturnstile_field_show('', '', 'contact', '-contact-' . wp_rand()); ?>
+        <?php endif; ?>
 
-    <div class="button-background-primary form-submit">
-        <input type="submit" name="cf_submit" value="<?= esc_attr__('Envoyer', 'theme_base'); ?>" class="btn">
-        <span class="hover-bg"></span>
+        <div class="button-background-primary form-submit">
+            <input type="submit" name="cf_submit" value="<?= esc_attr__('Envoyer', 'theme_base'); ?>" class="btn">
+            <span class="hover-bg"></span>
+        </div>
     </div>
 </form>

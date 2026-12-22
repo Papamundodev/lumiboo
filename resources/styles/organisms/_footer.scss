@@ -320,10 +320,15 @@ section.section-product-gallery {
     .footer-content {
       display: flex;
       flex-direction: column;
-      gap: $spacer-xl;
+      gap: 0;
+      @media (width >= $breakpoint-md) {
+        gap: $spacer-xl;
+      }
       .content-wysiwyg {
-        max-width: 30ch;
         margin-block-end: $spacer-xl;
+        @media (width >= $breakpoint-md) {
+          max-width: 30ch;
+        }
         p {
           @include text-sm;
         }
@@ -486,6 +491,7 @@ section.section-product-gallery {
         display: flex;
         flex-wrap: wrap;
         gap: $spacer-xxl;
+        justify-content: center;
         @media (width >= $breakpoint-md) {
           flex-direction: row;
           justify-content: center;

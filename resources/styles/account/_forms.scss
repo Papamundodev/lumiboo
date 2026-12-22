@@ -391,6 +391,48 @@
     td.booking-actions::before {
       display: none;
     }
+
+    @media (width <= $breakpoint-md) {
+      &.shop_table_responsive {
+        display: block;
+        border: 0;
+        border-radius: 0;
+        background-color: transparent;
+        overflow: visible;
+
+        tbody {
+          display: flex;
+          flex-direction: column;
+          gap: $spacer-md;
+
+          tr {
+            background-color: $white-color;
+            border: $border-width solid $tertiary-shade-color;
+            border-radius: $border-radius-rounded;
+            overflow: hidden;
+
+            > :first-child {
+              border-top: 0;
+            }
+          }
+
+          th.woocommerce-orders-table__cell-order-number {
+            display: block;
+            text-align: right;
+
+            &::before {
+              content: attr(data-title) ": ";
+              font-weight: 700;
+              float: left;
+            }
+          }
+
+          tr:nth-child(2n) td {
+            background-color: transparent;
+          }
+        }
+      }
+    }
   }
 
   .woocommerce-order-details,

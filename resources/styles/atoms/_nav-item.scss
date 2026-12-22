@@ -42,11 +42,30 @@ header {
   .nav-item {
     width: 100%;
   }
+  .dropdown-details {
+    border: none;
+    &:first-of-type {
+      border: none;
+    }
+    summary {
+      margin-block-end: $spacer-xl;
+      background-color: $secondary-color;
+      text-transform: uppercase;
+      @include text-md;
+      font-weight: $font-weight-regular;
+      color: $primary-color;
+      box-shadow: $box-shadow-secondary;
+      margin-inline: auto;
+      max-width: 500px;
+    }
+    &[open] .dropdown-title {
+      padding-block-end: $spacer-xl;
+    }
+  }
   .sub-nav-item {
     background-color: $secondary-color;
     width: 100%;
     text-transform: uppercase;
-    border-radius: $border-radius-pill;
     margin-block-end: $spacer-xl;
     box-shadow: $box-shadow-secondary;
     display: flex;
@@ -59,7 +78,7 @@ header {
       box-shadow: $box-shadow-active;
     }
     .nav-link {
-      padding-block: $spacer-md;
+      padding-block: $spacer-xl;
       color: $primary-color;
       width: 100%;
       text-align: center;

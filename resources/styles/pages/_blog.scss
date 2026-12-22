@@ -56,6 +56,12 @@ $post-img-height-md: 300px;
   .section-intro-image {
     border-radius: $border-radius-square;
   }
+  @media (width <= $breakpoint-xl) {
+    .section-intro-container {
+      flex-direction: column-reverse;
+      padding-block-end: $spacer-xl;
+    }
+  }
 
   @media (width >= $breakpoint-xl) {
     .section-intro-container {

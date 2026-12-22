@@ -146,15 +146,17 @@
 
 .section-products-table {
   padding-block: $spacer-xxl 0;
-
+  overflow: hidden;
   .section-products-table-image {
-    max-width: 1000px;
-    margin-inline: auto;
+    overflow-x: auto;
+    width: 100%;
 
-    img {
-      width: 100%;
-      height: auto;
-      border-radius: $border-radius-rounded;
+    @media (width <= $breakpoint-lg) {
+      img {
+        max-width: none;
+        width: auto;
+        height: 400px;
+      }
     }
   }
 }

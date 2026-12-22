@@ -54,8 +54,6 @@
     @media (width >= $breakpoint-xl) {
       padding-inline-start: $spacer-xxl;
     }
-    @media (width >= $breakpoint-xxl) {
-    }
   }
 
   .section-img {
@@ -63,6 +61,7 @@
     display: flex;
     align-items: flex-end;
     justify-content: end;
+    padding-block-start: $spacer-xl;
     @media (width >= $breakpoint-sm) {
       padding-block-start: $spacer-xxl;
     }
@@ -82,7 +81,7 @@
       max-width: 450px;
       max-height: 300px;
       margin-inline: auto;
-      @media (width >= $breakpoint-xl) {
+      @media (width >= $breakpoint-md) {
         max-height: 100%;
         max-width: 450px;
       }
@@ -95,10 +94,23 @@
       border-bottom-right-radius: 0;
       & > img {
         width: 100%;
-        aspect-ratio: 1/1.5;
+        aspect-ratio: 1/1;
         object-fit: cover;
-        object-position: bottom;
+        object-position: center;
+        @media (width >= $breakpoint-md) {
+          aspect-ratio: 1/1.5;
+        }
       }
+    }
+  }
+  .form-actions {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: $spacer-xl;
+    justify-content: start;
+    .form-submit {
+      max-height: fit-content;
+      align-self: center;
     }
   }
 }

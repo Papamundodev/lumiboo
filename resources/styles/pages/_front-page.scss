@@ -6,6 +6,10 @@
 @use "../utilities/container" as *;
 @use "../mixins" as *;
 
+#section-recent-posts-slider:has(+ .section-faq) {
+  margin-block-end: 0;
+}
+
 .section-intro {
   @media (width >= $breakpoint-md) {
     margin-block: 0;
