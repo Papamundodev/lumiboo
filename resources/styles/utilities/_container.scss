@@ -29,12 +29,12 @@ $breakpoints: (
     @media (width >=$value) and (width < $breakpoint-sm) {
       width: 100%;
     }
-    @media (width >=$value) and (width < $breakpoint-xl) {
-      width: calc($value - 4rem);
+    @media (width >=$value) and (width < $breakpoint-xxl) {
+      width: calc($value - 2vw);
     }
-    @media (width >=$value) and (width >=$breakpoint-xl) {
-      width: calc($value - 8rem);
-      max-width: $breakpoint-big;
+
+    @media (width >=$value) and (width >=$breakpoint-xxl) {
+      max-width: 1250px;
     }
   }
 }

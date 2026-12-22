@@ -2,6 +2,7 @@
 @use "../design-tokens/tokens" as *;
 @use "../design-tokens/fonts" as *;
 @use "../utilities/spacer" as *;
+@use "../utilities/_container" as *;
 @use "../mixins" as *;
 
 header {
@@ -12,8 +13,10 @@ header {
     color: $default-color;
     @include text-sm-md;
     font-weight: $font-weight-regular;
-    &:hover:not(.nav-dropdown .dropdown-title) {
-      color: $primary-color;
+    @media (width >= $breakpoint-sm) {
+      &:hover:not(.nav-dropdown .dropdown-title) {
+        color: $primary-color;
+      }
     }
     &:focus-visible {
       outline: 2px solid $focus-within-color;
@@ -63,11 +66,11 @@ header {
     }
   }
   .sub-nav-item {
-    background-color: $secondary-color;
+    background-color: $primary-color;
     width: 100%;
     text-transform: uppercase;
     margin-block-end: $spacer-xl;
-    box-shadow: $box-shadow-secondary;
+    box-shadow: $box-shadow-primary;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -77,9 +80,14 @@ header {
       translate: 0 1px;
       box-shadow: $box-shadow-active;
     }
+    &:hover {
+      .nav-link {
+        color: $white-color;
+      }
+    }
     .nav-link {
       padding-block: $spacer-xl;
-      color: $primary-color;
+      color: $white-color;
       width: 100%;
       text-align: center;
       @include text-md;

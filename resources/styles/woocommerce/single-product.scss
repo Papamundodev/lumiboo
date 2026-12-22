@@ -319,6 +319,7 @@
         object-position: bottom;
         @media (width <= $breakpoint-md) {
           aspect-ratio: 1 / 1;
+          object-position: top;
         }
       }
     }

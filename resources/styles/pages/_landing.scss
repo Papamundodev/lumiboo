@@ -5,6 +5,21 @@
 @use "../utilities/container" as *;
 @use "../mixins" as *;
 
+.page-template-landing-page {
+  .section-faq {
+    @media (width <= $breakpoint-md) {
+      margin-block-start: $spacer-xl;
+    }
+  }
+  .section-title-description {
+    @media (width <= $breakpoint-md) {
+      .section-title {
+        margin-block-end: $spacer-xl;
+      }
+    }
+  }
+}
+
 #main-landing-page {
   .section-intro {
     margin-block-end: $spacer-xxl;

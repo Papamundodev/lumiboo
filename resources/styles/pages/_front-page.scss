@@ -186,6 +186,7 @@
       flex-direction: row;
       align-items: end;
       gap: $spacer-xl;
+      align-self: center;
       .image-right {
         overflow: hidden;
         border-radius: 85px;
