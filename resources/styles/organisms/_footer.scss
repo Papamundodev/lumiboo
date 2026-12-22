@@ -326,9 +326,10 @@ section.section-product-gallery {
       }
       .content-wysiwyg {
         margin-block-end: $spacer-xl;
+        margin-block-start: $spacer-xl;
         @media (width >= $breakpoint-md) {
           max-width: 30ch;
-          margin-block-start: $spacer-xl;
+          margin-block-start: 0;
         }
         p {
           @include text-sm;
