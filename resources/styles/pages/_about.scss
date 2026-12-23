@@ -95,6 +95,14 @@
         color: $primary-color;
       }
     }
+    &:nth-child(3) {
+      .svg-container {
+        path {
+          stroke: $white-color;
+          fill: $primary-color;
+        }
+      }
+    }
   }
 }
 
