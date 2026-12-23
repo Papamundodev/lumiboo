@@ -12,10 +12,8 @@
     }
   }
   .section-title-description {
-    @media (width <= $breakpoint-md) {
-      .section-title {
-        margin-block-end: $spacer-xl;
-      }
+    .section-title {
+      margin-block-end: $spacer-xl;
     }
   }
 }
