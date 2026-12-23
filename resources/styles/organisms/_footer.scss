@@ -196,9 +196,6 @@ section.section-product-gallery {
         object-position: bottom;
       }
     }
-    &.section-product-gallery .img-container-wrapper img {
-      object-position: center;
-    }
     @media (width >= $breakpoint-xl) {
       max-width: 100%;
       flex-direction: row;
@@ -289,6 +286,10 @@ section.section-product-gallery {
       }
     }
   }
+}
+
+section.section-product-gallery .product-gallery .img-container-wrapper img {
+  object-position: center;
 }
 
 .section-footer {

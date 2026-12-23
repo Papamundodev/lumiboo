@@ -95,12 +95,12 @@
         color: $primary-color;
       }
     }
+
     &:nth-child(3) {
-      .svg-container {
-        path {
-          stroke: $white-color;
-          fill: $primary-color;
-        }
+      .img-container .icon > svg path {
+        fill: $contrast-color;
+        fill-rule: evenodd;
+        stroke: none;
       }
     }
   }
