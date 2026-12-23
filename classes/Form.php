@@ -643,8 +643,8 @@ class Form
 
         $rows = '';
         $rows .= self::emailRow('Nom', esc_html($data['name']));
-        $rows .= self::emailRow('Email', sprintf('<a href="mailto:%1$s">%1$s</a>', esc_attr($data['email'])));
-        $rows .= self::emailRow('Téléphone', sprintf('<a href="tel:%1$s">%1$s</a>', esc_attr($data['phone'])));
+        $rows .= self::emailRow('Email', self::emailLink('mailto:' . $data['email'], $data['email']));
+        $rows .= self::emailRow('Téléphone', self::emailLink('tel:' . $data['phone'], $data['phone']));
         if ($event_label !== '') {
             $rows .= self::emailRow('Type d\'événement', esc_html($event_label));
         }
@@ -652,13 +652,16 @@ class Form
             $rows .= self::emailRow('Type de client', esc_html($client_label));
         }
 
-        $message_body = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>'
-            . '<table cellspacing="0" cellpadding="8" border="0">'
-            . $rows
-            . '<tr><td colspan="2"><strong>Message :</strong></td></tr>'
-            . '<tr><td colspan="2">' . nl2br(esc_html($data['message'])) . '</td></tr>'
-            . '</table>'
-            . '</body></html>';
+        $content = self::emailSection('Coordonnées', $rows)
+            . self::emailMessageBox('Message', $data['message']);
+
+        $message_body = self::wrapEmailLayout(
+            'Nouveau message',
+            sprintf('Envoyé par %s', $data['name']),
+            $content,
+            $data['email'],
+            $data['name']
+        );
 
         return wp_mail($to, $subject, $message_body, $headers);
     }
@@ -692,47 +695,145 @@ class Form
         ];
         $formula_label = $formula_labels[$data['premium_formula']] ?? '';
 
-        $rows = '<tr><td colspan="2"><h3>Votre demande</h3></td></tr>';
+        $request_rows = '';
         if ($data['event_type'] !== '') {
-            $rows .= self::emailRow('Type d\'événement', esc_html($data['event_type']));
+            $request_rows .= self::emailRow('Type d\'événement', esc_html($data['event_type']));
         }
-        $rows .= self::emailRow('Nombre de Lumiboo Premium souhaités', esc_html((string) $data['lumiboo_premium_count']));
+        $request_rows .= self::emailRow('Lumiboo Premium', self::emailBadge((string) $data['lumiboo_premium_count']));
         if ($formula_label !== '') {
-            $rows .= self::emailRow('Formule Premium souhaitée', esc_html($formula_label));
+            $request_rows .= self::emailRow('Formule Premium', self::emailBadge($formula_label, true));
         }
-        $rows .= self::emailRow('Nombre de Lumiboo Nova souhaités', esc_html((string) $data['lumiboo_nova_count']));
-        $rows .= self::emailRow('Nombre de Lumiboo Studio souhaités', esc_html((string) $data['lumiboo_studio_count']));
-        $rows .= self::emailRow('Nombre de jours d’utilisation', esc_html((string) $data['days_count']));
-        $rows .= self::emailRow('Du', esc_html($formatted_from));
-        $rows .= self::emailRow('Au', esc_html($formatted_to));
-        $rows .= self::emailRow('Adresse de livraison', esc_html($data['delivery_address']));
-        if ($data['message'] !== '') {
-            $rows .= '<tr><td colspan="2"><strong>Infos complémentaires :</strong></td></tr>';
-            $rows .= '<tr><td colspan="2">' . nl2br(esc_html($data['message'])) . '</td></tr>';
-        }
+        $request_rows .= self::emailRow('Lumiboo Nova', self::emailBadge((string) $data['lumiboo_nova_count']));
+        $request_rows .= self::emailRow('Lumiboo Studio', self::emailBadge((string) $data['lumiboo_studio_count']));
+        $request_rows .= self::emailRow('Nombre de jours d’utilisation', esc_html((string) $data['days_count']));
+        $request_rows .= self::emailRow('Période', esc_html(sprintf('Du %s au %s', $formatted_from, $formatted_to)));
+        $request_rows .= self::emailRow('Adresse de livraison', esc_html($data['delivery_address']));
 
-        $rows .= '<tr><td colspan="2"><h3>Vos coordonnées</h3></td></tr>';
-        $rows .= self::emailRow('Prénom', esc_html($data['first_name']));
-        $rows .= self::emailRow('Nom', esc_html($data['last_name']));
+        $contact_rows = '';
+        $contact_rows .= self::emailRow('Prénom', esc_html($data['first_name']));
+        $contact_rows .= self::emailRow('Nom', esc_html($data['last_name']));
         if ($data['company'] !== '') {
-            $rows .= self::emailRow('Entreprise', esc_html($data['company']));
+            $contact_rows .= self::emailRow('Entreprise', esc_html($data['company']));
         }
-        $rows .= self::emailRow('Email', sprintf('<a href="mailto:%1$s">%1$s</a>', esc_attr($data['email'])));
-        $rows .= self::emailRow('Téléphone', sprintf('<a href="tel:%1$s">%1$s</a>', esc_attr($data['phone'])));
-        $rows .= self::emailRow('Adresse', esc_html($data['address']));
+        $contact_rows .= self::emailRow('Email', self::emailLink('mailto:' . $data['email'], $data['email']));
+        $contact_rows .= self::emailRow('Téléphone', self::emailLink('tel:' . $data['phone'], $data['phone']));
+        $contact_rows .= self::emailRow('Adresse', esc_html($data['address']));
 
-        $message_body = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>'
-            . '<table cellspacing="0" cellpadding="8" border="0">'
-            . $rows
-            . '</table>'
-            . '</body></html>';
+        $content = self::emailSection('Votre demande', $request_rows);
+        if ($data['message'] !== '') {
+            $content .= self::emailMessageBox('Infos complémentaires', $data['message']);
+        }
+        $content .= self::emailSection('Vos coordonnées', $contact_rows);
+
+        $message_body = self::wrapEmailLayout(
+            'Demande spéciale',
+            sprintf('De %s', $full_name),
+            $content,
+            $data['email'],
+            $full_name
+        );
 
         return wp_mail($to, $subject, $message_body, $headers);
     }
 
     private static function emailRow(string $label, string $value): string
     {
-        return '<tr><td><strong>' . esc_html($label) . ' :</strong></td><td>' . $value . '</td></tr>';
+        return '<tr>'
+            . '<td style="padding:10px 12px 10px 0;border-bottom:1px solid #faeedf;color:#726c7d;font-size:14px;vertical-align:top;width:46%;">'
+            . esc_html($label)
+            . '</td>'
+            . '<td style="padding:10px 0;border-bottom:1px solid #faeedf;color:#17194a;font-size:14px;font-weight:600;vertical-align:top;">'
+            . $value
+            . '</td>'
+            . '</tr>';
+    }
+
+    private static function emailLink(string $href, string $label): string
+    {
+        return sprintf(
+            '<a href="%s" style="color:#95003f;text-decoration:none;font-weight:600;">%s</a>',
+            esc_attr($href),
+            esc_html($label)
+        );
+    }
+
+    private static function emailBadge(string $text, bool $highlight = false): string
+    {
+        $bg = $highlight ? '#ffeff7' : '#ffebc8';
+        $color = '#95003f';
+
+        return sprintf(
+            '<span style="display:inline-block;padding:2px 10px;border-radius:999px;background-color:%s;color:%s;font-size:13px;font-weight:700;">%s</span>',
+            $bg,
+            $color,
+            esc_html($text)
+        );
+    }
+
+    private static function emailSection(string $heading, string $rows): string
+    {
+        return '<div style="margin-bottom:24px;">'
+            . '<h2 style="margin:0 0 12px 0;padding-bottom:8px;border-bottom:2px solid #ffebc8;color:#95003f;font-family:Georgia,\'Times New Roman\',serif;font-size:18px;font-weight:400;">'
+            . esc_html($heading)
+            . '</h2>'
+            . '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;">'
+            . $rows
+            . '</table>'
+            . '</div>';
+    }
+
+    private static function emailMessageBox(string $title, string $text): string
+    {
+        return '<div style="margin:0 0 24px 0;padding:14px 16px;background-color:#fff9f6;border-left:3px solid #95003f;border-radius:0 10px 10px 0;">'
+            . '<div style="margin:0 0 6px 0;color:#95003f;font-size:12px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;">'
+            . esc_html($title)
+            . '</div>'
+            . '<div style="color:#17194a;font-size:14px;line-height:1.6;">'
+            . nl2br(esc_html($text))
+            . '</div>'
+            . '</div>';
+    }
+
+    private static function wrapEmailLayout(string $title, string $subtitle, string $content, string $reply_email = '', string $reply_name = ''): string
+    {
+        $site_name = (string) wp_specialchars_decode(get_option('blogname'), ENT_QUOTES);
+        if ($site_name === '') {
+            $site_name = 'Lumiboo';
+        }
+
+        $cta = '';
+        if (is_email($reply_email)) {
+            $cta_label = $reply_name !== '' ? sprintf('Répondre à %s', $reply_name) : 'Répondre';
+            $cta = '<div style="margin-top:8px;text-align:center;">'
+                . sprintf(
+                    '<a href="mailto:%s" style="display:inline-block;padding:12px 26px;background-color:#95003f;color:#ffffff;text-decoration:none;border-radius:999px;font-size:14px;font-weight:700;">%s</a>',
+                    esc_attr($reply_email),
+                    esc_html($cta_label)
+                )
+                . '</div>';
+        }
+
+        return '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head>'
+            . '<body style="margin:0;padding:0;background-color:#fff9f6;color:#17194a;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Arial,sans-serif;">'
+            . '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#fff9f6;padding:28px 16px;">'
+            . '<tr><td align="center">'
+            . '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;background-color:#ffffff;border-radius:20px;border:1px solid #edd6ae;overflow:hidden;">'
+            . '<tr><td style="padding:26px 28px;background-color:#95003f;">'
+            . '<div style="color:#ffebc8;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">' . esc_html($site_name) . '</div>'
+            . '<h1 style="margin:6px 0 4px 0;color:#ffffff;font-family:Georgia,\'Times New Roman\',serif;font-size:24px;font-weight:400;line-height:1.25;">' . esc_html($title) . '</h1>'
+            . '<div style="color:#ffeff7;font-size:14px;">' . esc_html($subtitle) . '</div>'
+            . '</td></tr>'
+            . '<tr><td style="height:4px;background-color:#ffebc8;font-size:0;line-height:0;">&nbsp;</td></tr>'
+            . '<tr><td style="padding:28px 28px 24px 28px;">'
+            . $content
+            . $cta
+            . '</td></tr>'
+            . '<tr><td style="padding:14px 28px;background-color:#faeedf;color:#726c7d;font-size:12px;text-align:center;">'
+            . esc_html($site_name) . ' · ' . esc_html(wp_date('d.m.Y à H:i'))
+            . '</td></tr>'
+            . '</table>'
+            . '</td></tr></table>'
+            . '</body></html>';
     }
 
     private static function getFormAnchor(): string
