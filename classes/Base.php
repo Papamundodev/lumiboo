@@ -28,7 +28,7 @@ class Base
 
             add_theme_support('lazy-loading-images');
 
-            add_image_size('section-hero-image', 700, 1050, false);
+            add_image_size('section-hero-image', 0, 1050, false);
             add_image_size('portrait-small', 230, 390, false);
             add_image_size('portrait-medium', 400, 680, false);
             add_image_size('product-hero-image', 1200, 1440, false);
