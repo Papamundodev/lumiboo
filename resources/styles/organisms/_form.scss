@@ -142,7 +142,7 @@
     flex-direction: column;
     gap: $spacer-xl;
     background-color: $secondary-color;
-    padding: $spacer-xl;
+    padding: $spacer-md;
     max-width: 960px;
     margin-inline: auto;
     width: fit-content;
@@ -165,15 +165,22 @@
 
       & + .sr-block {
         padding-block-start: $spacer-xl;
-        border-top: $border-width solid color-mix(in srgb, $primary-color 15%, transparent);
+        border-top: $border-width solid
+          color-mix(in srgb, $primary-color 15%, transparent);
       }
     }
 
     .sr-block-title {
       @include heading-lg;
       color: $primary-color;
+      display: block;
+      width: 100%;
       margin-block-end: $spacer-lg;
       padding: 0;
+      text-align: center;
+      @media (width >= $breakpoint-md) {
+        text-align: start;
+      }
     }
 
     .sr-block-fields {

@@ -607,18 +607,12 @@ class Form
 
     private static function buildMailHeaders(string $reply_name, string $reply_email): array
     {
-        $blog_name = self::sanitizeHeaderText((string) wp_specialchars_decode(get_option('blogname'), ENT_QUOTES));
-        $from_email = sanitize_email((string) get_option('admin_email'));
         $safe_reply_name = self::sanitizeHeaderText($reply_name);
         $safe_reply_email = sanitize_email($reply_email);
 
         $headers = [
             'Content-Type: text/html; charset=UTF-8',
         ];
-
-        if (is_email($from_email)) {
-            $headers[] = sprintf('From: "%s" <%s>', $blog_name !== '' ? $blog_name : 'Lumiboo', $from_email);
-        }
 
         if (is_email($safe_reply_email)) {
             $headers[] = sprintf('Reply-To: "%s" <%s>', $safe_reply_name !== '' ? $safe_reply_name : $safe_reply_email, $safe_reply_email);
