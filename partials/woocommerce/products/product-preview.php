@@ -15,7 +15,7 @@ $preview_print_badge_color = $preview_print_badge['color'] ?? '';
 $product_preview_hook = get_field('product_preview_hook', $product->get_id()) ?? '';
 ?>
 
-<div class="<?= esc_attr(trim('product-preview ' . $product_color_class)); ?>  reveal-item">
+<div class="<?= esc_attr(trim('product-preview ' . $product_color_class)); ?> ">
     <?php if (!empty($product->get_image_id())) : ?>
         <div class="img-container">
             <img src="<?= esc_url(wp_get_attachment_image_url($product->get_image_id(), 'square-large') ?: wp_get_attachment_image_url($product->get_image_id(), 'full')); ?>" alt="<?= esc_attr($product->get_name()); ?>">
