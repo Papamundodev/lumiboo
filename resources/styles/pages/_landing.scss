@@ -70,6 +70,9 @@
   .section-faq {
     background-color: $tertiary-shade-color;
     padding-block: $spacer-xxl;
+    & .dropdown-details summary:hover {
+      background-color: $pink-color;
+    }
   }
 }
 

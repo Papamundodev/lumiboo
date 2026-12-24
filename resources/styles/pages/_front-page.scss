@@ -291,6 +291,16 @@
   }
 }
 
+#main-front-page {
+  .section-values {
+    #section-values-title {
+      @media (width >= $breakpoint-xl) {
+        margin-inline: 0;
+      }
+    }
+  }
+}
+
 .section-step-enum {
   .section-header {
     margin-block-end: calc($spacer-xxl * 1.5);
@@ -835,6 +845,7 @@
         text-align: center;
         p {
           color: $primary-color;
+          @include text-sm-md;
         }
       }
     }

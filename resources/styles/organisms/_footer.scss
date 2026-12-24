@@ -250,7 +250,7 @@ section.section-product-gallery {
           border-radius: 110px;
         }
         .img-title {
-          bottom: calc($spacer-xxl * -3.5);
+          bottom: calc(var(--spacer-xxl) * -3.75);
         }
       }
       .img-container-wrapper:nth-child(3) {
@@ -571,13 +571,16 @@ section.section-product-gallery .product-gallery .img-container-wrapper img {
     .nav-item {
       @include text-default;
       color: $default-color;
-      a {
-        color: $default-color;
-        transition: color 0.3s ease-in-out;
+      & > div,
+      & > a {
         @media (width >= $breakpoint-xl) {
           border-inline-end: $border-width solid $default-color;
           padding-inline-end: $spacer-md;
         }
+      }
+      & > a {
+        color: $primary-color;
+        transition: color 0.3s ease-in-out;
         &:hover {
           color: $primary-shade-color;
           transition: color 0.3s ease-in-out;
@@ -588,7 +591,8 @@ section.section-product-gallery .product-gallery .img-container-wrapper img {
         }
       }
       &:last-child {
-        a {
+        & > div,
+        & > a {
           border-inline-end: none;
           padding-inline-end: 0;
         }

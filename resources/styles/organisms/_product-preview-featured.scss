@@ -169,7 +169,6 @@
         @media (width >= $breakpoint-xxl) {
           aspect-ratio: 1 / 1.8;
           float: right;
-          height: 330px;
           margin-block-end: 0;
           margin-inline: 0;
         }
@@ -434,6 +433,7 @@
 
       li {
         margin-block-end: 0;
+        @include text-sm-md;
       }
     }
   }

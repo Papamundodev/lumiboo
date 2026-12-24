@@ -42,6 +42,9 @@
     width: fit-content;
     padding: $spacer-md $spacer-md $spacer-md $spacer-xl;
     border-radius: $border-radius-md;
+    li {
+      @include text-sm-md;
+    }
   }
 
   .lumiboo-quote {
@@ -194,7 +197,7 @@
           min-width: 130px;
         }
         label.yith-wapo-addon-label {
-          @include heading-md;
+          @include text-md;
           text-transform: uppercase;
           &:focus-visible {
             outline: 2px solid $focus-within-color;
@@ -241,6 +244,10 @@
       }
     }
   }
+}
+
+.yith-wapo-addon-label {
+  @include text-default;
 }
 
 .yith-wapo-addon-type-radio .yith-wapo-option {

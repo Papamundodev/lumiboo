@@ -310,7 +310,10 @@ if (!empty($section_event_gallery)) :
                         <a class="nav-link" href="<?= $item['url'] ?>" target="<?= $item['target'] ?>" rel="<?= $item['target'] === '_blank' ? 'noopener' : '' ?>"><?= $item['title'] ?></a>
                     </li>
                 <?php endforeach; ?>
-                <li class="nav-item">Copyright <?= date('Y'); ?> <?= get_bloginfo('name'); ?></li>
+                <li class="nav-item">
+                    <div class="nav-link">Copyright <?= date('Y'); ?> <?= get_bloginfo('name'); ?></div>
+                </li>
+                <li class="nav-item"><?php _e('Réalisé par Lane Digital', 'theme_base'); ?></li>
             </ul>
         </nav>
     <?php endif; ?>
