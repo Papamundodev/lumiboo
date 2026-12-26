@@ -287,9 +287,9 @@
   aspect-ratio: 1 / 1;
   border-radius: $border-radius-circle;
   background-color: $secondary-shade-color;
-  border: $border-width solid $primary-color;
   padding: $spacer-sm;
   position: relative;
+  min-width: 90px;
   .perso-booking-day {
     @include heading-xl;
     color: $primary-color;

@@ -63,14 +63,6 @@ $buckets = [
 
 $has_any = $buckets['current'] !== [] || $buckets['past'] !== [];
 
-$order_title_tpl = Account::text('order_title', 'Commande #%s');
-
-$order_title = static function (string $number) use ($order_title_tpl): string {
-    return str_contains($order_title_tpl, '%s')
-        ? str_replace('%s', $number, $order_title_tpl)
-        : $order_title_tpl . ' ' . $number;
-};
-
 $lists = [
     'current' => [
         'title' => Account::text('section_current', 'Réservations en cours'),
@@ -102,20 +94,14 @@ $lists = [
 
                     <div class="account-orders-container">
                         <?php foreach ($buckets[$context] as $dossier) : ?>
-                            <?php
-                            $order_id = (string) ($dossier['order_id'] ?? '');
-                            $number   = (string) ($dossier['reference'] ?? '');
-                            $number   = $number !== '' ? $number : $order_id;
-                            $invoice  = Account::invoiceLink($dossier['order'] ?? null);
-                            ?>
+                            <?php $invoice = Account::invoiceLink($dossier['order'] ?? null); ?>
                             <div class="account-order">
                                 <ul class="account-cards">
-                                    <div class="account-order-header">
-                                        <h4 class="account-order-title"><?php echo esc_html($order_title($number)); ?></h4>
-                                        <?php if ($invoice !== []) : ?>
+                                    <?php if ($invoice !== []) : ?>
+                                        <div class="account-order-header">
                                             <a class="account-order-invoice" href="<?php echo esc_url($invoice['url']); ?>" <?php echo ! empty($invoice['target']) ? 'target="' . esc_attr($invoice['target']) . '" rel="noopener"' : ''; ?>><?php echo esc_html(Account::text('cta_invoice', 'Télécharger la facture')); ?></a>
-                                        <?php endif; ?>
-                                    </div>
+                                        </div>
+                                    <?php endif; ?>
                                     <div class="account-order-container">
                                         <?php get_template_part('partials/account/card', null, ['dossier' => $dossier, 'context' => $context]); ?>
                                     </div>

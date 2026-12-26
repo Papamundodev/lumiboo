@@ -86,6 +86,17 @@
       background-color: $pink-color;
     }
 
+    .account-card-header {
+      display: flex;
+      flex-direction: column;
+      gap: $spacer-xs;
+      @media (width >= $breakpoint-xl) {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
     .account-card-title {
       @include heading-md;
       font-weight: $font-weight-bold;
@@ -119,10 +130,6 @@
         @include text-sm;
         margin: 0;
       }
-    }
-
-    .account-progress {
-      margin-block-start: auto;
     }
 
     .account-progress-steps {

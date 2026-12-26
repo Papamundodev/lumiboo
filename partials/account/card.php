@@ -33,6 +33,15 @@ $workflow   = (string) ($dossier['workflow'] ?? '');
 
 $title = Account::bookingTitle($dossier);
 
+$order_id = (string) ($dossier['order_id'] ?? '');
+$number   = (string) ($dossier['reference'] ?? '');
+$number   = $number !== '' ? $number : $order_id;
+
+$order_title_tpl = Account::text('order_title', 'Commande #%s');
+$order_title     = str_contains($order_title_tpl, '%s')
+    ? str_replace('%s', $number, $order_title_tpl)
+    : $order_title_tpl . ' ' . $number;
+
 $event = $dossier['event_date'] ?? null;
 $day = $month = $year = '';
 
@@ -70,15 +79,18 @@ $card_id = ($booking_id !== '' && ctype_digit($booking_id))
 
 <li<?php echo $card_id !== '' ? ' id="' . esc_attr($card_id) . '"' : ''; ?> class="account-card-item">
 
-    <?php if ($day !== '') : ?>
-        <div class="perso-booking-date">
-            <span class="perso-booking-day"><?= esc_html($day); ?></span>
-            <span class="perso-booking-month"><?= esc_html($month); ?></span>
-            <span class="perso-booking-year"><?= esc_html($year); ?></span>
-        </div>
-    <?php endif; ?>
-
     <div class="<?php echo esc_attr($card_class); ?>">
+
+        <div class="account-card-header">
+            <h4 class="account-order-title"><?php echo esc_html($order_title); ?></h4>
+            <?php if ($day !== '') : ?>
+                <div class="perso-booking-date">
+                    <span class="perso-booking-day"><?= esc_html($day); ?></span>
+                    <span class="perso-booking-month"><?= esc_html($month); ?></span>
+                    <span class="perso-booking-year"><?= esc_html($year); ?></span>
+                </div>
+            <?php endif; ?>
+        </div>
 
         <h5 class="account-card-title"><?php echo esc_html($title); ?></h5>
 

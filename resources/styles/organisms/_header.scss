@@ -50,6 +50,7 @@
     display: grid;
     grid-template-areas: "logo nav-cta burger";
     grid-template-columns: 1fr 1fr auto;
+    align-items: center;
     .burger-container {
       margin-inline-start: auto;
     }
