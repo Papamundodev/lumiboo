@@ -3,7 +3,7 @@
 use Theme_base\Base;
 
 $products = $args['products'] ?? [];
-$title = $args['title'] ?? __('Nos produits du moment', 'theme_base');
+$title = $args['title'] ?? __('Nos produits du moment', 'lumiboo');
 
 if (! is_array($products) || count($products) === 0) {
     return;
@@ -26,12 +26,12 @@ if (! is_array($products) || count($products) === 0) {
     <?php if (count($products) > 1) : ?>
         <div class="wrapper-button-container">
             <div class="slide-button-container">
-                <button class="slide-button-prev slide-button btn" data-slider-prev-products aria-label="<?= esc_attr__('Produits précédent', 'theme_base'); ?>" title="<?= esc_attr__('Produits précédent', 'theme_base'); ?>">
+                <button class="slide-button-prev slide-button btn" data-slider-prev-products aria-label="<?= esc_attr__('Produits précédent', 'lumiboo'); ?>" title="<?= esc_attr__('Produits précédent', 'lumiboo'); ?>">
                     <?= Base::inline_svg('arrow-left.svg'); ?>
                 </button>
             </div>
             <div class="slide-button-container">
-                <button class="slide-button-next slide-button btn" data-slider-next-products aria-label="<?= esc_attr__('Produits suivant', 'theme_base'); ?>" title="<?= esc_attr__('Produits suivant', 'theme_base'); ?>">
+                <button class="slide-button-next slide-button btn" data-slider-next-products aria-label="<?= esc_attr__('Produits suivant', 'lumiboo'); ?>" title="<?= esc_attr__('Produits suivant', 'lumiboo'); ?>">
                     <?= Base::inline_svg('arrow-right.svg'); ?>
                 </button>
             </div>

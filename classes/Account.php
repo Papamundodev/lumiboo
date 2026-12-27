@@ -66,7 +66,7 @@ class Account
 
         woocommerce_form_field('account_billing_phone', [
             'type'         => 'tel',
-            'label'        => 'Téléphone',
+            'label'        => __('Téléphone', 'lumiboo'),
             'required'     => true,
             'autocomplete' => 'tel',
             'class'        => ['woocommerce-form-row', 'woocommerce-form-row--first', 'form-row-first'],
@@ -75,7 +75,7 @@ class Account
 
         woocommerce_form_field('account_billing_company', [
             'type'         => 'text',
-            'label'        => "Nom de l'entreprise",
+            'label'        => __("Nom de l'entreprise", 'lumiboo'),
             'required'     => false,
             'autocomplete' => 'organization',
             'class'        => ['woocommerce-form-row', 'woocommerce-form-row--last', 'form-row-last'],
@@ -87,7 +87,7 @@ class Account
 
     public static function requireBillingFields(array $fields): array
     {
-        $fields['account_billing_phone'] = 'Téléphone';
+        $fields['account_billing_phone'] = __('Téléphone', 'lumiboo');
 
         return $fields;
     }
@@ -97,7 +97,7 @@ class Account
         $phone = self::postedValue('account_billing_phone');
 
         if ($phone !== null && $phone !== '' && ! \WC_Validation::is_phone($phone)) {
-            $errors->add('account_billing_phone', 'Veuillez saisir un numéro de téléphone valide.');
+            $errors->add('account_billing_phone', __('Veuillez saisir un numéro de téléphone valide.', 'lumiboo'));
         }
     }
 

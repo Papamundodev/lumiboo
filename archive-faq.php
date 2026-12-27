@@ -9,7 +9,7 @@ $terms = get_terms(['taxonomy' => 'faq_category', 'hide_empty' => true]);
     <?php get_template_part('partials/section/blog-archive', null, [
         'section_intro' => [
             'title' => post_type_archive_title('', false),
-            'wysiwyg' => __('Retrouvez les réponses aux questions les plus fréquentes avant de réserver votre photobooth.', 'theme_base'),
+            'wysiwyg' => __('Retrouvez les réponses aux questions les plus fréquentes avant de réserver votre photobooth.', 'lumiboo'),
             'image' => $blog_intro['image'] ?? null,
         ],
         'terms' => is_wp_error($terms) ? [] : $terms,

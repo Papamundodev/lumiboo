@@ -84,7 +84,7 @@ class Checkout
 ?>
         <div class="lumiboo-coupon" data-lumiboo-coupon>
             <label for="lumiboo_coupon_code" class="screen-reader-text"><?php esc_html_e('Coupon:', 'woocommerce'); ?></label>
-            <input type="text" id="lumiboo_coupon_code" class="input-text" placeholder="<?php esc_attr_e('Code promo', 'theme_base'); ?>" autocomplete="off" data-lumiboo-coupon-input />
+            <input type="text" id="lumiboo_coupon_code" class="input-text" placeholder="<?php esc_attr_e('Code promo', 'lumiboo'); ?>" autocomplete="off" data-lumiboo-coupon-input />
             <button type="button" class="button" data-lumiboo-coupon-apply><?php esc_html_e('Apply coupon', 'woocommerce'); ?></button>
         </div>
 <?php

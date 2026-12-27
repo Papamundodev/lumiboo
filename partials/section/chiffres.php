@@ -5,7 +5,7 @@
 ?>
 
 <?php if (class_exists('\OdometerPlugin\Odometer') && \OdometerPlugin\Odometer::shouldRender()) : ?>
-    <section class="section-chiffre" aria-label="<?= esc_attr__('Chiffres clés', 'theme_base'); ?>">
+    <section class="section-chiffre" aria-label="<?= esc_attr__('Chiffres clés', 'lumiboo'); ?>">
         <div class="container">
             <div class="chiffres-wrapper">
                 <?php do_action('theme_odometer_render'); ?>

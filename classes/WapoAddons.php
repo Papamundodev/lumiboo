@@ -99,8 +99,8 @@ class WapoAddons
         $url = admin_url('admin.php?page=lumiboo-settings');
 
         echo '<div class="notice notice-warning"><p><strong>'
-            . esc_html__('Lumiboo — IDs YITH Add-ons à vérifier', 'theme_base')
-            . '</strong> (<a href="' . esc_url($url) . '">' . esc_html__('Lumiboo → Réglages', 'theme_base') . '</a>)</p><ul>';
+            . esc_html__('Lumiboo — IDs YITH Add-ons à vérifier', 'lumiboo')
+            . '</strong> (<a href="' . esc_url($url) . '">' . esc_html__('Lumiboo → Réglages', 'lumiboo') . '</a>)</p><ul>';
 
         foreach ($problems as $problem) {
             echo '<li>' . esc_html($problem) . '</li>';
@@ -112,7 +112,7 @@ class WapoAddons
     private static function problem(string $role, int $id): ?string
     {
         if ($id <= 0) {
-            return __('ID non renseigné.', 'theme_base');
+            return __('ID non renseigné.', 'lumiboo');
         }
 
         if (! function_exists('yith_wapo_instance_class')) {
@@ -122,19 +122,19 @@ class WapoAddons
         $addon = yith_wapo_instance_class('YITH_WAPO_Addon', ['id' => $id]);
 
         if (! is_object($addon) || (int) $addon->id !== $id) {
-            return sprintf(__('aucun add-on YITH avec l’ID %d.', 'theme_base'), $id);
+            return sprintf(__('aucun add-on YITH avec l’ID %d.', 'lumiboo'), $id);
         }
 
         [$type, $count] = self::EXPECTED[$role];
 
         if ((string) $addon->type !== $type) {
-            return sprintf(__('l’add-on %1$d est de type « %2$s », type attendu « %3$s ».', 'theme_base'), $id, (string) $addon->type, $type);
+            return sprintf(__('l’add-on %1$d est de type « %2$s », type attendu « %3$s ».', 'lumiboo'), $id, (string) $addon->type, $type);
         }
 
         $options = count((array) ($addon->options['label'] ?? []));
 
         if ($count !== null && $options !== $count) {
-            return sprintf(__('l’add-on %1$d a %2$d options, %3$d attendues.', 'theme_base'), $id, $options, $count);
+            return sprintf(__('l’add-on %1$d a %2$d options, %3$d attendues.', 'lumiboo'), $id, $options, $count);
         }
 
         return null;

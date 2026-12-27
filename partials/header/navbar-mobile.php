@@ -66,10 +66,10 @@ $megamenu = get_field('megamenu', $theme_location) ?? null;
                                         <?php if (!empty($section_footer['contact']['adress'])) : ?>
                                             <span><?= $section_footer['contact']['adress']; ?></span>
                                         <?php endif; ?>
-                                        <a href="<?= esc_url($section_footer['contact']['map'] ?? ''); ?>" target="_blank" rel="noopener" aria-label="<?= esc_attr__('Voir l’adresse sur Google Maps', 'theme_base'); ?>"></a>
+                                        <a href="<?= esc_url($section_footer['contact']['map'] ?? ''); ?>" target="_blank" rel="noopener" aria-label="<?= esc_attr__('Voir l’adresse sur Google Maps', 'lumiboo'); ?>"></a>
                                     </div>
                                     <?php if (!empty($section_footer['contact']['phone'])) : ?>
-                                        <a class="item phone" href="<?= esc_url('tel:' . preg_replace('/\s+/u', '', $section_footer['contact']['phone'])); ?>" aria-label="<?= esc_attr(sprintf(__('Appeler le %s', 'theme_base'), $section_footer['contact']['phone'])); ?>">
+                                        <a class="item phone" href="<?= esc_url('tel:' . preg_replace('/\s+/u', '', $section_footer['contact']['phone'])); ?>" aria-label="<?= esc_attr(sprintf(__('Appeler le %s', 'lumiboo'), $section_footer['contact']['phone'])); ?>">
                                             <?php if (!empty($phone_icon)) : ?>
                                                 <div class="svg-container" aria-hidden="true">
                                                     <?= Base::inline_svg_from_attachment($phone_icon) ?? Base::inline_svg('phone.svg'); ?>
@@ -87,7 +87,7 @@ $megamenu = get_field('megamenu', $theme_location) ?? null;
                                         <?php if (!empty($section_footer['contact']['mail'])) : ?>
                                             <span><?= $section_footer['contact']['mail']; ?></span>
                                         <?php endif; ?>
-                                        <a href="mailto:<?= $section_footer['contact']['mail']; ?>" aria-label="<?= esc_attr(sprintf(__('Écrire à %s', 'theme_base'), $section_footer['contact']['mail'] ?? '')); ?>"></a>
+                                        <a href="mailto:<?= $section_footer['contact']['mail']; ?>" aria-label="<?= esc_attr(sprintf(__('Écrire à %s', 'lumiboo'), $section_footer['contact']['mail'] ?? '')); ?>"></a>
                                     </div>
                                     <div class="item instagram">
                                         <?php if (!empty($instagram_icon)) : ?>
@@ -98,7 +98,7 @@ $megamenu = get_field('megamenu', $theme_location) ?? null;
                                         <?php if (!empty($section_footer['contact']['instagram'])) : ?>
                                             <span><?= $section_footer['contact']['instagram']; ?></span>
                                         <?php endif; ?>
-                                        <a href="<?= esc_url('https://www.instagram.com/' . ltrim($section_footer['contact']['instagram'] ?? '', '@')); ?>" target="_blank" rel="noopener" aria-label="<?= esc_attr__('Lumiboo sur Instagram', 'theme_base'); ?>"></a>
+                                        <a href="<?= esc_url('https://www.instagram.com/' . ltrim($section_footer['contact']['instagram'] ?? '', '@')); ?>" target="_blank" rel="noopener" aria-label="<?= esc_attr__('Lumiboo sur Instagram', 'lumiboo'); ?>"></a>
                                     </div>
                                 </div>
                             </div>

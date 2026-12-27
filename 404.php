@@ -8,11 +8,11 @@ $section_products = get_field('section_products', (int) get_option('page_for_pos
 <main id="main-<?= $theme_template_name ?>" class="main" role="main">
     <?php get_template_part('partials/section/intro', null, [
         'section_intro' => [
-            'title' => __('<strong>Oups,</strong> cette page est introuvable', 'theme_base'),
-            'wysiwyg' => __('La page que vous cherchez a peut-être été déplacée ou n’existe plus. Retournez à l’accueil ou découvrez nos photobooths ci-dessous.', 'theme_base'),
+            'title' => __('<strong>Oups,</strong> cette page est introuvable', 'lumiboo'),
+            'wysiwyg' => __('La page que vous cherchez a peut-être été déplacée ou n’existe plus. Retournez à l’accueil ou découvrez nos photobooths ci-dessous.', 'lumiboo'),
             'button' => [
                 'url' => home_url('/'),
-                'title' => __('Retour à l\'accueil', 'theme_base'),
+                'title' => __('Retour à l\'accueil', 'lumiboo'),
                 'target' => '',
             ],
             'image' => $section_hero['image'] ?? null,

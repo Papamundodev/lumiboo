@@ -12,7 +12,7 @@ $object = get_queried_object();
         'heading' => 'h1',
         'description' => $object instanceof WP_Term ? $object->description : '',
         'products' => $wp_query->posts,
-        'empty_message' => __('Aucun photobooth n’est disponible dans cette catégorie pour le moment.', 'theme_base'),
+        'empty_message' => __('Aucun photobooth n’est disponible dans cette catégorie pour le moment.', 'lumiboo'),
     ]); ?>
 
     <?php get_template_part('pagination', null, ['id' => 'section-products', 'first_last' => false]); ?>

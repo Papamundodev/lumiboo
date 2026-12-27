@@ -7,7 +7,7 @@ $items = array_values(array_filter($section['items'] ?? [], fn($item) => !empty(
 ?>
 
 <?php if (!empty($items)) : ?>
-    <section class="section-product-gallery container" aria-label="<?= esc_attr__('Galerie photos', 'theme_base'); ?>">
+    <section class="section-product-gallery container" aria-label="<?= esc_attr__('Galerie photos', 'lumiboo'); ?>">
         <div class="product-gallery">
             <?php foreach ($items as $item) : ?>
                 <div class="img-container-wrapper">

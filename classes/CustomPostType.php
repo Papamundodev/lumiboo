@@ -13,7 +13,7 @@ class CustomPostType
     private array $labels;
     private array $args;
 
-    public function __construct(string $domain = "theme_base", string $slug = "product", string $singular = "Product", string $plural = "Products", int $menu_pos = 2, string $desc = "")
+    public function __construct(string $domain = "lumiboo", string $slug = "product", string $singular = "Product", string $plural = "Products", int $menu_pos = 2, string $desc = "")
     {
         $this->slug = $slug;
         $this->singular = $singular;

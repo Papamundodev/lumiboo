@@ -14,7 +14,7 @@ $theme_template_name = basename(__FILE__, ".php");
                 <div class="section-header">
                     <h1 id="section-legal-title" class="section-title"><?= get_the_title(); ?></h1>
                     <p class="section-legal-updated">
-                        <?= sprintf(__('Dernière mise à jour : %s', 'theme_base'), get_the_modified_date('d.m.Y')); ?>
+                        <?= esc_html(sprintf(__('Dernière mise à jour : %s', 'lumiboo'), get_the_modified_date('d.m.Y'))); ?>
                     </p>
                 </div>
                 <div class="content-wysiwyg">

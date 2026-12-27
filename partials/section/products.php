@@ -31,7 +31,7 @@ $has_products = is_array($products) && count($products) > 0;
                         </div>
                         <div class="button-wrapper">
                             <div class="button-background-primary">
-                                <a href="<?= esc_url(get_permalink(wc_get_page_id('shop'))); ?>" class="btn"><?= __('Voir tous nos photobooths', 'theme_base'); ?></a>
+                                <a href="<?= esc_url(wc_get_page_permalink('shop')); ?>" class="btn"><?= esc_html__('Voir tous nos photobooths', 'lumiboo'); ?></a>
                             </div>
                         </div>
                     </div>

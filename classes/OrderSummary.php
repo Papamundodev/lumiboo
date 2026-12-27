@@ -26,46 +26,46 @@ class OrderSummary
             $line_total   = (float) ($cart_item['line_subtotal'] ?? 0);
 
             $lines[] = [
-                'label' => __('Lumiboo', 'theme_base'),
+                'label' => __('Lumiboo', 'lumiboo'),
                 'value' => $product->get_name(),
                 'price' => max(0.0, $line_total - $addons_total),
             ];
         }
 
         if (($workflow === Family::PREMIUM || $workflow === null) && isset($addons[$formula_id])) {
-            $lines[] = self::line(__('Formule', 'theme_base'), $addons[$formula_id]);
+            $lines[] = self::line(__('Formule', 'lumiboo'), $addons[$formula_id]);
         }
 
         if ($workflow === Family::STUDIO) {
             $lines[] = isset($addons[$studio_id])
-                ? self::line(__('Options', 'theme_base'), $addons[$studio_id])
-                : ['label' => __('Options', 'theme_base'), 'value' => __('Non', 'theme_base'), 'price' => null];
+                ? self::line(__('Options', 'lumiboo'), $addons[$studio_id])
+                : ['label' => __('Options', 'lumiboo'), 'value' => __('Non', 'lumiboo'), 'price' => null];
         } elseif (isset($addons[$studio_id])) {
-            $lines[] = self::line(__('Options', 'theme_base'), $addons[$studio_id]);
+            $lines[] = self::line(__('Options', 'lumiboo'), $addons[$studio_id]);
         }
 
         $date = self::startDate($cart_item);
 
         if ($date !== '') {
-            $lines[] = ['label' => __('Date de l’événement', 'theme_base'), 'value' => $date, 'price' => null];
+            $lines[] = ['label' => __('Date de l’événement', 'lumiboo'), 'value' => $date, 'price' => null];
         }
 
         $mode      = $addons[WapoAddons::id(WapoAddons::MODE)] ?? null;
         $mode_name = $mode !== null ? Delivery::modeFromOption($mode['option_id']) : '';
 
         if ($mode_name === Delivery::DELIVERY) {
-            $lines[] = ['label' => __('Mode de retrait', 'theme_base'), 'value' => __('Livraison', 'theme_base'), 'price' => $mode['price']];
+            $lines[] = ['label' => __('Mode de retrait', 'lumiboo'), 'value' => __('Livraison', 'lumiboo'), 'price' => $mode['price']];
 
             if (isset($addons[$canton_id])) {
-                $lines[] = self::line(__('Canton de livraison', 'theme_base'), $addons[$canton_id], false);
+                $lines[] = self::line(__('Canton de livraison', 'lumiboo'), $addons[$canton_id], false);
             }
         }
 
         if ($mode_name === Delivery::PICKUP) {
-            $lines[] = ['label' => __('Mode de retrait', 'theme_base'), 'value' => __('Relais', 'theme_base'), 'price' => null];
+            $lines[] = ['label' => __('Mode de retrait', 'lumiboo'), 'value' => __('Relais', 'lumiboo'), 'price' => null];
 
             if (isset($addons[$point_id])) {
-                $lines[] = self::line(__('Point relais', 'theme_base'), $addons[$point_id], false);
+                $lines[] = self::line(__('Point relais', 'lumiboo'), $addons[$point_id], false);
             }
         }
 

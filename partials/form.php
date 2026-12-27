@@ -34,7 +34,12 @@ $entreprise_label  = $client_type_labels['entreprise']  ?? 'Entreprise';
 $current_page_id = is_page() ? (int) get_queried_object_id() : 0;
 $selected_event_type = $preserved_event_type ?: $current_page_id;
 
-$redirect_url = home_url(add_query_arg(null, null));
+$home_parts = wp_parse_url(home_url('/'));
+$redirect_origin = ($home_parts['scheme'] ?? 'http') . '://' . ($home_parts['host'] ?? '');
+if (! empty($home_parts['port'])) {
+    $redirect_origin .= ':' . $home_parts['port'];
+}
+$redirect_url = $redirect_origin . add_query_arg(null, null);
 
 $down_chevron = get_field('down_chevron', 'option') ?? null;
 ?>
@@ -48,7 +53,7 @@ $down_chevron = get_field('down_chevron', 'option') ?? null;
     <input type="hidden" name="action" value="custom_contact_form">
     <?php wp_nonce_field('custom_contact_form', 'cf_nonce'); ?>
 
-    <div class="form-group client-type" role="radiogroup" aria-label="<?= esc_attr__('Type de client', 'theme_base'); ?>">
+    <div class="form-group client-type" role="radiogroup" aria-label="<?= esc_attr__('Type de client', 'lumiboo'); ?>">
         <label>
             <input type="radio" name="cf_client_type" value="particulier" <?= checked($preserved_client_type, 'particulier', false); ?>>
             <span><?= esc_html($particulier_label); ?></span>
@@ -63,10 +68,10 @@ $down_chevron = get_field('down_chevron', 'option') ?? null;
         <?php if (!empty($lp_pages)): ?>
             <div class="form-group dropdown">
                 <label for="cf_event_type">
-                    <span class="visually-hidden"><?= esc_html__('Type d\'événement', 'theme_base'); ?></span>
+                    <span class="visually-hidden"><?= esc_html__('Type d\'événement', 'lumiboo'); ?></span>
                     <select name="cf_event_type" id="cf_event_type">
                         <option value="" <?= $selected_event_type ? '' : 'selected'; ?>>
-                            <?= esc_html__('Type d\'événement', 'theme_base'); ?>
+                            <?= esc_html__('Type d\'événement', 'lumiboo'); ?>
                         </option>
                         <?php foreach ($lp_pages as $page):
                             $page_id = $page instanceof WP_Post ? (int) $page->ID : (int) ($page['ID'] ?? 0);
@@ -92,8 +97,8 @@ $down_chevron = get_field('down_chevron', 'option') ?? null;
         <?php endif; ?>
         <div class="form-group phone">
             <label for="cf_phone">
-                <span class="visually-hidden"><?= esc_html__('Téléphone', 'theme_base'); ?></span>
-                <input type="tel" name="cf_phone" id="cf_phone" placeholder="<?= esc_attr__('Téléphone', 'theme_base'); ?>" value="<?= esc_attr($preserved_phone); ?>" required>
+                <span class="visually-hidden"><?= esc_html__('Téléphone', 'lumiboo'); ?></span>
+                <input type="tel" name="cf_phone" id="cf_phone" placeholder="<?= esc_attr__('Téléphone', 'lumiboo'); ?>" value="<?= esc_attr($preserved_phone); ?>" required>
             </label>
         </div>
     </div>
@@ -101,21 +106,21 @@ $down_chevron = get_field('down_chevron', 'option') ?? null;
     <div class="cf-row">
         <div class="form-group name">
             <label for="cf_name">
-                <span class="visually-hidden"><?= esc_html__('Nom ou nom de l\'entreprise', 'theme_base'); ?></span>
-                <input type="text" name="cf_name" id="cf_name" placeholder="<?= esc_attr__('Nom ou nom de l\'entreprise', 'theme_base'); ?>" value="<?= esc_attr($preserved_name); ?>" required>
+                <span class="visually-hidden"><?= esc_html__('Nom ou nom de l\'entreprise', 'lumiboo'); ?></span>
+                <input type="text" name="cf_name" id="cf_name" placeholder="<?= esc_attr__('Nom ou nom de l\'entreprise', 'lumiboo'); ?>" value="<?= esc_attr($preserved_name); ?>" required>
             </label>
         </div>
         <div class="form-group email">
             <label for="cf_email">
-                <span class="visually-hidden"><?= esc_html__('Mail', 'theme_base'); ?></span>
-                <input type="email" name="cf_email" id="cf_email" placeholder="<?= esc_attr__('Mail', 'theme_base'); ?>" value="<?= esc_attr($preserved_email); ?>" required>
+                <span class="visually-hidden"><?= esc_html__('Mail', 'lumiboo'); ?></span>
+                <input type="email" name="cf_email" id="cf_email" placeholder="<?= esc_attr__('Mail', 'lumiboo'); ?>" value="<?= esc_attr($preserved_email); ?>" required>
             </label>
         </div>
     </div>
     <div class="form-group message">
         <label for="cf_message">
-            <span class="visually-hidden"><?= esc_html__('Message', 'theme_base'); ?></span>
-            <textarea name="cf_message" id="cf_message" placeholder="<?= esc_attr__('Message', 'theme_base'); ?>" required><?= esc_textarea($preserved_message); ?></textarea>
+            <span class="visually-hidden"><?= esc_html__('Message', 'lumiboo'); ?></span>
+            <textarea name="cf_message" id="cf_message" placeholder="<?= esc_attr__('Message', 'lumiboo'); ?>" required><?= esc_textarea($preserved_message); ?></textarea>
         </label>
     </div>
 
@@ -131,7 +136,7 @@ $down_chevron = get_field('down_chevron', 'option') ?? null;
         <?php endif; ?>
 
         <div class="button-background-primary form-submit">
-            <input type="submit" name="cf_submit" value="<?= esc_attr__('Envoyer', 'theme_base'); ?>" class="btn">
+            <input type="submit" name="cf_submit" value="<?= esc_attr__('Envoyer', 'lumiboo'); ?>" class="btn">
             <span class="hover-bg"></span>
         </div>
     </div>

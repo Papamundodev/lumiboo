@@ -24,7 +24,7 @@
             $logo = get_field('logo', 'option');
             ?>
             <?php if ($logo) : ?>
-                <a class="logo-container" href="<?= home_url(); ?>" aria-label="<?= esc_attr(get_bloginfo('name') . ' - ' . __('Accueil', 'theme_base')); ?>">
+                <a class="logo-container" href="<?= home_url(); ?>" aria-label="<?= esc_attr(get_bloginfo('name') . ' - ' . __('Accueil', 'lumiboo')); ?>">
                     <img src="<?= esc_url($logo['sizes']['logo-medium'] ?? $logo['url']); ?>" alt="<?= esc_attr($logo['alt'] ?? 'Logo'); ?>">
                 </a>
             <?php endif; ?>
@@ -34,7 +34,7 @@
             <?php get_template_part('partials/header/nav-cta', 'header'); ?>
 
             <div class="burger-container">
-                <button title="<?= __('Ouvrir le menu', 'theme_base'); ?>" class="burger-container btn" popovertarget="navmenu-header-mobile" id="theme-navbar-toggler">
+                <button title="<?= esc_attr__('Ouvrir le menu', 'lumiboo'); ?>" class="burger-container btn" popovertarget="navmenu-header-mobile" id="theme-navbar-toggler">
                     <div id="burger-menu" class="burger-menu">
                         <span class="custom-burger"></span>
                         <span class="custom-burger"></span>
@@ -64,7 +64,7 @@
                     $cart_url = wc_get_cart_url();
                 }
                 ?>
-                <a href="<?= esc_url($cart_url); ?>" class="btn" title="<?= __('Voir le panier', 'theme_base'); ?>">
+                <a href="<?= esc_url($cart_url); ?>" class="btn" title="<?= esc_attr__('Voir le panier', 'lumiboo'); ?>">
                     <?= $picto_cart ? Base::inline_svg_from_attachment($picto_cart) : Base::inline_svg('cart.svg'); ?>
                 </a>
             </div>
@@ -72,8 +72,11 @@
             <div class="account-container icon-container-secondary-lg">
                 <?php
                 $picto_account = get_field('picto_account', "option") ?? null;
+                $account_url = function_exists('wc_get_page_permalink')
+                    ? (string) wc_get_page_permalink('myaccount')
+                    : home_url('/my-account');
                 ?>
-                <a href="<?= home_url('/my-account'); ?>" class="btn" title="<?= __('Se connecter', 'theme_base'); ?>">
+                <a href="<?= esc_url($account_url); ?>" class="btn" title="<?= esc_attr__('Se connecter', 'lumiboo'); ?>">
                     <?= $picto_account ? Base::inline_svg_from_attachment($picto_account) : Base::inline_svg('account.svg'); ?>
                 </a>
             </div>

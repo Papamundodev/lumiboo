@@ -8,7 +8,7 @@ $chevron = Base::inline_svg_from_attachment($down_chevron) ?: Base::inline_svg('
 ?>
 
 <?php if (!empty($section['items'])) : ?>
-    <section class="section-product-accordion section-faq" aria-label="<?= esc_attr__('Détails du photobooth', 'theme_base'); ?>">
+    <section class="section-product-accordion section-faq" aria-label="<?= esc_attr__('Détails du photobooth', 'lumiboo'); ?>">
         <div class="container">
             <?php if (!empty($section['title']) || !empty($section['text'])) : ?>
                 <div class="section-header">

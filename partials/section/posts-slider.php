@@ -36,12 +36,12 @@ $right_chevron = get_field('right_chevron', 'option');
             <?php if (count($slider_posts) > 1) : ?>
                 <div class="wrapper-button-container">
                     <div class="slide-button-container">
-                        <button class="slide-button-prev slide-button btn" data-slider-prev-posts aria-label="<?= esc_attr__('Articles précédents', 'theme_base'); ?>" title="<?= esc_attr__('Articles précédents', 'theme_base'); ?>">
+                        <button class="slide-button-prev slide-button btn" data-slider-prev-posts aria-label="<?= esc_attr__('Articles précédents', 'lumiboo'); ?>" title="<?= esc_attr__('Articles précédents', 'lumiboo'); ?>">
                             <?= Base::inline_svg_from_attachment($left_chevron); ?>
                         </button>
                     </div>
                     <div class="slide-button-container">
-                        <button class="slide-button-next slide-button btn" data-slider-next-posts aria-label="<?= esc_attr__('Articles suivants', 'theme_base'); ?>" title="<?= esc_attr__('Articles suivants', 'theme_base'); ?>">
+                        <button class="slide-button-next slide-button btn" data-slider-next-posts aria-label="<?= esc_attr__('Articles suivants', 'lumiboo'); ?>" title="<?= esc_attr__('Articles suivants', 'lumiboo'); ?>">
                             <?= Base::inline_svg_from_attachment($right_chevron); ?>
                         </button>
                     </div>
@@ -50,7 +50,7 @@ $right_chevron = get_field('right_chevron', 'option');
             <?php if ($button) : ?>
                 <div class="button-wrapper">
                     <div class="button-background-primary">
-                        <a href="<?= get_permalink(get_option('page_for_posts')); ?>" class="btn"><?= __('Découvrir nos conseils', 'theme_base'); ?></a>
+                        <a href="<?= get_permalink(get_option('page_for_posts')); ?>" class="btn"><?= esc_html__('Découvrir nos conseils', 'lumiboo'); ?></a>
                     </div>
                 </div>
             <?php endif; ?>

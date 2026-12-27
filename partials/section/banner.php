@@ -33,7 +33,7 @@ $title = trim((string) ($section_banner['title'] ?? ''));
                 <?php
                 $image = $logo['image'];
                 $image_url = $image['sizes']['partner_logo'] ?? $image['sizes']['medium'] ?? $image['url'];
-                $image_alt = $image['alt'] ?: __('Logo partenaire', 'theme_base');
+                $image_alt = $image['alt'] ?: __('Logo partenaire', 'lumiboo');
                 $link = (string) ($logo['link'] ?? '');
                 ?>
                 <?php if ($link !== '') : ?>

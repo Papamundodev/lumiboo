@@ -112,7 +112,7 @@ class OrderBookings
         foreach ($screens as $screen) {
             add_meta_box(
                 'lumiboo_order_bookings',
-                __('Lumiboo — Réservations', 'theme_base'),
+                __('Lumiboo — Réservations', 'lumiboo'),
                 [self::class, 'renderMetabox'],
                 $screen,
                 'normal',
@@ -126,14 +126,14 @@ class OrderBookings
         $order = self::asOrder($post_or_order);
 
         if (! $order instanceof \WC_Order) {
-            echo '<p>' . esc_html__('Commande introuvable.', 'theme_base') . '</p>';
+            echo '<p>' . esc_html__('Commande introuvable.', 'lumiboo') . '</p>';
             return;
         }
 
         $bookings = self::bookingsFor($order);
 
         if (! $bookings) {
-            echo '<p>' . esc_html__('Aucune réservation liée à cette commande.', 'theme_base') . '</p>';
+            echo '<p>' . esc_html__('Aucune réservation liée à cette commande.', 'lumiboo') . '</p>';
             return;
         }
 
@@ -180,16 +180,16 @@ class OrderBookings
         if ($booking_title === '') {
             $booking_title = sprintf(
                 /* translators: %d: booking ID. */
-                __('Réservation #%d', 'theme_base'),
+                __('Réservation #%d', 'lumiboo'),
                 $booking_id
             );
         }
 
         $family_label = $family === Family::STUDIO
-            ? __('Studio', 'theme_base')
+            ? __('Studio', 'lumiboo')
             : ($family === Family::PREMIUM
-                ? __('Premium', 'theme_base')
-                : __('Aucun profil', 'theme_base'));
+                ? __('Premium', 'lumiboo')
+                : __('Aucun profil', 'lumiboo'));
 
         $edit_booking_url = admin_url('post.php?post=' . $booking_id . '&action=edit');
 
@@ -203,21 +203,21 @@ class OrderBookings
                     </span>
                 </div>
                 <a class="button button-secondary" href="<?php echo esc_url($edit_booking_url); ?>" target="_blank" rel="noopener">
-                    <?php esc_html_e('Ouvrir la fiche booking', 'theme_base'); ?>
+                    <?php esc_html_e('Ouvrir la fiche booking', 'lumiboo'); ?>
                 </a>
             </header>
 
             <dl class="lumiboo-booking-block__meta">
                 <div>
-                    <dt><?php esc_html_e('Produit', 'theme_base'); ?></dt>
+                    <dt><?php esc_html_e('Produit', 'lumiboo'); ?></dt>
                     <dd><?php echo esc_html($product_name); ?></dd>
                 </div>
                 <div>
-                    <dt><?php esc_html_e('Ressource', 'theme_base'); ?></dt>
+                    <dt><?php esc_html_e('Ressource', 'lumiboo'); ?></dt>
                     <dd><?php echo esc_html($resource_label); ?></dd>
                 </div>
                 <div>
-                    <dt><?php esc_html_e('Dates', 'theme_base'); ?></dt>
+                    <dt><?php esc_html_e('Dates', 'lumiboo'); ?></dt>
                     <dd><?php echo esc_html($from_str); ?> → <?php echo esc_html($to_str); ?></dd>
                 </div>
             </dl>
@@ -235,13 +235,13 @@ class OrderBookings
     private static function renderAcfSlot(int $booking_id, ?string $family): void
     {
         if (! function_exists('acf_get_fields') || ! function_exists('acf_render_fields')) {
-            echo '<p>' . esc_html__('ACF PRO est requis pour éditer la personnalisation en ligne. Utilisez le lien « Ouvrir la fiche booking » ci-dessus.', 'theme_base') . '</p>';
+            echo '<p>' . esc_html__('ACF PRO est requis pour éditer la personnalisation en ligne. Utilisez le lien « Ouvrir la fiche booking » ci-dessus.', 'lumiboo') . '</p>';
             return;
         }
 
         if ($family === null) {
             echo '<p class="notice notice-warning inline"><span>';
-            esc_html_e('Aucun profil de personnalisation Lumiboo (Premium ou Studio) n’est configuré sur ce produit.', 'theme_base');
+            esc_html_e('Aucun profil de personnalisation Lumiboo (Premium ou Studio) n’est configuré sur ce produit.', 'lumiboo');
             echo '</span></p>';
             return;
         }
@@ -251,7 +251,7 @@ class OrderBookings
         $fields = (array) acf_get_fields($group_key);
 
         if (! $fields) {
-            echo '<p>' . esc_html__('Aucun champ ACF trouvé pour cette famille.', 'theme_base') . '</p>';
+            echo '<p>' . esc_html__('Aucun champ ACF trouvé pour cette famille.', 'lumiboo') . '</p>';
             return;
         }
 

@@ -25,12 +25,12 @@ if ($previous_post) {
 ?>
 <?php if ($max_num_page > 1) : ?>
 
-    <nav aria-label="<?= esc_attr__('Pagination', 'theme_base'); ?>">
+    <nav aria-label="<?= esc_attr__('Pagination', 'lumiboo'); ?>">
         <ul class="pagination">
             <?php if ($paged > 1) : ?>
                 <?php if ($first_last) : ?>
                     <li class="page-item">
-                        <a href="<?= get_pagenum_link(1) . $anchor; ?>" class="page-link" aria-label="<?php esc_attr_e('Première page', 'theme_base'); ?>" title="<?php esc_attr_e('Première page', 'theme_base'); ?>">
+                        <a href="<?= get_pagenum_link(1) . $anchor; ?>" class="page-link" aria-label="<?php esc_attr_e('Première page', 'lumiboo'); ?>" title="<?php esc_attr_e('Première page', 'lumiboo'); ?>">
                             <div class="img-container">
                                 <?= Base::inline_svg_from_attachment($double_chevron_left) ?: '&laquo;'; ?>
                             </div>
@@ -38,7 +38,7 @@ if ($previous_post) {
                     </li>
                 <?php endif; ?>
                 <li class="page-item">
-                    <a href="<?= $previous_post; ?>" class="page-link" aria-label="<?php esc_attr_e('Page précédente', 'theme_base'); ?>" title="<?php esc_attr_e('Page précédente', 'theme_base'); ?>">
+                    <a href="<?= $previous_post; ?>" class="page-link" aria-label="<?php esc_attr_e('Page précédente', 'lumiboo'); ?>" title="<?php esc_attr_e('Page précédente', 'lumiboo'); ?>">
                         <div class="img-container">
                             <?= Base::inline_svg_from_attachment($simple_chevron_left) ?: '&laquo;'; ?>
                         </div>
@@ -77,7 +77,7 @@ if ($previous_post) {
                     </li>
                 <?php endif; ?>
                 <li class="page-item <?= $link->isCurrent ? 'active' : ''; ?>">
-                    <a href="<?= esc_url($link->url) . $anchor; ?>" class="page-link" aria-label="<?php printf(esc_attr__('Page %d', 'theme_base'), (int) $link->page); ?>" title="<?php printf(esc_attr__('Page %d', 'theme_base'), (int) $link->page); ?>">
+                    <a href="<?= esc_url($link->url) . $anchor; ?>" class="page-link" aria-label="<?php printf(esc_attr__('Page %d', 'lumiboo'), (int) $link->page); ?>" title="<?php printf(esc_attr__('Page %d', 'lumiboo'), (int) $link->page); ?>">
                         <?= (int) $link->page; ?>
                     </a>
                 </li>
@@ -86,7 +86,7 @@ if ($previous_post) {
 
             <?php if ($paged !== $max_num_page) : ?>
                 <li class="page-item">
-                    <a href="<?= $next_post; ?>" class="page-link" aria-label="<?php esc_attr_e('Page suivante', 'theme_base'); ?>" title="<?php esc_attr_e('Page suivante', 'theme_base'); ?>">
+                    <a href="<?= $next_post; ?>" class="page-link" aria-label="<?php esc_attr_e('Page suivante', 'lumiboo'); ?>" title="<?php esc_attr_e('Page suivante', 'lumiboo'); ?>">
                         <div class="img-container">
                             <?= Base::inline_svg_from_attachment($simple_chevron_right) ?: '&rsaquo;'; ?>
                         </div>
@@ -94,7 +94,7 @@ if ($previous_post) {
                 </li>
                 <?php if ($first_last) : ?>
                     <li class="page-item">
-                        <a href="<?= get_pagenum_link($max_num_page) . $anchor; ?>" class="page-link" aria-label="<?php esc_attr_e('Dernière page', 'theme_base'); ?>" title="<?php esc_attr_e('Dernière page', 'theme_base'); ?>">
+                        <a href="<?= get_pagenum_link($max_num_page) . $anchor; ?>" class="page-link" aria-label="<?php esc_attr_e('Dernière page', 'lumiboo'); ?>" title="<?php esc_attr_e('Dernière page', 'lumiboo'); ?>">
                             <div class="img-container">
                                 <?= Base::inline_svg_from_attachment($double_chevron_right) ?: '&raquo;'; ?>
                             </div>

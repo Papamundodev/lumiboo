@@ -3,7 +3,7 @@
 use Theme_base\Base;
 
 $products = $args['products'] ?? [];
-$title = $args['title'] ?? __('Nos produits du moment', 'theme_base');
+$title = $args['title'] ?? __('Nos produits du moment', 'lumiboo');
 $description = $args['description'] ?? '';
 if (! is_array($products) || count($products) === 0) {
     return;

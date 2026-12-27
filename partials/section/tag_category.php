@@ -2,6 +2,8 @@
     $page_for_posts = (int) get_option('page_for_posts');
     $taxonomy = $args['taxonomy'] ?? 'category';
     $taxonomy_name = $args['taxonomy_name'] ?? 'category';
+    $taxonomy_object = get_taxonomy($taxonomy);
+    $taxonomy_label = $taxonomy_object instanceof WP_Taxonomy ? $taxonomy_object->labels->name : $taxonomy_name;
     ?>
 
 
@@ -38,7 +40,7 @@
         }
         ?>
         <div class="<?= $taxonomy_name; ?>-menu">
-            <h2 id="section-<?= $taxonomy_name; ?>-title"><?= __($taxonomy_name, 'theme_base'); ?></h2>
+            <h2 id="section-<?= $taxonomy_name; ?>-title"><?= esc_html($taxonomy_label); ?></h2>
             <?php foreach ($get_categories as $term) : ?>
                 <div class="<?= $taxonomy_name; ?>-preview">
                     <a href="<?= get_term_link($term); ?>">
@@ -48,7 +50,7 @@
             <?php endforeach; ?>
             <div class="<?= $taxonomy_name; ?>-preview active">
                 <a href="<?= get_permalink($page_for_posts); ?>">
-                    <h3 class="<?= $taxonomy_name; ?>-title"><?= __('Tout', 'theme_base'); ?></h3>
+                    <h3 class="<?= $taxonomy_name; ?>-title"><?= esc_html__('Tout', 'lumiboo'); ?></h3>
                 </a>
             </div>
         </div>

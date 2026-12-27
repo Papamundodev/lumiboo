@@ -45,7 +45,7 @@ $theme_template_name = basename(__FILE__, ".php");
         }
         ?>
         <div class="categories-menu">
-            <h2 id="section-categories-title"><?= __('Catégories de FAQ', 'theme_base'); ?></h2>
+            <h2 id="section-categories-title"><?= esc_html__('Catégories de FAQ', 'lumiboo'); ?></h2>
             <?php foreach ($get_categories as $category) : ?>
                 <div class="category-preview <?= isset($object->term_id) && $category->term_id === $object->term_id ? 'active' : ''; ?>">
                     <a href="<?= get_term_link($category); ?>">
@@ -55,7 +55,7 @@ $theme_template_name = basename(__FILE__, ".php");
             <?php endforeach; ?>
             <div class="category-preview">
                 <a href="<?= get_permalink(get_option('page_for_posts')); ?>">
-                    <h3 class="category-title"><?= __('Tout', 'theme_base'); ?></h3>
+                    <h3 class="category-title"><?= esc_html__('Tout', 'lumiboo'); ?></h3>
                 </a>
             </div>
         </div>
@@ -94,7 +94,7 @@ $theme_template_name = basename(__FILE__, ".php");
         ?>
         <button id="wrapper-reveal" class="wrapper-reveal btn">
             <div class="categories-menu">
-                <h2 id="section-tags-title"><?= __('Tags', 'theme_base'); ?></h2>
+                <h2 id="section-tags-title"><?= esc_html__('Tags', 'lumiboo'); ?></h2>
                 <?php foreach ($get_tags as $tag) : ?>
                     <div class="category-preview <?= isset($object->term_id) && $tag->term_id === $object->term_id ? 'active' : ''; ?>">
                         <a href="<?= get_term_link($tag); ?>">
@@ -104,7 +104,7 @@ $theme_template_name = basename(__FILE__, ".php");
                 <?php endforeach; ?>
                 <div class="category-preview">
                     <a href="<?= get_permalink(get_option('page_for_posts')); ?>">
-                        <h3 class="category-title"><?= __('Tout', 'theme_base'); ?></h3>
+                        <h3 class="category-title"><?= esc_html__('Tout', 'lumiboo'); ?></h3>
                     </a>
                 </div>
             </div>

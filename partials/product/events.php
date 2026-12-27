@@ -35,7 +35,7 @@ $section = $args['section_events'] ?? [];
                         <span><?= esc_html($label); ?></span>
                     </div>
                     <?php if ($url !== '') : ?>
-                        <a href="<?= esc_url($url); ?>" class="product-event-link" aria-label="<?= esc_attr(sprintf(__('Découvrir : %s', 'theme_base'), wp_strip_all_tags($label))); ?>"></a>
+                        <a href="<?= esc_url($url); ?>" class="product-event-link" aria-label="<?= esc_attr(sprintf(__('Découvrir : %s', 'lumiboo'), wp_strip_all_tags($label))); ?>"></a>
                     <?php endif; ?>
                 </li>
             <?php endforeach; ?>

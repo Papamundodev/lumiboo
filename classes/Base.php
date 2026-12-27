@@ -24,7 +24,7 @@ class Base
 
             add_theme_support('automatic-feed-links');
 
-            load_theme_textdomain('theme_base', get_template_directory() . '/languages');
+            load_theme_textdomain('lumiboo', get_template_directory() . '/languages');
 
             add_theme_support('lazy-loading-images');
 
@@ -68,58 +68,58 @@ class Base
             }
 
             acf_add_options_page([
-                'page_title'      => __('Footer', 'theme_base'),
-                'menu_title'      => __('Footer', 'theme_base'),
+                'page_title'      => __('Footer', 'lumiboo'),
+                'menu_title'      => __('Footer', 'lumiboo'),
                 'menu_slug'       => 'footer',
                 'capability'      => 'edit_posts',
                 'redirect'        => false,
                 'autoload'        => false,
-                'update_button'   => __('Mise à jour', 'theme_base'),
-                'updated_message' => __('Options mises à jour', 'theme_base'),
+                'update_button'   => __('Mise à jour', 'lumiboo'),
+                'updated_message' => __('Options mises à jour', 'lumiboo'),
             ]);
 
             acf_add_options_page([
-                'page_title'      => __('Theme', 'theme_base'),
-                'menu_title'      => __('Theme', 'theme_base'),
+                'page_title'      => __('Theme', 'lumiboo'),
+                'menu_title'      => __('Theme', 'lumiboo'),
                 'menu_slug'       => 'theme',
                 'capability'      => 'edit_posts',
                 'redirect'        => false,
                 'autoload'        => false,
-                'update_button'   => __('Mise à jour', 'theme_base'),
-                'updated_message' => __('Options mises à jour', 'theme_base'),
+                'update_button'   => __('Mise à jour', 'lumiboo'),
+                'updated_message' => __('Options mises à jour', 'lumiboo'),
             ]);
 
             acf_add_options_page([
-                'page_title'      => __('Pictogrammes', 'theme_base'),
-                'menu_title'      => __('Pictogrammes', 'theme_base'),
+                'page_title'      => __('Pictogrammes', 'lumiboo'),
+                'menu_title'      => __('Pictogrammes', 'lumiboo'),
                 'menu_slug'       => 'pictograms',
                 'capability'      => 'edit_posts',
                 'redirect'        => false,
                 'autoload'        => false,
-                'update_button'   => __('Mise à jour', 'theme_base'),
-                'updated_message' => __('Options mises à jour', 'theme_base'),
+                'update_button'   => __('Mise à jour', 'lumiboo'),
+                'updated_message' => __('Options mises à jour', 'lumiboo'),
             ]);
 
             acf_add_options_page([
-                'page_title'      => __('Formulaire', 'theme_base'),
-                'menu_title'      => __('Formulaire', 'theme_base'),
+                'page_title'      => __('Formulaire', 'lumiboo'),
+                'menu_title'      => __('Formulaire', 'lumiboo'),
                 'menu_slug'       => 'form',
                 'capability'      => 'edit_posts',
                 'redirect'        => false,
                 'autoload'        => false,
-                'update_button'   => __('Mise à jour', 'theme_base'),
-                'updated_message' => __('Options mises à jour', 'theme_base'),
+                'update_button'   => __('Mise à jour', 'lumiboo'),
+                'updated_message' => __('Options mises à jour', 'lumiboo'),
             ]);
 
             acf_add_options_page([
-                'page_title'      => __('Lumiboo', 'theme_base'),
-                'menu_title'      => __('Lumiboo', 'theme_base'),
+                'page_title'      => __('Lumiboo', 'lumiboo'),
+                'menu_title'      => __('Lumiboo', 'lumiboo'),
                 'menu_slug'       => 'lumiboo-settings',
                 'capability'      => 'manage_options',
                 'redirect'        => false,
                 'autoload'        => false,
-                'update_button'   => __('Mise à jour', 'theme_base'),
-                'updated_message' => __('Options mises à jour', 'theme_base'),
+                'update_button'   => __('Mise à jour', 'lumiboo'),
+                'updated_message' => __('Options mises à jour', 'lumiboo'),
             ]);
         });
     }
@@ -135,16 +135,16 @@ class Base
 
             $post_cat = get_taxonomy('category');
             if ($post_cat && isset($post_cat->labels)) {
-                $post_cat->labels->name          = __('Post categories', 'theme_base');
-                $post_cat->labels->singular_name = __('Post category', 'theme_base');
-                $post_cat->labels->menu_name     = __('Post categories', 'theme_base');
+                $post_cat->labels->name          = __('Post categories', 'lumiboo');
+                $post_cat->labels->singular_name = __('Post category', 'lumiboo');
+                $post_cat->labels->menu_name     = __('Post categories', 'lumiboo');
             }
 
             $product_cat = get_taxonomy('product_cat');
             if ($product_cat && isset($product_cat->labels)) {
-                $product_cat->labels->name          = __('Product categories', 'theme_base');
-                $product_cat->labels->singular_name = __('Product category', 'theme_base');
-                $product_cat->labels->menu_name     = __('Product categories', 'theme_base');
+                $product_cat->labels->name          = __('Product categories', 'lumiboo');
+                $product_cat->labels->singular_name = __('Product category', 'lumiboo');
+                $product_cat->labels->menu_name     = __('Product categories', 'lumiboo');
             }
         }, 100);
     }
@@ -281,13 +281,15 @@ class Base
 
     public function registerMenus(): void
     {
-        register_nav_menus([
-            'header' => __('Header', 'theme_base'),
-            'footer-products' => __('Footer Products', 'theme_base'),
-            'footer-help' => __('Footer Help', 'theme_base'),
-            'footer-contact' => __('Footer Contact', 'theme_base'),
-            'footer-copyright' => __('Footer Copyright', 'theme_base'),
-        ]);
+        add_action('after_setup_theme', function () {
+            register_nav_menus([
+                'header' => __('Header', 'lumiboo'),
+                'footer-products' => __('Footer Products', 'lumiboo'),
+                'footer-help' => __('Footer Help', 'lumiboo'),
+                'footer-contact' => __('Footer Contact', 'lumiboo'),
+                'footer-copyright' => __('Footer Copyright', 'lumiboo'),
+            ]);
+        }, 100);
     }
 
     public function allowSVGUploads(): void
@@ -386,7 +388,7 @@ class Base
         $links = [];
         $home_link = [
             'url' => home_url(),
-            'text' => 'Accueil'
+            'text' => __('Accueil', 'lumiboo')
         ];
         array_push($links, $home_link);
         $page_for_posts = (int) get_option('page_for_posts');
@@ -566,9 +568,9 @@ class Base
     {
         add_action('widgets_init', function () {
             register_sidebar(array(
-                'name'          => __('Trustindex', 'theme_base'),
+                'name'          => __('Trustindex', 'lumiboo'),
                 'id'            => 'trustindex',
-                'description'   => __('Zone pour le widget Trustindex (avis Google).', 'theme_base'),
+                'description'   => __('Zone pour le widget Trustindex (avis Google).', 'lumiboo'),
                 'before_widget' => '<div class="trustindex-widget">',
                 'after_widget'  => '</div>',
                 'before_title'  => '<h2 class="trustindex-widget-title">',
@@ -581,9 +583,9 @@ class Base
     {
         add_action('widgets_init', function () {
             register_sidebar(array(
-                'name'          => __('Trustindex Product Premium', 'theme_base'),
+                'name'          => __('Trustindex Product Premium', 'lumiboo'),
                 'id'            => 'trustindex_product_premium',
-                'description'   => __('Zone pour le widget Trustindex (avis Google).', 'theme_base'),
+                'description'   => __('Zone pour le widget Trustindex (avis Google).', 'lumiboo'),
                 'before_widget' => '<div class="trustindex-product-premium-widget">',
                 'after_widget'  => '</div>',
                 'before_title'  => '<h2 class="trustindex-product-premium-widget-title">',
@@ -596,9 +598,9 @@ class Base
     {
         add_action('widgets_init', function () {
             register_sidebar(array(
-                'name'          => __('Trustindex Product Studio', 'theme_base'),
+                'name'          => __('Trustindex Product Studio', 'lumiboo'),
                 'id'            => 'trustindex_product_studio',
-                'description'   => __('Zone pour le widget Trustindex (avis Google).', 'theme_base'),
+                'description'   => __('Zone pour le widget Trustindex (avis Google).', 'lumiboo'),
                 'before_widget' => '<div class="trustindex-product-studio-widget">',
                 'after_widget'  => '</div>',
                 'before_title'  => '<h2 class="trustindex-product-studio-widget-title">',
@@ -636,11 +638,12 @@ class Base
         $chars_count = strlen($clean_content);
         $minutes = ceil($chars_count / $chars_per_minute);
 
-        if ($minutes <= 1) {
-            return __('1 min read', 'theme_base');
-        } else {
-            return sprintf(__('%d min read', 'theme_base'), $minutes);
-        }
+        $minutes = (int) $minutes;
+
+        return sprintf(
+            _n('%d min de lecture', '%d min de lecture', $minutes, 'lumiboo'),
+            $minutes
+        );
     }
 
     public static function pagination(?\WP_Query $query = null): array

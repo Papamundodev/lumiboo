@@ -32,8 +32,8 @@ usort($bookings, static function (array $a, array $b): int {
 
 <section class="section-personalisation" aria-labelledby="section-personalisation-title">
 
-    <a href="<?php echo esc_url(home_url('/my-account')); ?>">
-        <?php _e('Retour à la liste des réservations', 'theme_base'); ?>
+    <a href="<?php echo esc_url(function_exists('wc_get_page_permalink') ? (string) wc_get_page_permalink('myaccount') : home_url('/my-account')); ?>">
+        <?php esc_html_e('Retour à la liste des réservations', 'lumiboo'); ?>
     </a>
 
     <div class="section-header">

@@ -13,7 +13,7 @@ class Taxonomy
     private array $labels;
     private array $args;
 
-    public function __construct(string $domain = "theme_base", string $slug = "product_category", string $singular = "Categorie", string $plural = "Categories", array $cpt_slug = array('product'))
+    public function __construct(string $domain = "lumiboo", string $slug = "product_category", string $singular = "Categorie", string $plural = "Categories", array $cpt_slug = array('product'))
     {
         $this->slug = $slug;
         $this->singular = $singular;

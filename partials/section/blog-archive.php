@@ -17,7 +17,7 @@ $empty_message = $args['empty_message'] ?? '';
 <?php endif; ?>
 
 <?php if (!empty($terms)) : ?>
-    <section class="section-taxonomies" aria-label="<?= esc_attr__('Tags', 'theme_base'); ?>">
+    <section class="section-taxonomies" aria-label="<?= esc_attr__('Tags', 'lumiboo'); ?>">
         <div class="container">
             <ul class="tags-list">
                 <?php foreach ($terms as $term) : ?>

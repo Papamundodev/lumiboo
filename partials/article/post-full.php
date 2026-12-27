@@ -23,7 +23,7 @@ if (empty($section_intro['image']) && $featured_image_id) {
 <?php get_template_part('partials/section/intro', null, ['section_intro' => $section_intro, 'reverse' => true, 'meta' => $meta, 'excerpt' => $excerpt]); ?>
 
 
-<section aria-label="<?= esc_attr__('Contenu de l\'article', 'theme_base'); ?>" class="section-post-content">
+<section aria-label="<?= esc_attr__('Contenu de l\'article', 'lumiboo'); ?>" class="section-post-content">
     <div class="container">
         <?php if (!empty($tags)) : ?>
             <ul class="tags-list">

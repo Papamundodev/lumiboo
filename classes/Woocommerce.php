@@ -188,7 +188,7 @@ class Woocommerce
                 $formatted_meta[] = (object) [
                     'key'           => '',
                     'value'         => '',
-                    'display_key'   => __('Date de l’événement', 'theme_base'),
+                    'display_key'   => __('Date de l’événement', 'lumiboo'),
                     'display_value' => yith_wcbk_date($from),
                 ];
             }
@@ -459,7 +459,7 @@ class Woocommerce
 
     public static function relatedProductsTitle(array $args = []): string
     {
-        $title = $args['title'] ?? __('Our other products', 'theme_base');
+        $title = $args['title'] ?? __('Nos autres produits', 'lumiboo');
 
         return (string) apply_filters('theme_base_related_products_title', $title, $args);
     }
@@ -502,7 +502,7 @@ class Woocommerce
         $class = (string) ($args['class'] ?? '');
 
         if (str_ends_with($id, '--formatted') && str_contains($class, 'yith-wcbk-booking-start-date')) {
-            $args['custom_attributes'] = 'readonly placeholder="' . esc_attr__('Calendrier', 'theme_base') . '"';
+            $args['custom_attributes'] = 'readonly placeholder="' . esc_attr__('Calendrier', 'lumiboo') . '"';
         }
 
         return $args;

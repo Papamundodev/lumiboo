@@ -12,7 +12,7 @@ $product_id = get_the_ID();
 ?>
 
 <?php if (!empty($section['left_link']['url']) || !empty($section['right_link']['url']) || is_active_sidebar('trustindex')) : ?>
-    <section class="section-product-reassurance" aria-label="<?= esc_attr__('Réassurance', 'theme_base'); ?>">
+    <section class="section-product-reassurance" aria-label="<?= esc_attr__('Réassurance', 'lumiboo'); ?>">
         <div class="container">
             <ul class="reassurance-list">
                 <?php foreach ($links as $index => $item) : ?>

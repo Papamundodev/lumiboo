@@ -9,7 +9,7 @@ $blog_intro = get_field('section_intro', (int) get_option('page_for_posts')) ?: 
     <?php get_template_part('partials/section/blog-archive', null, [
         'section_intro' => [
             'title' => $author instanceof WP_User ? $author->display_name : '',
-            'wysiwyg' => $author instanceof WP_User && $author->description ? $author->description : sprintf(__('Tous les conseils écrits par %s.', 'theme_base'), $author->display_name ?? ''),
+            'wysiwyg' => $author instanceof WP_User && $author->description ? $author->description : sprintf(__('Tous les conseils écrits par %s.', 'lumiboo'), $author->display_name ?? ''),
             'image' => $blog_intro['image'] ?? null,
         ],
         'label' => $author->display_name ?? '',

@@ -264,8 +264,8 @@ class Delivery
         $state = self::orderState($order);
         if ($state === null || empty($state['editable'])) {
             $message = is_array($state) && ! empty($state['deadline_locked']) && empty($state['is_past']) && empty($state['finalized'])
-                ? __('L’adresse de livraison ne peut plus être modifiée en ligne depuis J−7.', 'theme_base')
-                : __('Cette adresse de livraison ne peut plus être modifiée directement.', 'theme_base');
+                ? __('L’adresse de livraison ne peut plus être modifiée en ligne depuis J−7.', 'lumiboo')
+                : __('Cette adresse de livraison ne peut plus être modifiée directement.', 'lumiboo');
 
             self::$errors[$order_id] = [$message];
             return;
@@ -276,7 +276,7 @@ class Delivery
         $errors    = [];
 
         if ($country === '' || ! isset($countries[$country])) {
-            $errors[] = __('Veuillez sélectionner un pays de livraison valide.', 'theme_base');
+            $errors[] = __('Veuillez sélectionner un pays de livraison valide.', 'lumiboo');
             $country  = (string) ($order->get_shipping_country() ?: WC()->countries->get_base_country());
         }
 
@@ -296,7 +296,7 @@ class Delivery
             $label = wp_strip_all_tags((string) ($field['label'] ?? $key));
 
             if (! empty($field['required']) && $value === '') {
-                $errors[] = sprintf(__('%s est un champ obligatoire.', 'theme_base'), $label);
+                $errors[] = sprintf(__('%s est un champ obligatoire.', 'lumiboo'), $label);
                 continue;
             }
 
@@ -305,10 +305,10 @@ class Delivery
                     if ($rule === 'postcode') {
                         $value = wc_format_postcode($value, $country);
                         if (! \WC_Validation::is_postcode($value, $country)) {
-                            $errors[] = __('Veuillez saisir un code postal valide.', 'theme_base');
+                            $errors[] = __('Veuillez saisir un code postal valide.', 'lumiboo');
                         }
                     } elseif ($rule === 'phone' && ! \WC_Validation::is_phone($value, $country)) {
-                        $errors[] = sprintf(__('%s n’est pas un numéro de téléphone valide.', 'theme_base'), $label);
+                        $errors[] = sprintf(__('%s n’est pas un numéro de téléphone valide.', 'lumiboo'), $label);
                     }
                 }
             }
@@ -334,7 +334,7 @@ class Delivery
         $after = $order->get_formatted_shipping_address();
         if ($before !== $after) {
             $order->add_order_note(sprintf(
-                __('Adresse de livraison modifiée par le client : %s', 'theme_base'),
+                __('Adresse de livraison modifiée par le client : %s', 'lumiboo'),
                 wp_strip_all_tags(str_replace('<br/>', ', ', (string) $after))
             ));
         }

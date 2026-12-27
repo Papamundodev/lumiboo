@@ -40,12 +40,12 @@ $right_arrow = get_field('right_arrow', 'option');
                         <?php if (count($items) > 1) : ?>
                             <div class="wrapper-button-container">
                                 <div class="slide-button-container">
-                                    <button class="slide-button-prev slide-button btn" data-slider-prev-carrousel-left aria-label="<?= esc_attr__('Image précédente', 'theme_base'); ?>" title="<?= esc_attr__('Image précédente', 'theme_base'); ?>">
+                                    <button class="slide-button-prev slide-button btn" data-slider-prev-carrousel-left aria-label="<?= esc_attr__('Image précédente', 'lumiboo'); ?>" title="<?= esc_attr__('Image précédente', 'lumiboo'); ?>">
                                         <?= Base::inline_svg_from_attachment($left_arrow) ?: Base::inline_svg('arrow-left.svg'); ?>
                                     </button>
                                 </div>
                                 <div class="slide-button-container">
-                                    <button class="slide-button-next slide-button btn" data-slider-next-carrousel-left aria-label="<?= esc_attr__('Image suivante', 'theme_base'); ?>" title="<?= esc_attr__('Image suivante', 'theme_base'); ?>">
+                                    <button class="slide-button-next slide-button btn" data-slider-next-carrousel-left aria-label="<?= esc_attr__('Image suivante', 'lumiboo'); ?>" title="<?= esc_attr__('Image suivante', 'lumiboo'); ?>">
                                         <?= Base::inline_svg_from_attachment($right_arrow) ?: Base::inline_svg('arrow-right.svg'); ?>
                                     </button>
                                 </div>

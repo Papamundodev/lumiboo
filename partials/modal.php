@@ -3,7 +3,7 @@
 use Theme_base\Base;
 
 $id      = isset($args['id']) ? sanitize_html_class((string) $args['id']) : '';
-$label   = isset($args['label']) && $args['label'] !== '' ? (string) $args['label'] : __('Modal', 'theme_base');
+$label   = isset($args['label']) && $args['label'] !== '' ? (string) $args['label'] : __('Modal', 'lumiboo');
 $type    = isset($args['type']) ? (string) $args['type'] : 'wysiwyg';
 $partial = isset($args['partial']) ? (string) $args['partial'] : '';
 $content = isset($args['content']) ? (string) $args['content'] : '';
@@ -39,7 +39,7 @@ if ($partial === '') {
 ?>
 <dialog id="<?= esc_attr($id); ?>" class="popover" aria-label="<?= esc_attr($label); ?>">
     <div class="popover-header">
-        <button type="button" data-modal-close aria-label="<?= esc_attr__('Fermer', 'theme_base'); ?>">
+        <button type="button" data-modal-close aria-label="<?= esc_attr__('Fermer', 'lumiboo'); ?>">
             <?= Base::inline_svg_from_attachment($close_icon) ?: Base::inline_svg('close.svg'); ?>
         </button>
     </div>

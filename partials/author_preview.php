@@ -18,7 +18,7 @@ $linkedin_icon = get_field('linkedin_icon', "options");
 $author_image = get_avatar($author_id, 120, '', $author->display_name, ['class' => 'author-preview-avatar']);
 ?>
 
-<section class="author-preview" aria-label="<?= esc_attr__('Auteur de l\'article', 'theme_base'); ?>">
+<section class="author-preview" aria-label="<?= esc_attr__('Auteur de l\'article', 'lumiboo'); ?>">
     <div class="container">
         <div class="author-preview-card">
             <?php if (!empty($author_image) && !is_wp_error($author_image)) : ?>

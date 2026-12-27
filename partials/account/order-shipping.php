@@ -31,7 +31,7 @@ $formatted = $order->get_formatted_shipping_address() ?: $order->get_formatted_b
         <h2 id="lumiboo-shipping-title" class="section-title"><?php echo esc_html($title); ?></h2>
         <?php if ($editable) : ?>
             <div class="content-wysiwyg">
-                <?php echo wpautop(Personalisation::text('shipping_open_intro', "Vous pouvez modifier votre adresse de livraison jusqu'à 7 jours avant votre événement")); ?>
+                <?php echo wp_kses_post(wpautop(Personalisation::text('shipping_open_intro', "Vous pouvez modifier votre adresse de livraison jusqu'à 7 jours avant votre événement"))); ?>
             </div>
         <?php endif; ?>
     </div>
@@ -40,7 +40,7 @@ $formatted = $order->get_formatted_shipping_address() ?: $order->get_formatted_b
         <div class="form-messages" role="status">
             <div class="form-success form-message">
                 <div class="form-message-content">
-                    <p><?php esc_html_e('Adresse de livraison enregistrée.', 'theme_base'); ?></p>
+                    <p><?php esc_html_e('Adresse de livraison enregistrée.', 'lumiboo'); ?></p>
                 </div>
             </div>
         </div>
@@ -75,7 +75,7 @@ $formatted = $order->get_formatted_shipping_address() ?: $order->get_formatted_b
             </div>
 
             <p class="lumiboo-order-shipping-actions">
-                <button type="submit" class="button"><?php esc_html_e('Enregistrer l’adresse', 'theme_base'); ?></button>
+                <button type="submit" class="button"><?php esc_html_e('Enregistrer l’adresse', 'lumiboo'); ?></button>
             </p>
         </form>
     <?php else : ?>
@@ -89,23 +89,23 @@ $formatted = $order->get_formatted_shipping_address() ?: $order->get_formatted_b
                 if ($deadline_locked && ! $is_past && ! $finalized) {
                     if ($deadline instanceof DateTimeImmutable) {
                         echo esc_html(sprintf(
-                            __('L’adresse de livraison ne peut plus être modifiée en ligne depuis J−7 (%s à 00h00).', 'theme_base'),
+                            __('L’adresse de livraison ne peut plus être modifiée en ligne depuis J−7 (%s à 00h00).', 'lumiboo'),
                             wp_date((string) get_option('date_format'), $deadline->getTimestamp())
                         ));
                     } else {
-                        esc_html_e('L’adresse de livraison ne peut plus être modifiée en ligne depuis J−7.', 'theme_base');
+                        esc_html_e('L’adresse de livraison ne peut plus être modifiée en ligne depuis J−7.', 'lumiboo');
                     }
                 } elseif ($finalized && ! $is_past) {
-                    esc_html_e('L’expédition de cette commande étant déjà finalisée, l’adresse de livraison ne peut plus être modifiée en ligne.', 'theme_base');
+                    esc_html_e('L’expédition de cette commande étant déjà finalisée, l’adresse de livraison ne peut plus être modifiée en ligne.', 'lumiboo');
                 } else {
-                    esc_html_e('L’adresse de livraison de cette commande ne peut plus être modifiée en ligne.', 'theme_base');
+                    esc_html_e('L’adresse de livraison de cette commande ne peut plus être modifiée en ligne.', 'lumiboo');
                 }
                 ?>
                 <?php if ($contact_link !== []) : ?>
-                    <?php esc_html_e('Pour toute demande,', 'theme_base'); ?>
-                    <a href="<?php echo esc_url($contact_link['url']); ?>" <?php echo ! empty($contact_link['target']) ? 'target="' . esc_attr($contact_link['target']) . '" rel="noopener"' : ''; ?>><?php echo esc_html((string) ($contact_link['title'] ?? __('contactez notre service client.', 'theme_base'))); ?></a>
+                    <?php esc_html_e('Pour toute demande,', 'lumiboo'); ?>
+                    <a href="<?php echo esc_url($contact_link['url']); ?>" <?php echo ! empty($contact_link['target']) ? 'target="' . esc_attr($contact_link['target']) . '" rel="noopener"' : ''; ?>><?php echo esc_html((string) ($contact_link['title'] ?? __('contactez notre service client.', 'lumiboo'))); ?></a>
                 <?php else : ?>
-                    <?php esc_html_e('Pour toute demande, veuillez contacter notre service client.', 'theme_base'); ?>
+                    <?php esc_html_e('Pour toute demande, veuillez contacter notre service client.', 'lumiboo'); ?>
                 <?php endif; ?>
             </p>
         </div>

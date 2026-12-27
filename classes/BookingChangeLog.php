@@ -39,7 +39,7 @@ class BookingChangeLog
         if ($before['prints'] !== $after['prints']) {
             $changes[] = sprintf(
                 /* translators: 1: previous formula, 2: new formula. */
-                __('Formule modifiée : %1$s → %2$s', 'theme_base'),
+                __('Formule modifiée : %1$s → %2$s', 'lumiboo'),
                 Impressions::marketingLabel($before['prints']) ?? '—',
                 Impressions::marketingLabel($after['prints']) ?? '—'
             );
@@ -48,7 +48,7 @@ class BookingChangeLog
         if ($before['studio'] !== $after['studio']) {
             $changes[] = sprintf(
                 /* translators: 1: previous state, 2: new state. */
-                __('Option entreprise : %1$s → %2$s', 'theme_base'),
+                __('Option entreprise : %1$s → %2$s', 'lumiboo'),
                 self::stateLabel($before['studio']),
                 self::stateLabel($after['studio'])
             );
@@ -72,7 +72,7 @@ class BookingChangeLog
 
         $order->add_order_note(sprintf(
             /* translators: 1: booking ID, 2: list of changes. */
-            __('Réservation #%1$d — %2$s. Vérifier les éventuelles conséquences financières.', 'theme_base'),
+            __('Réservation #%1$d — %2$s. Vérifier les éventuelles conséquences financières.', 'lumiboo'),
             $booking_id,
             implode(' ; ', $changes)
         ));
@@ -99,6 +99,6 @@ class BookingChangeLog
 
     private static function stateLabel(int $state): string
     {
-        return $state === 1 ? __('activée', 'theme_base') : __('désactivée', 'theme_base');
+        return $state === 1 ? __('activée', 'lumiboo') : __('désactivée', 'lumiboo');
     }
 }

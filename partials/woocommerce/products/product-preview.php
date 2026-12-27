@@ -52,7 +52,7 @@ $product_preview_hook = get_field('product_preview_hook', $product->get_id()) ??
     <?php endif; ?>
     <div class="button-container">
         <div class="button-background-primary">
-            <a href="<?= $product->get_permalink(); ?>" class="btn"><?= __('Voir le produit', 'theme_base'); ?></a>
+            <a href="<?= $product->get_permalink(); ?>" class="btn"><?= esc_html__('Voir le produit', 'lumiboo'); ?></a>
         </div>
     </div>
 </div>

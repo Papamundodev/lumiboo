@@ -117,11 +117,11 @@ $add_to_cart_classes = implode(' ', array_filter($add_to_cart_classes));
 	?>
 	<div class="lumiboo-booking-total">
 		<div id="wapo-total-price-table" class="lumiboo-booking-total__price">
-			<span class="lumiboo-booking-total__label"><?php esc_html_e('Total', 'theme_base'); ?></span>
+			<span class="lumiboo-booking-total__label"><?php esc_html_e('Total', 'lumiboo'); ?></span>
 			<span id="wapo-total-order-price" class="lumiboo-booking-total__amount"><?php echo wp_kses_post(wc_price((float) $product->get_price())); ?></span>
 		</div>
 		<button type="submit" class="<?php echo esc_attr($add_to_cart_classes); ?>"
-			disabled><?php esc_html_e('Réserver', 'theme_base'); ?></button>
+			disabled><?php esc_html_e('Réserver', 'lumiboo'); ?></button>
 	</div>
 
 	<?php

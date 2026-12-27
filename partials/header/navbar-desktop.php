@@ -28,7 +28,7 @@ $is_current_page = static function (array $node) use ($current_post_id): bool {
 
 
 <?php if (is_array($menu_items) && count($menu_items) > 0): ?>
-    <nav id="navmenu-<?= esc_attr($theme_location) ?>" class="navmenu navmenu-desktop" aria-label="<?= esc_attr__('Navigation principale', 'theme_base') ?>">
+    <nav id="navmenu-<?= esc_attr($theme_location) ?>" class="navmenu navmenu-desktop" aria-label="<?= esc_attr__('Navigation principale', 'lumiboo') ?>">
         <ul class="">
             <?php foreach ($menu_items as $item): ?>
                 <?php if (empty($item['children'])): ?>
@@ -109,7 +109,7 @@ $is_current_page = static function (array $node) use ($current_post_id): bool {
                                                         <a href="<?= esc_url(wc_get_page_permalink('shop')) ?>"
                                                             class="btn"
                                                             <?= !empty($megamenu_link['target']) ? 'target="' . esc_attr($megamenu_link['target']) . '"' : ''; ?>
-                                                            <?= ($megamenu_link['target'] ?? '') === '_blank' ? 'rel="noopener"' : ''; ?>><?= __('Voir tous nos photobooths', 'theme_base') ?></a>
+                                                            <?= ($megamenu_link['target'] ?? '') === '_blank' ? 'rel="noopener"' : ''; ?>><?= esc_html__('Voir tous nos photobooths', 'lumiboo') ?></a>
                                                     </div>
                                                 </div>
                                             </li>
@@ -129,7 +129,7 @@ $is_current_page = static function (array $node) use ($current_post_id): bool {
                             type="button"
                             class="dropdown-title btn nav-link"
                             aria-expanded="false"
-                            aria-controls="<?= esc_attr($contact_panel_id) ?>"><?= __('Contact', 'theme_base') ?></button>
+                            aria-controls="<?= esc_attr($contact_panel_id) ?>"><?= esc_html__('Contact', 'lumiboo') ?></button>
                         <div class="dropdown-menu" id="<?= esc_attr($contact_panel_id) ?>" hidden>
                             <ul class="">
                                 <li class="nav-contact">

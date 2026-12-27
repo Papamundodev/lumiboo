@@ -16,7 +16,7 @@ $section_products = get_field('section_products', (int) get_option('page_for_pos
                 'wysiwyg' => wp_get_attachment_caption($attachment_id) ?: '',
                 'button' => [
                     'url' => wp_get_attachment_url($attachment_id),
-                    'title' => __('Voir le fichier', 'theme_base'),
+                    'title' => __('Voir le fichier', 'lumiboo'),
                     'target' => '_blank',
                 ],
                 'image' => $is_image ? [
@@ -29,7 +29,7 @@ $section_products = get_field('section_products', (int) get_option('page_for_pos
         ]); ?>
 
         <?php if (!empty($description)) : ?>
-            <section aria-label="<?= esc_attr__('Description du fichier', 'theme_base'); ?>" class="section-post-content">
+            <section aria-label="<?= esc_attr__('Description du fichier', 'lumiboo'); ?>" class="section-post-content">
                 <div class="container">
                     <div class="content-wysiwyg">
                         <?= apply_filters('the_content', $description); ?>

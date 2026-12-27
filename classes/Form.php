@@ -79,25 +79,25 @@ class Form
         };
 
         $default_labels = [
-            'block_request'         => __('Votre demande', 'theme_base'),
-            'block_contact'         => __('Vos coordonnées', 'theme_base'),
-            'first_name'            => __('Prénom', 'theme_base'),
-            'last_name'             => __('Nom', 'theme_base'),
-            'company'               => __('Entreprise', 'theme_base'),
-            'email'                 => __('Email', 'theme_base'),
-            'phone'                 => __('Téléphone', 'theme_base'),
-            'address'               => __('Adresse', 'theme_base'),
-            'event_type'            => __('Type d\'événement', 'theme_base'),
-            'lumiboo_premium_count' => __('Nombre de Lumiboo Premium souhaités', 'theme_base'),
-            'premium_formula'       => __('Formule Premium souhaitée', 'theme_base'),
-            'lumiboo_nova_count'    => __('Nombre de Lumiboo Nova souhaités', 'theme_base'),
-            'lumiboo_studio_count'  => __('Nombre de Lumiboo Studio souhaités', 'theme_base'),
-            'days_count'            => __('Nombre de jours d’utilisation', 'theme_base'),
-            'date_from'             => __('Du', 'theme_base'),
-            'date_to'               => __('Au', 'theme_base'),
-            'delivery_address'      => __('Adresse de livraison', 'theme_base'),
-            'message'               => __('Besoin de nous communiquer d\'autres informations ?', 'theme_base'),
-            'submit'                => __('Envoyer', 'theme_base'),
+            'block_request'         => __('Votre demande', 'lumiboo'),
+            'block_contact'         => __('Vos coordonnées', 'lumiboo'),
+            'first_name'            => __('Prénom', 'lumiboo'),
+            'last_name'             => __('Nom', 'lumiboo'),
+            'company'               => __('Entreprise', 'lumiboo'),
+            'email'                 => __('Email', 'lumiboo'),
+            'phone'                 => __('Téléphone', 'lumiboo'),
+            'address'               => __('Adresse', 'lumiboo'),
+            'event_type'            => __('Type d\'événement', 'lumiboo'),
+            'lumiboo_premium_count' => __('Nombre de Lumiboo Premium souhaités', 'lumiboo'),
+            'premium_formula'       => __('Formule Premium souhaitée', 'lumiboo'),
+            'lumiboo_nova_count'    => __('Nombre de Lumiboo Nova souhaités', 'lumiboo'),
+            'lumiboo_studio_count'  => __('Nombre de Lumiboo Studio souhaités', 'lumiboo'),
+            'days_count'            => __('Nombre de jours d’utilisation', 'lumiboo'),
+            'date_from'             => __('Du', 'lumiboo'),
+            'date_to'               => __('Au', 'lumiboo'),
+            'delivery_address'      => __('Adresse de livraison', 'lumiboo'),
+            'message'               => __('Besoin de nous communiquer d\'autres informations ?', 'lumiboo'),
+            'submit'                => __('Envoyer', 'lumiboo'),
         ];
 
         $raw_labels = $get_opt('sr_labels');
@@ -114,9 +114,16 @@ class Form
         $raw_title = $get_opt('sr_title');
         $title = (is_string($raw_title) && trim($raw_title) !== '')
             ? trim($raw_title)
-            : __('Demandes spéciales', 'theme_base');
+            : __('Demandes spéciales', 'lumiboo');
 
-        $default_intro = "<p>Tu organises un événement de grande envergure nécessitant plusieurs Lumiboo ou sur plusieurs jours?</p>\n<p>Remplis ce formulaire pour obtenir un devis avantageux. Le tarif de location est dégressif <strong>dès le deuxième jour.</strong></p>";
+        $default_intro = sprintf(
+            "<p>%s</p>\n<p>%s</p>",
+            __('Tu organises un événement de grande envergure nécessitant plusieurs Lumiboo ou sur plusieurs jours?', 'lumiboo'),
+            sprintf(
+                __('Remplis ce formulaire pour obtenir un devis avantageux. Le tarif de location est dégressif %s', 'lumiboo'),
+                '<strong>' . __('dès le deuxième jour.', 'lumiboo') . '</strong>'
+            )
+        );
         $raw_intro = $get_opt('sr_intro');
         $intro = (is_string($raw_intro) && trim($raw_intro) !== '')
             ? $raw_intro
@@ -125,7 +132,7 @@ class Form
         $raw_success = $get_opt('sr_success_message');
         $success_message = (is_string($raw_success) && trim($raw_success) !== '')
             ? trim($raw_success)
-            : __('Votre demande a été envoyée avec succès. Nous vous répondrons bientôt.', 'theme_base');
+            : __('Votre demande a été envoyée avec succès. Nous vous répondrons bientôt.', 'lumiboo');
 
         return [
             'title'           => $title,

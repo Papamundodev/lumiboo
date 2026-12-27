@@ -28,12 +28,12 @@ if (! is_array($related_products) || count($related_products) === 0) {
         <?php if (count($related_products) > 2) : ?>
             <div class="wrapper-button-container">
                 <div class="slide-button-container">
-                    <button class="slide-button-prev slide-button btn" data-slider-prev-related-products aria-label="<?= esc_attr__('Produits similaires précédent', 'theme_base'); ?>" title="<?= esc_attr__('Produits similaires précédent', 'theme_base'); ?>">
+                    <button class="slide-button-prev slide-button btn" data-slider-prev-related-products aria-label="<?= esc_attr__('Produits similaires précédent', 'lumiboo'); ?>" title="<?= esc_attr__('Produits similaires précédent', 'lumiboo'); ?>">
                         <?= Base::inline_svg('arrow-left.svg'); ?>
                     </button>
                 </div>
                 <div class="slide-button-container">
-                    <button class="slide-button-next slide-button btn" data-slider-next-related-products aria-label="<?= esc_attr__('Produits similaires suivant', 'theme_base'); ?>" title="<?= esc_attr__('Produits similaires suivant', 'theme_base'); ?>">
+                    <button class="slide-button-next slide-button btn" data-slider-next-related-products aria-label="<?= esc_attr__('Produits similaires suivant', 'lumiboo'); ?>" title="<?= esc_attr__('Produits similaires suivant', 'lumiboo'); ?>">
                         <?= Base::inline_svg('arrow-right.svg'); ?>
                     </button>
                 </div>

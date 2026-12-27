@@ -16,7 +16,7 @@ if ($is_special_request) {
     $form_success = isset($_GET['sr_success']);
     $success_text = isset($args['success_message']) && is_string($args['success_message']) && $args['success_message'] !== ''
         ? $args['success_message']
-        : __('Votre demande a été envoyée avec succès. Nous vous répondrons bientôt.', 'theme_base');
+        : __('Votre demande a été envoyée avec succès. Nous vous répondrons bientôt.', 'lumiboo');
     $messages_id = 'sr-form-messages';
 } else {
     $form_errors = [];
@@ -27,7 +27,7 @@ if ($is_special_request) {
         ? sanitize_key(wp_unslash($_GET['form_error']))
         : '';
     $form_success = isset($_GET['form_success']);
-    $success_text = __('Votre message a été envoyé avec succès. Nous vous répondrons bientôt.', 'theme_base');
+    $success_text = __('Votre message a été envoyé avec succès. Nous vous répondrons bientôt.', 'lumiboo');
     $messages_id = 'cf-form-messages';
 }
 
@@ -36,24 +36,24 @@ if (empty($form_errors) && $form_error === '' && !$form_success) {
 }
 
 $error_messages_map = [
-    'name'            => __('Veuillez entrer un nom valide.', 'theme_base'),
-    'first_name'      => __('Veuillez entrer un prénom valide.', 'theme_base'),
-    'last_name'       => __('Veuillez entrer un nom valide.', 'theme_base'),
-    'company'         => __('Le nom de l\'entreprise est trop long.', 'theme_base'),
-    'email'           => __('Veuillez entrer une adresse email valide.', 'theme_base'),
-    'phone'           => __('Veuillez entrer un numéro de téléphone valide.', 'theme_base'),
-    'address'         => __('Veuillez entrer une adresse valide.', 'theme_base'),
-    'event_type'            => __('Le type d\'événement est trop long.', 'theme_base'),
-    'lumiboo_premium_count' => __('Veuillez sélectionner un nombre de Lumiboo Premium valide.', 'theme_base'),
-    'premium_formula'       => __('Veuillez sélectionner une formule Premium valide.', 'theme_base'),
-    'lumiboo_nova_count'    => __('Veuillez sélectionner un nombre de Lumiboo Nova valide.', 'theme_base'),
-    'lumiboo_studio_count'  => __('Veuillez sélectionner un nombre de Lumiboo Studio valide.', 'theme_base'),
-    'days_count'            => __('Veuillez indiquer un nombre de jours valide.', 'theme_base'),
-    'date_from'             => __('Veuillez sélectionner une date de début valide.', 'theme_base'),
-    'date_to'               => __('Veuillez sélectionner une date de fin valide.', 'theme_base'),
-    'date_range'            => __('La date de fin doit être égale ou postérieure à la date de début.', 'theme_base'),
-    'delivery_address'      => __('Veuillez indiquer l\'adresse de livraison.', 'theme_base'),
-    'message'               => __('Le message est trop long.', 'theme_base'),
+    'name'            => __('Veuillez entrer un nom valide.', 'lumiboo'),
+    'first_name'      => __('Veuillez entrer un prénom valide.', 'lumiboo'),
+    'last_name'       => __('Veuillez entrer un nom valide.', 'lumiboo'),
+    'company'         => __('Le nom de l\'entreprise est trop long.', 'lumiboo'),
+    'email'           => __('Veuillez entrer une adresse email valide.', 'lumiboo'),
+    'phone'           => __('Veuillez entrer un numéro de téléphone valide.', 'lumiboo'),
+    'address'         => __('Veuillez entrer une adresse valide.', 'lumiboo'),
+    'event_type'            => __('Le type d\'événement est trop long.', 'lumiboo'),
+    'lumiboo_premium_count' => __('Veuillez sélectionner un nombre de Lumiboo Premium valide.', 'lumiboo'),
+    'premium_formula'       => __('Veuillez sélectionner une formule Premium valide.', 'lumiboo'),
+    'lumiboo_nova_count'    => __('Veuillez sélectionner un nombre de Lumiboo Nova valide.', 'lumiboo'),
+    'lumiboo_studio_count'  => __('Veuillez sélectionner un nombre de Lumiboo Studio valide.', 'lumiboo'),
+    'days_count'            => __('Veuillez indiquer un nombre de jours valide.', 'lumiboo'),
+    'date_from'             => __('Veuillez sélectionner une date de début valide.', 'lumiboo'),
+    'date_to'               => __('Veuillez sélectionner une date de fin valide.', 'lumiboo'),
+    'date_range'            => __('La date de fin doit être égale ou postérieure à la date de début.', 'lumiboo'),
+    'delivery_address'      => __('Veuillez indiquer l\'adresse de livraison.', 'lumiboo'),
+    'message'               => __('Le message est trop long.', 'lumiboo'),
 ];
 ?>
 
@@ -72,19 +72,19 @@ $error_messages_map = [
 
     <?php if ($form_error === 'security'): ?>
         <div class="form-error form-message">
-            <p><?= esc_html__('Vérification de sécurité échouée. Veuillez réessayer.', 'theme_base'); ?></p>
+            <p><?= esc_html__('Vérification de sécurité échouée. Veuillez réessayer.', 'lumiboo'); ?></p>
         </div>
     <?php elseif ($form_error === 'spam'): ?>
         <div class="form-error form-message">
-            <p><?= esc_html__('Spam détecté.', 'theme_base'); ?></p>
+            <p><?= esc_html__('Spam détecté.', 'lumiboo'); ?></p>
         </div>
     <?php elseif ($form_error === 'rate_limit'): ?>
         <div class="form-error form-message">
-            <p><?= esc_html__('Trop de tentatives. Veuillez patienter quelques minutes avant de réessayer.', 'theme_base'); ?></p>
+            <p><?= esc_html__('Trop de tentatives. Veuillez patienter quelques minutes avant de réessayer.', 'lumiboo'); ?></p>
         </div>
     <?php elseif ($form_error === 'email_failed'): ?>
         <div class="form-error form-message">
-            <p><?= esc_html__('Erreur lors de l\'envoi. Veuillez réessayer plus tard.', 'theme_base'); ?></p>
+            <p><?= esc_html__('Erreur lors de l\'envoi. Veuillez réessayer plus tard.', 'lumiboo'); ?></p>
         </div>
     <?php endif; ?>
 

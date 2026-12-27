@@ -91,7 +91,7 @@ defined('ABSPATH') || exit;
 	<div class="button-wrapper">
 		<div class="button-container button-icon-container-primary arrow-right">
 			<a href="<?php echo esc_url(home_url('/')); ?>" class="btn">
-				<?php esc_html_e('Retour à la page d\'accueil', 'theme_base'); ?>
+				<?php esc_html_e('Retour à la page d\'accueil', 'lumiboo'); ?>
 				<?= Base::inline_svg('arrow-right.svg'); ?>
 			</a>
 		</div>

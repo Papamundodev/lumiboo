@@ -12,7 +12,7 @@ $picture_url = $author_data['picture']['sizes']['portrait-medium'] ?? ($author_d
 $picture_alt = $author_data['picture']['alt'] ?? '';
 ?>
 
-<section class="section-left-right section-blog-posts section-author-card" aria-label="<?= esc_attr__('Auteur de l\'article', 'theme_base'); ?>">
+<section class="section-left-right section-blog-posts section-author-card" aria-label="<?= esc_attr__('Auteur de l\'article', 'lumiboo'); ?>">
     <div class="container">
         <article class="section-left-right-container container-left">
             <div class="inner-container">
@@ -28,7 +28,7 @@ $picture_alt = $author_data['picture']['alt'] ?? '';
                             <?= wpautop($author_bio); ?>
                         </div>
                     <?php endif; ?>
-                    <span class="author-card-link"><?= __('Voir tous ses articles', 'theme_base'); ?></span>
+                    <span class="author-card-link"><?= esc_html__('Voir tous ses articles', 'lumiboo'); ?></span>
                 </div>
                 <div class="img-container">
                     <img src="<?= esc_url($picture_url); ?>" alt="<?= esc_attr($picture_alt ?: $author->display_name); ?>" loading="lazy">

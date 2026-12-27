@@ -281,7 +281,7 @@ if (!empty($section_event_gallery)) :
                                         <?php if ($section_footer['contact']['adress']) : ?>
                                             <span><?= $section_footer['contact']['adress']; ?></span>
                                         <?php endif; ?>
-                                        <a href="<?= esc_url($section_footer['contact']['map'] ?? ''); ?>" target="_blank" rel="noopener" aria-label="<?= esc_attr($section_footer['contact']['adress'] ?? __('Adresse', 'theme_base')); ?>"></a>
+                                        <a href="<?= esc_url($section_footer['contact']['map'] ?? ''); ?>" target="_blank" rel="noopener" aria-label="<?= esc_attr($section_footer['contact']['adress'] ?? __('Adresse', 'lumiboo')); ?>"></a>
                                     </div>
                                 </div>
                             </div>
@@ -311,16 +311,16 @@ if (!empty($section_event_gallery)) :
                     </li>
                 <?php endforeach; ?>
                 <li class="nav-item">
-                    <div class="nav-link">Copyright <?= date('Y'); ?> <?= get_bloginfo('name'); ?></div>
+                    <div class="nav-link"><?= esc_html(sprintf(__('Copyright %1$s %2$s', 'lumiboo'), wp_date('Y'), get_bloginfo('name'))); ?></div>
                 </li>
-                <li class="nav-item"><?php _e('Réalisé par Lane Digital', 'theme_base'); ?></li>
+                <li class="nav-item"><?php esc_html_e('Réalisé par Lane Digital', 'lumiboo'); ?></li>
             </ul>
         </nav>
     <?php endif; ?>
 </footer>
 
 <div class="icon-container-secondary-lg scroll-top-container">
-    <a href="#" id="scroll-top" class="scroll-top btn" title="<?= __('Scroll to top', 'theme_base'); ?>">
+    <a href="#" id="scroll-top" class="scroll-top btn" title="<?= esc_attr__('Retour en haut', 'lumiboo'); ?>">
         <?= Base::inline_svg_from_attachment(get_field('arrow_up', 'option')) ?: Base::inline_svg('arrow-up.svg'); ?>
     </a>
 </div>
