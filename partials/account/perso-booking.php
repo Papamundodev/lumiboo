@@ -110,6 +110,26 @@ $logo_mode    = (string) ($dossier['logo_mode'] ?? Progress::MODE_NOT_ANSWERED);
 $logo_file_id = (int) ($dossier['logo'] ?? 0);
 $logo_input   = 'account-logo-' . $booking_id;
 $text_mode    = (string) ($dossier['text_mode'] ?? Progress::MODE_NOT_ANSWERED);
+
+$trp_form_language = '';
+
+if (class_exists('TRP_Translate_Press') && ! empty($GLOBALS['TRP_LANGUAGE']) && is_string($GLOBALS['TRP_LANGUAGE'])) {
+    $trp           = TRP_Translate_Press::get_trp_instance();
+    $trp_converter = is_object($trp) && method_exists($trp, 'get_component') ? $trp->get_component('url_converter') : null;
+    $trp_settings  = is_object($trp) && method_exists($trp, 'get_component') ? $trp->get_component('settings') : null;
+    $trp_url_slugs = is_object($trp_settings) && method_exists($trp_settings, 'get_settings')
+        ? ($trp_settings->get_settings()['url-slugs'] ?? [])
+        : [];
+
+    if (
+        is_array($trp_url_slugs)
+        && isset($trp_url_slugs[$GLOBALS['TRP_LANGUAGE']])
+        && is_object($trp_converter)
+        && method_exists($trp_converter, 'get_url_slug')
+    ) {
+        $trp_form_language = (string) $trp_converter->get_url_slug($GLOBALS['TRP_LANGUAGE']);
+    }
+}
 ?>
 
 <div
@@ -152,6 +172,9 @@ $text_mode    = (string) ($dossier['text_mode'] ?? Progress::MODE_NOT_ANSWERED);
 
         <input type="hidden" name="action" value="lumiboo_save_personalisation">
         <input type="hidden" name="booking_id" value="<?= esc_attr($booking_id); ?>">
+        <?php if ($trp_form_language !== '') : ?>
+            <input type="hidden" name="trp-form-language" value="<?= esc_attr($trp_form_language); ?>">
+        <?php endif; ?>
         <?php wp_nonce_field('lumiboo_perso_booking_' . $booking_id); ?>
 
         <fieldset class="account-unit" <?php disabled($locked); ?>>
