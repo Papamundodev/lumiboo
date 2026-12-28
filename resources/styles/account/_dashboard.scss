@@ -131,8 +131,7 @@
         margin: 0;
       }
     }
-
-    .account-progress-steps {
+    .header-container .account-progress-steps {
       --s: var(--stepper-size, 40px);
       --c: var(--stepper-color, #{$primary-color});
       --dur: var(--stepper-duration, 0.9s);

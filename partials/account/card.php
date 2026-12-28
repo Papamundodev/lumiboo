@@ -14,6 +14,7 @@
  */
 
 use Theme_base\Account;
+use Theme_base\AcfTemplate;
 use Theme_base\Deadline;
 use Theme_base\Delivery;
 use Theme_base\Family;
@@ -37,10 +38,7 @@ $order_id = (string) ($dossier['order_id'] ?? '');
 $number   = (string) ($dossier['reference'] ?? '');
 $number   = $number !== '' ? $number : $order_id;
 
-$order_title_tpl = Account::text('order_title', 'Commande #%s');
-$order_title     = str_contains($order_title_tpl, '%s')
-    ? str_replace('%s', $number, $order_title_tpl)
-    : $order_title_tpl . ' ' . $number;
+$order_title = AcfTemplate::render(Account::text('order_title', 'Commande #%s'), $number);
 
 $event = $dossier['event_date'] ?? null;
 $day = $month = $year = '';
@@ -82,7 +80,7 @@ $card_id = ($booking_id !== '' && ctype_digit($booking_id))
     <div class="<?php echo esc_attr($card_class); ?>">
 
         <div class="account-card-header">
-            <h4 class="account-order-title"><?php echo esc_html($order_title); ?></h4>
+            <h4 class="account-order-title"><?php echo $order_title; ?></h4>
             <?php if ($day !== '') : ?>
                 <div class="perso-booking-date">
                     <span class="perso-booking-day"><?= esc_html($day); ?></span>
@@ -139,9 +137,9 @@ $card_id = ($booking_id !== '' && ctype_digit($booking_id))
                     ? Account::text('cta_personalise_locked', 'Voir ma personnalisation')
                     : Account::text('cta_personalise', 'Personnaliser ma commande');
                 if ($locked) {
-                    $cta_note = Account::text('msg_locked', 'Modifications fermées — contactez notre service client.');
+                    $cta_note = esc_html(Account::text('msg_locked', 'Modifications fermées — contactez notre service client.'));
                 } elseif (! empty($dossier['reopened']) && Deadline::isLocked($dossier)) {
-                    $cta_note = Account::text('msg_reopened', 'Modifications rouvertes par Lumiboo.');
+                    $cta_note = esc_html(Account::text('msg_reopened', 'Modifications rouvertes par Lumiboo.'));
                 } else {
                     $cta_note = Personalisation::deadlineNote($dossier);
                 }
@@ -158,7 +156,7 @@ $card_id = ($booking_id !== '' && ctype_digit($booking_id))
                         </div>
                     <?php endif; ?>
                     <?php if ($cta_note !== '') : ?>
-                        <p class="account-card-note"><?php echo esc_html($cta_note); ?></p>
+                        <p class="account-card-note"><?php echo $cta_note; ?></p>
                     <?php endif; ?>
                 </div>
             <?php endif; ?>

@@ -194,9 +194,7 @@ class Personalisation
         $date = wp_date((string) get_option('date_format'), $deadline->getTimestamp());
         $tpl  = Account::text('msg_deadline', 'Jusqu’au %s');
 
-        return str_contains($tpl, '%s')
-            ? str_replace('%s', $date, $tpl)
-            : $tpl . ' ' . $date;
+        return AcfTemplate::render($tpl, $date);
     }
 
     public static function render($order_id): void
