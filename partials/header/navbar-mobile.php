@@ -14,6 +14,11 @@ $megamenu = get_field('megamenu', $theme_location) ?? null;
 <?php if (is_array($menu_items) && count($menu_items) > 0): ?>
     <nav popover="manual" id="navmenu-<?= $theme_location ?>-mobile" class="navmenu navmenu-mobile container">
         <ul class="">
+            <li class="nav-item nav-language">
+                <?php if (class_exists('TRP_Translate_Press') && shortcode_exists('language-switcher')) : ?>
+                    <?php echo do_shortcode('[language-switcher]'); ?>
+                <?php endif; ?>
+            </li>
             <?php foreach ($menu_items as $item): ?>
                 <?php if (empty($item['children'])): ?>
                     <li class="<?= Base::get_parent_active_class($item, $object) ?> sub-nav-item">
@@ -105,11 +110,6 @@ $megamenu = get_field('megamenu', $theme_location) ?? null;
                         <?php endif; ?>
                     </li>
                 </ul>
-            </li>
-            <li class="nav-item nav-language">
-                <?php if (class_exists('TRP_Translate_Press') && shortcode_exists('language-switcher')) : ?>
-                    <?php echo do_shortcode('[language-switcher]'); ?>
-                <?php endif; ?>
             </li>
         </ul>
     </nav>
