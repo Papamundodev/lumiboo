@@ -31,11 +31,12 @@
 
             <?php get_template_part('partials/header/navbar-desktop', 'header'); ?>
             <?php get_template_part('partials/header/navbar-mobile', 'header'); ?>
-            <?php get_template_part('partials/header/nav-cta', 'header'); ?>
 
             <?php if (class_exists('TRP_Translate_Press') && shortcode_exists('language-switcher')) : ?>
                 <?php echo do_shortcode('[language-switcher]'); ?>
             <?php endif; ?>
+
+            <?php get_template_part('partials/header/nav-cta', 'header'); ?>
 
             <div class="burger-container">
                 <button title="<?= esc_attr__('Ouvrir le menu', 'lumiboo'); ?>" class="burger-container btn" popovertarget="navmenu-header-mobile" id="theme-navbar-toggler">
