@@ -9,7 +9,7 @@ $found_posts = (int) $wp_query->found_posts;
 <main id="main-<?= $theme_template_name ?>" class="main" role="main">
     <?php get_template_part('partials/section/blog-archive', null, [
         'section_intro' => [
-            'title' => sprintf(__('<strong>Résultats</strong> pour « %s »', 'lumiboo'), esc_html(get_search_query())),
+            'title' => __('<strong>Résultats</strong> de recherche', 'lumiboo'),
             'wysiwyg' => sprintf(_n('%d résultat trouvé.', '%d résultats trouvés.', $found_posts, 'lumiboo'), $found_posts),
             'image' => $blog_intro['image'] ?? null,
         ],

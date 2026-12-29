@@ -105,9 +105,7 @@ class Personalisation
         $size = (string) size_format(self::maxUploadBytes());
         $tpl  = self::text('upload_error', 'Le fichier n’a pas pu être envoyé. Format PNG uniquement, %s maximum.');
 
-        return str_contains($tpl, '%s')
-            ? str_replace('%s', $size, $tpl)
-            : $tpl . ' (PNG, ' . $size . ' max.)';
+        return AcfTemplate::renderEmptySuffix($tpl, '(PNG, %s max.)', $size);
     }
 
     public static function templates(): array
@@ -252,29 +250,38 @@ class Personalisation
             ? sanitize_key(wp_unslash((string) $_GET['lumiboo_saved']))
             : '';
 
-        $map = [
-            'saved'        => ['success', self::text('saved', 'Personnalisation enregistrée.')],
-            'partial'      => ['success', self::text('partial', 'Vos modifications sont enregistrées. Il reste des étapes à compléter.')],
-            'locked'       => ['error', self::text('locked_notice', 'Modifications fermées : contactez Lumiboo.')],
-            'forbidden'    => ['error', self::text('forbidden', 'Cette commande n’est pas accessible depuis votre compte.')],
-            'upload_error' => ['error', self::uploadErrorMessage()],
-        ];
-
-        if (! isset($map[$flag])) {
+        if ($flag === '') {
             return;
         }
 
-        $printed = true;
+        if ($flag === 'upload_error') {
+            $type         = 'error';
+            $message_html = self::uploadErrorMessage();
+        } else {
+            $map = [
+                'saved'     => ['success', self::text('saved', 'Personnalisation enregistrée.')],
+                'partial'   => ['success', self::text('partial', 'Vos modifications sont enregistrées. Il reste des étapes à compléter.')],
+                'locked'    => ['error', self::text('locked_notice', 'Modifications fermées : contactez Lumiboo.')],
+                'forbidden' => ['error', self::text('forbidden', 'Cette commande n’est pas accessible depuis votre compte.')],
+            ];
 
-        [$type, $message] = $map[$flag];
-        $low_res          = $type === 'success' ? self::lowResMessages() : [];
+            if (! isset($map[$flag])) {
+                return;
+            }
+
+            [$type, $message] = $map[$flag];
+            $message_html     = esc_html($message);
+        }
+
+        $printed = true;
+        $low_res = $type === 'success' ? self::lowResMessages() : [];
 ?>
         <div class="form-messages" role="<?= $type === 'success' ? 'status' : 'alert'; ?>">
             <div class="form-<?= esc_attr($type); ?> form-message">
                 <div class="form-message-content">
-                    <p><?= esc_html($message); ?></p>
+                    <p><?= $message_html; ?></p>
                     <?php foreach ($low_res as $line) : ?>
-                        <p><?= esc_html($line); ?></p>
+                        <p><?= $line; ?></p>
                     <?php endforeach; ?>
                 </div>
             </div>
@@ -327,9 +334,9 @@ class Personalisation
                 continue;
             }
 
-            $lines[] = sprintf(
+            $lines[] = AcfTemplate::render(
                 $tpl,
-                $labels[$field] ?? $field,
+                AcfTemplate::translatePlain($labels[$field] ?? $field),
                 str_replace('x', ' × ', $size),
                 implode(' × ', $recommended[$field])
             );
