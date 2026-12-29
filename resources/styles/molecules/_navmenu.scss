@@ -49,6 +49,12 @@ html:has(.navmenu-mobile:popover-open) {
     gap: 0;
   }
 
+  .trp-shortcode-switcher__wrapper {
+    max-width: 500px;
+    margin-inline: auto;
+    margin-block-end: $spacer-xl;
+  }
+
   ul {
     height: fit-content;
     list-style: none;
