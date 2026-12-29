@@ -85,5 +85,9 @@
                     <?= $picto_account ? Base::inline_svg_from_attachment($picto_account) : Base::inline_svg('account.svg'); ?>
                 </a>
             </div>
+
+            <?php if (class_exists('TRP_Translate_Press') && shortcode_exists('language-switcher')) : ?>
+                <?php echo do_shortcode('[language-switcher]'); ?>
+            <?php endif; ?>
         </div>
     </aside>
