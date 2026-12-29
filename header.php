@@ -31,11 +31,6 @@
 
             <?php get_template_part('partials/header/navbar-desktop', 'header'); ?>
             <?php get_template_part('partials/header/navbar-mobile', 'header'); ?>
-
-            <?php if (class_exists('TRP_Translate_Press') && shortcode_exists('language-switcher')) : ?>
-                <?php echo do_shortcode('[language-switcher]'); ?>
-            <?php endif; ?>
-
             <?php get_template_part('partials/header/nav-cta', 'header'); ?>
 
             <div class="burger-container">
@@ -85,9 +80,5 @@
                     <?= $picto_account ? Base::inline_svg_from_attachment($picto_account) : Base::inline_svg('account.svg'); ?>
                 </a>
             </div>
-
-            <?php if (class_exists('TRP_Translate_Press') && shortcode_exists('language-switcher')) : ?>
-                <?php echo do_shortcode('[language-switcher]'); ?>
-            <?php endif; ?>
         </div>
     </aside>

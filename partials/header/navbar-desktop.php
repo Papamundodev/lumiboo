@@ -203,6 +203,11 @@ $is_current_page = static function (array $node) use ($current_post_id): bool {
                     </div>
                 </div>
             </li>
+            <li class="nav-item nav-language">
+                <?php if (class_exists('TRP_Translate_Press') && shortcode_exists('language-switcher')) : ?>
+                    <?php echo do_shortcode('[language-switcher]'); ?>
+                <?php endif; ?>
+            </li>
         </ul>
     </nav>
 <?php endif; ?>

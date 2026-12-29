@@ -106,6 +106,11 @@ $megamenu = get_field('megamenu', $theme_location) ?? null;
                     </li>
                 </ul>
             </li>
+            <li class="nav-item nav-language">
+                <?php if (class_exists('TRP_Translate_Press') && shortcode_exists('language-switcher')) : ?>
+                    <?php echo do_shortcode('[language-switcher]'); ?>
+                <?php endif; ?>
+            </li>
         </ul>
     </nav>
 <?php endif; ?>
