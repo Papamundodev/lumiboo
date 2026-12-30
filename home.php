@@ -8,6 +8,7 @@ $page_for_posts = (int) get_option('page_for_posts');
     <?php get_template_part('partials/section/blog-archive', null, [
         'section_intro' => get_field('section_intro', $page_for_posts) ?: [],
         'terms' => get_field('section_taxonomies', $page_for_posts) ?: [],
+        'show_all_tags' => true,
     ]); ?>
 </main>
 

@@ -6,6 +6,7 @@ $active_term = $args['active_term'] ?? null;
 $label = $args['label'] ?? get_the_title($page_for_posts);
 $search_form = $args['search_form'] ?? false;
 $empty_message = $args['empty_message'] ?? '';
+$show_all_tags = !empty($args['show_all_tags']) && $page_for_posts > 0;
 ?>
 
 <?php if (!empty($section_intro)) : ?>
@@ -20,6 +21,18 @@ $empty_message = $args['empty_message'] ?? '';
     <section class="section-taxonomies" aria-label="<?= esc_attr__('Tags', 'lumiboo'); ?>">
         <div class="container">
             <ul class="tags-list">
+                <?php if ($show_all_tags) : ?>
+                    <?php
+                    $all_tags_label = trim((string) get_field('all_tags_label', $page_for_posts));
+                    if ($all_tags_label === '') {
+                        $all_tags_label = __('Tous', 'lumiboo');
+                    }
+                    $is_all_active = is_home();
+                    ?>
+                    <li class="button-tag<?= $is_all_active ? ' active' : ''; ?>">
+                        <a href="<?= esc_url(get_permalink($page_for_posts)); ?>" class="btn" <?= $is_all_active ? 'aria-current="page"' : ''; ?>><?= esc_html($all_tags_label); ?></a>
+                    </li>
+                <?php endif; ?>
                 <?php foreach ($terms as $term) : ?>
                     <?php $is_active = $active_term instanceof WP_Term && (int) $active_term->term_id === (int) $term->term_id; ?>
                     <li class="button-tag<?= $is_active ? ' active' : ''; ?>">

@@ -12,7 +12,8 @@ $section_intro = [
     'image' => $blog_intro['image'] ?? null,
 ];
 
-if ($object->taxonomy === 'post_tag') {
+$is_post_tag = $object->taxonomy === 'post_tag';
+if ($is_post_tag) {
     $terms = get_field('section_taxonomies', $page_for_posts) ?: [];
     if (!in_array((int) $object->term_id, array_map(fn($term) => (int) $term->term_id, $terms), true)) {
         array_unshift($terms, $object);
@@ -27,4 +28,5 @@ get_template_part('partials/section/blog-archive', null, [
     'terms' => $terms,
     'active_term' => $object,
     'label' => $object->name,
+    'show_all_tags' => $is_post_tag,
 ]);
