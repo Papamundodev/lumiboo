@@ -289,7 +289,7 @@
   background-color: $secondary-shade-color;
   padding: $spacer-sm;
   position: relative;
-  min-width: 90px;
+  min-width: 100px;
   .perso-booking-day {
     @include heading-xl;
     color: $primary-color;
@@ -299,16 +299,9 @@
     color: $primary-color;
   }
   .perso-booking-year {
-    @include text-xs;
+    @include heading-sm;
     font-weight: $font-weight-bold;
-    position: absolute;
-    bottom: calc($spacer-sm * -1);
-    left: 50%;
-    transform: translateX(-50%);
     color: $primary-color;
-    padding: 0 $spacer-xs;
-    border-radius: $border-radius-sm;
-    background-color: $background-color;
   }
 }
 
