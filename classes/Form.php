@@ -621,6 +621,16 @@ class Form
             'Content-Type: text/html; charset=UTF-8',
         ];
 
+        $from_email = sanitize_email((string) get_option('woocommerce_email_from_address', ''));
+        if (is_email($from_email)) {
+            $from_name = self::sanitizeHeaderText(
+                wp_specialchars_decode((string) get_option('woocommerce_email_from_name', ''), ENT_QUOTES)
+            );
+            $headers[] = $from_name !== ''
+                ? sprintf('From: "%s" <%s>', $from_name, $from_email)
+                : sprintf('From: %s', $from_email);
+        }
+
         if (is_email($safe_reply_email)) {
             $headers[] = sprintf('Reply-To: "%s" <%s>', $safe_reply_name !== '' ? $safe_reply_name : $safe_reply_email, $safe_reply_email);
         }
