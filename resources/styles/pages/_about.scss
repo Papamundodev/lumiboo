@@ -184,7 +184,6 @@
       left: 2vw;
       top: calc($spacer-xl * -1);
       bottom: auto;
-      max-width: 160px;
       @media (width >= $breakpoint-md) {
         left: calc($spacer-xxl * -1);
         bottom: calc($spacer-lg * -1);
